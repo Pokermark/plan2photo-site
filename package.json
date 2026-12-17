@@ -1,0 +1,9 @@
+{
+  "name": "plan2photo-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plan2Photo marketing website with invite waitlist",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

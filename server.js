@@ -1,0 +1,195 @@
+// Plan2Photo marketing site: static files + waitlist API. No dependencies.
+'use strict';
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const zlib = require('zlib');
+
+const PORT = parseInt(process.env.PORT || '8080', 10);
+const PUBLIC = path.join(__dirname, 'public');
+const DATA_DIR = process.env.DATA_DIR || (fs.existsSync('/data') ? '/data' : path.join(__dirname, '.localdata'));
+const DATA_FILE = path.join(DATA_DIR, 'waitlist.jsonl');
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
+const CANONICAL_HOST = (process.env.CANONICAL_HOST || 'plan2photo.com').toLowerCase();
+fs.mkdirSync(DATA_DIR, { recursive: true });
+
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8', '.ico': 'image/x-icon', '.json': 'application/json; charset=utf-8' };
+const ROUTES = { '/': 'index.html', '/gallery': 'gallery.html', '/pricing': 'pricing.html', '/about': 'about.html' };
+const ROLES = ['Homeowner', 'Contractor', 'Remodeler', 'Realtor', 'Landscaper', 'Paint store', 'Designer or architect', 'Other'];
+
+function secHeaders(res) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+}
+function send(res, code, body, type, extra) {
+  secHeaders(res);
+  res.writeHead(code, Object.assign({ 'Content-Type': type || 'text/plain; charset=utf-8' }, extra || {}));
+  res.end(body);
+}
+function json(res, code, obj) { send(res, code, JSON.stringify(obj), 'application/json; charset=utf-8', { 'Cache-Control': 'no-store' }); }
+
+function serveFile(req, res, file, code) {
+  fs.stat(file, (err, st) => {
+    if (err || !st.isFile()) return notFound(req, res);
+    const ext = path.extname(file).toLowerCase();
+    const type = TYPES[ext] || 'application/octet-stream';
+    const etag = '"' + st.size.toString(16) + '-' + Math.round(st.mtimeMs).toString(16) + '"';
+    const cache = ext === '.html' ? 'no-cache' : (['.webp', '.jpg', '.png', '.svg', '.ico'].includes(ext) ? 'public, max-age=604800' : 'public, max-age=3600');
+    secHeaders(res);
+    if (req.headers['if-none-match'] === etag) { res.writeHead(304, { ETag: etag, 'Cache-Control': cache }); return res.end(); }
+    const headers = { 'Content-Type': type, 'Cache-Control': cache, ETag: etag };
+    const compressible = ['.html', '.css', '.js', '.svg', '.txt', '.xml', '.json'].includes(ext);
+    const ae = String(req.headers['accept-encoding'] || '');
+    let stream = fs.createReadStream(file);
+    if (compressible && /\bgzip\b/.test(ae)) { headers['Content-Encoding'] = 'gzip'; headers['Vary'] = 'Accept-Encoding'; res.writeHead(code || 200, headers); stream.pipe(zlib.createGzip()).pipe(res); }
+    else { headers['Content-Length'] = st.size; res.writeHead(code || 200, headers); if (req.method === 'HEAD') return res.end(); stream.pipe(res); }
+  });
+}
+function notFound(req, res) { serve404(res); }
+function serve404(res) {
+  fs.readFile(path.join(PUBLIC, '404.html'), (err, buf) => send(res, 404, err ? 'Not found' : buf, 'text/html; charset=utf-8', { 'Cache-Control': 'no-cache' }));
+}
+
+// ---- waitlist storage (append-only JSON lines on the persistent volume) ----
+function readEntries() {
+  let txt = '';
+  try { txt = fs.readFileSync(DATA_FILE, 'utf8'); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  const entries = []; const deleted = new Set();
+  for (const line of txt.split('\n')) {
+    if (!line.trim()) continue;
+    try { const o = JSON.parse(line); if (o.deleted) deleted.add(o.deleted); else entries.push(o); } catch (e) {}
+  }
+  return entries.filter(e => !deleted.has(e.id));
+}
+function appendLine(obj) {
+  const fd = fs.openSync(DATA_FILE, 'a');
+  try { fs.writeSync(fd, JSON.stringify(obj) + '\n'); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+}
+
+// simple per-IP rate limit: 8 submissions / 10 minutes
+const hits = new Map();
+function limited(ip) {
+  const now = Date.now(); const arr = (hits.get(ip) || []).filter(t => now - t < 600000);
+  if (arr.length >= 8) { hits.set(ip, arr); return true; }
+  arr.push(now); hits.set(ip, arr); return false;
+}
+function clientIp(req) { return String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim(); }
+
+function readBody(req, max) {
+  return new Promise((resolve, reject) => {
+    let size = 0; const chunks = [];
+    req.on('data', c => { size += c.length; if (size > max) { reject(new Error('too large')); req.destroy(); } else chunks.push(c); });
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
+  });
+}
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+async function handleWaitlist(req, res) {
+  if (limited(clientIp(req))) return json(res, 429, { error: 'Too many requests. Please try again in a few minutes.' });
+  let raw; try { raw = await readBody(req, 20000); } catch (e) { return json(res, 413, { error: 'Request too large.' }); }
+  let data = {};
+  const ct = String(req.headers['content-type'] || '');
+  try {
+    if (ct.includes('application/json')) data = JSON.parse(raw || '{}');
+    else { for (const [k, v] of new URLSearchParams(raw)) data[k] = v; }
+  } catch (e) { return json(res, 400, { error: 'Invalid request.' }); }
+  const clean = s => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim();
+  if (clean(data.website)) return json(res, 200, { ok: true }); // honeypot: pretend success
+  const name = clean(data.name).slice(0, 120), email = clean(data.email).toLowerCase().slice(0, 200);
+  const role = clean(data.role), message = clean(data.message).slice(0, 2000);
+  if (!name) return json(res, 400, { error: 'Please enter your name.' });
+  if (!EMAIL_RE.test(email)) return json(res, 400, { error: 'Please enter a valid email address.' });
+  if (!ROLES.includes(role)) return json(res, 400, { error: 'Please choose your role.' });
+  const entry = { id: crypto.randomUUID(), createdAt: new Date().toISOString(), name, email, role, message };
+  try { appendLine(entry); } catch (e) { console.error('waitlist write failed:', e.code); return json(res, 500, { error: 'Could not save your request. Please try again later.' }); }
+  console.log('waitlist entry saved', entry.id);
+  return json(res, 200, { ok: true });
+}
+
+// ---- admin ----
+function safeEq(a, b) { const A = Buffer.from(String(a)), B = Buffer.from(String(b)); return A.length === B.length && crypto.timingSafeEqual(A, B); }
+function parseCookies(req) { const o = {}; String(req.headers.cookie || '').split(';').forEach(p => { const i = p.indexOf('='); if (i > 0) o[p.slice(0, i).trim()] = decodeURIComponent(p.slice(i + 1).trim()); }); return o; }
+function adminAuthed(req) {
+  if (!ADMIN_TOKEN) return false;
+  const h = String(req.headers.authorization || '');
+  if (h.startsWith('Bearer ') && safeEq(h.slice(7), ADMIN_TOKEN)) return true;
+  const c = parseCookies(req).p2p_admin;
+  return !!c && safeEq(c, ADMIN_TOKEN);
+}
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function ctTime(iso) { try { return new Date(iso).toLocaleString('en-US', { timeZone: 'America/Chicago' }) + ' CT'; } catch (e) { return iso; } }
+
+async function handleAdmin(req, res, url) {
+  const noStore = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
+  if (url.pathname === '/admin/login' && req.method === 'POST') {
+    let raw = ''; try { raw = await readBody(req, 5000); } catch (e) {}
+    const tok = new URLSearchParams(raw).get('token') || '';
+    if (ADMIN_TOKEN && safeEq(tok, ADMIN_TOKEN)) {
+      secHeaders(res); res.writeHead(303, Object.assign({ Location: '/admin', 'Set-Cookie': `p2p_admin=${encodeURIComponent(tok)}; HttpOnly; Secure; SameSite=Strict; Path=/admin; Max-Age=43200` }, noStore)); return res.end();
+    }
+    return loginPage(res, 401, 'That token was not accepted.');
+  }
+  if (url.pathname === '/admin/logout') { secHeaders(res); res.writeHead(303, Object.assign({ Location: '/admin', 'Set-Cookie': 'p2p_admin=; HttpOnly; Secure; SameSite=Strict; Path=/admin; Max-Age=0' }, noStore)); return res.end(); }
+  const qTok = url.searchParams.get('token');
+  if (qTok && ADMIN_TOKEN && safeEq(qTok, ADMIN_TOKEN)) {
+    secHeaders(res); res.writeHead(303, Object.assign({ Location: url.pathname.startsWith('/admin/entries') ? url.pathname + '?dl=1' : '/admin', 'Set-Cookie': `p2p_admin=${encodeURIComponent(qTok)}; HttpOnly; Secure; SameSite=Strict; Path=/admin; Max-Age=43200` }, noStore)); return res.end();
+  }
+  if (!adminAuthed(req)) return loginPage(res, 401);
+  if (url.pathname === '/admin/delete' && req.method === 'POST') {
+    let raw = ''; try { raw = await readBody(req, 5000); } catch (e) {}
+    const id = new URLSearchParams(raw).get('id') || '';
+    if (/^[0-9a-f-]{36}$/.test(id)) { appendLine({ deleted: id, at: new Date().toISOString() }); console.log('waitlist entry deleted', id); }
+    secHeaders(res); res.writeHead(303, Object.assign({ Location: '/admin' }, noStore)); return res.end();
+  }
+  const entries = readEntries().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  if (url.pathname === '/admin/entries.json') return json(res, 200, { count: entries.length, entries });
+  if (url.pathname === '/admin/entries.csv') {
+    const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
+    const csv = ['id,created_at_utc,created_at_ct,name,email,role,message'].concat(entries.map(e => [e.id, e.createdAt, ctTime(e.createdAt), e.name, e.email, e.role, e.message].map(q).join(','))).join('\n') + '\n';
+    return send(res, 200, csv, 'text/csv; charset=utf-8', Object.assign({ 'Content-Disposition': 'attachment; filename="plan2photo-waitlist.csv"' }, noStore));
+  }
+  const rows = entries.map(e => `<tr><td>${esc(ctTime(e.createdAt))}</td><td>${esc(e.name)}</td><td><a href="mailto:${esc(e.email)}">${esc(e.email)}</a></td><td>${esc(e.role)}</td><td>${esc(e.message)}</td><td><form method="post" action="/admin/delete" onsubmit="return confirm('Delete this entry?')"><input type="hidden" name="id" value="${esc(e.id)}"><button>Delete</button></form></td></tr>`).join('');
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Plan2Photo waitlist</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:1.5rem;background:#fbfaf7;color:#14213a}h1{font-size:1.5rem}table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid #e6e2d8;padding:.5rem .6rem;text-align:left;vertical-align:top;font-size:.93rem}th{background:#f3efe6}.bar{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}a.btn,button{background:#0f5c6e;color:#fff;border:0;border-radius:8px;padding:.4rem .8rem;text-decoration:none;cursor:pointer;font:inherit}.wrap{overflow-x:auto}</style></head><body>
+<h1>Plan2Photo waitlist</h1><div class="bar"><strong>${entries.length}</strong> entr${entries.length === 1 ? 'y' : 'ies'} <a class="btn" href="/admin/entries.csv">Download CSV</a> <a class="btn" href="/admin/entries.json">JSON</a> <a href="/admin/logout">Sign out</a></div>
+<div class="wrap"><table><thead><tr><th>Received</th><th>Name</th><th>Email</th><th>Role</th><th>Message</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="6">No entries yet.</td></tr>'}</tbody></table></div></body></html>`;
+  return send(res, 200, html, 'text/html; charset=utf-8', noStore);
+}
+function loginPage(res, code, err) {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Admin sign in</title>
+<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;background:#fbfaf7;color:#14213a}form{background:#fff;border:1px solid #e6e2d8;border-radius:14px;padding:1.6rem;width:min(360px,90vw)}input{width:100%;padding:.7rem;margin:.5rem 0 1rem;box-sizing:border-box;border:1px solid #cfcabe;border-radius:8px}button{background:#0f5c6e;color:#fff;border:0;border-radius:8px;padding:.6rem 1rem;font:inherit;cursor:pointer}.err{color:#a3271b}</style></head><body>
+<form method="post" action="/admin/login"><h1 style="font-size:1.2rem">Plan2Photo waitlist admin</h1>${err ? `<p class="err">${esc(err)}</p>` : ''}<label for="t">Admin token</label><input id="t" name="token" type="password" autocomplete="current-password" required><button>Sign in</button></form></body></html>`;
+  return send(res, code, html, 'text/html; charset=utf-8', { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+}
+
+const server = http.createServer((req, res) => {
+  const host = String(req.headers.host || '').toLowerCase().split(':')[0];
+  let url; try { url = new URL(req.url, 'http://' + (host || 'localhost')); } catch (e) { return send(res, 400, 'Bad request'); }
+  if (host === 'www.' + CANONICAL_HOST && (req.method === 'GET' || req.method === 'HEAD')) {
+    secHeaders(res); res.writeHead(301, { Location: 'https://' + CANONICAL_HOST + req.url }); return res.end();
+  }
+  if (url.pathname === '/healthz') return send(res, 200, 'ok');
+  if (url.pathname === '/api/waitlist') {
+    if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed' });
+    return handleWaitlist(req, res).catch(() => json(res, 500, { error: 'Server error' }));
+  }
+  if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
+    if (!['GET', 'HEAD', 'POST'].includes(req.method)) return send(res, 405, 'Method not allowed');
+    return handleAdmin(req, res, url).catch(() => send(res, 500, 'Server error'));
+  }
+  if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
+  let p; try { p = decodeURIComponent(url.pathname); } catch (e) { return send(res, 400, 'Bad request'); }
+  if (ROUTES[p]) return serveFile(req, res, path.join(PUBLIC, ROUTES[p]));
+  if (/^\/(gallery|pricing|about)\.html$/.test(p) || p === '/index.html') { secHeaders(res); res.writeHead(301, { Location: p === '/index.html' ? '/' : p.replace('.html', '') }); return res.end(); }
+  const file = path.normalize(path.join(PUBLIC, p));
+  if (!file.startsWith(PUBLIC + path.sep)) return serve404(res);
+  if (fs.existsSync(file + '.html') && !path.extname(p)) return serveFile(req, res, file + '.html');
+  return serveFile(req, res, file);
+});
+server.listen(PORT, '0.0.0.0', () => console.log(`plan2photo-site listening on ${PORT}; data dir ${DATA_DIR}; admin ${ADMIN_TOKEN ? 'enabled' : 'DISABLED (ADMIN_TOKEN not set)'}`));
