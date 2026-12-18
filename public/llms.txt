@@ -1,6 +1,6 @@
 # Plan2Photo™
 
-> Plan2Photo™ turns architectural plans and ordinary photos into photorealistic renderings of home exteriors, interiors, backyards, pools and commercial spaces. It is built for homeowners, contractors, builders, remodelers, architects and designers, realtors, landscapers and paint stores. It is a zero-inventory shoppable architectural rendering platform: shoppers click furniture, lighting, plumbing, and finishes in a render, build a My Room Shopping List grouped by retailer, and check out on each partner retailer's website through a tracked affiliate link. The retailer handles payment, sales tax, freight, and returns.
+> Plan2Photo™ turns architectural plans and ordinary photos into photorealistic renderings of home exteriors, interiors, backyards, pools and commercial spaces. It is built for homeowners, contractors, builders, remodelers, architects and designers, realtors, landscapers and paint stores. Visitors pin individual pieces to My Room Board and bring them into a rendering. Plan2Photo™ does not hold inventory or sell the pieces.
 
 Canonical site: https://plan2photo.com
 
@@ -30,7 +30,7 @@ Canonical site: https://plan2photo.com
 - [Home](https://plan2photo.com/): two-path home with the hook "See your room before you build — and shop every piece in it", the Homeowners & Designers and Showrooms & Dealers paths, and the sample shoppable kitchen
 - [Homeowners & Designers](https://plan2photo.com/homeowners-designers): Path 1, floor plan or photo to a rendered room you can shop, with price tiers and the free preview terms
 - [Showrooms & Dealers](https://plan2photo.com/showrooms-dealers): Path 2, for lumber yards, kitchen and bath shops, furniture dealers, lighting showrooms and retailers
-- [Designer & Luxury Collection](https://plan2photo.com/designer-luxury-collection): 171 real upscale and estate pieces from $229 to $415,485, open to every visitor with no login, with price tiers from $200 up to estate-level $25,000+ pieces with no upper limit
+- [Designer & Luxury Collection](https://plan2photo.com/designer-luxury-collection): a masonry board of individual pieces, from signature works around $1,000 to bespoke commissions of $500,000. A circle on each photograph shows the name and price and pins the piece to My Room Board. Open to every visitor, with no login
 - [Price tiers](https://plan2photo.com/designer-luxury-collection/under-500): also /500-1000, /1000-2000, /2000-plus, /luxury-5000-plus and /estate-25000-plus under /designer-luxury-collection
 - [Regional and ZIP-code matching](https://plan2photo.com/designer-luxury-collection/regions): enter a ZIP code to see your region; regional showroom listings are not connected yet
 
