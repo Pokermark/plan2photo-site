@@ -30,7 +30,7 @@ Canonical site: https://plan2photo.com
 - [Home](https://plan2photo.com/): two-path home with the hook "See your room before you build — and shop every piece in it", the Homeowners & Designers and Showrooms & Dealers paths, and the sample shoppable kitchen
 - [Homeowners & Designers](https://plan2photo.com/homeowners-designers): Path 1, floor plan or photo to a rendered room you can shop, with price tiers and the free preview terms
 - [Showrooms & Dealers](https://plan2photo.com/showrooms-dealers): Path 2, for lumber yards, kitchen and bath shops, furniture dealers, lighting showrooms and retailers
-- [Designer & Luxury Collection](https://plan2photo.com/designer-luxury-collection): a masonry board of individual pieces, from signature works around $1,000 to bespoke commissions of $500,000. A circle on each photograph shows the name and price and pins the piece to My Room Board. Open to every visitor, with no login
+- [Designer & Luxury Collection](https://plan2photo.com/designer-luxury-collection): a masonry board of individual pieces, from signature works around $1,000 to bespoke commissions of $500,000. Hover a photograph for the plain-English name and price. Click the circle to add the piece to the Shopping List (My Room Board), or open the photo to see just that item. Open to every visitor, with no login
 - [Price tiers](https://plan2photo.com/designer-luxury-collection/under-500): also /500-1000, /1000-2000, /2000-plus, /luxury-5000-plus and /estate-25000-plus under /designer-luxury-collection
 - [Regional and ZIP-code matching](https://plan2photo.com/designer-luxury-collection/regions): enter a ZIP code to see your region; regional showroom listings are not connected yet
 
