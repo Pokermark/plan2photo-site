@@ -22,11 +22,14 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;color-scheme:dark}
-body{margin:0;font-family:"DM Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:
-  radial-gradient(1100px 620px at 50% -8%, rgba(240,206,150,.22), transparent 62%),
+body{margin:0;font-family:"DM Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background-color:#2E2016;background-image:
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.38  0 0 0 0 0.22  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+  radial-gradient(1100px 620px at 50% -8%, rgba(240,206,150,.24), transparent 62%),
   radial-gradient(860px 640px at 100% 18%, rgba(168,104,52,.2), transparent 54%),
   radial-gradient(760px 520px at 0% 100%, rgba(120,74,40,.18), transparent 52%),
   linear-gradient(180deg, #3C2A1E 0%, #2E2016 46%, #261910 100%);
+  background-size:180px 180px, auto, auto, auto, auto;
+  background-blend-mode:soft-light, normal, normal, normal, normal;
   line-height:1.65;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--ink)}

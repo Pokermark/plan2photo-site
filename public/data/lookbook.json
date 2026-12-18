@@ -29,20 +29,20 @@
     },
     {
       "id": "lv-caramel",
-      "name": "Caramel Leather Sofa",
+      "name": "Orange Leather Sofa",
       "price": 4200,
       "category": "Living & Salon",
       "atelier": "Plan2Photo\u2122 Curated Collection",
-      "materials": "Caramel leather two-seat sofa on slim black legs.",
+      "materials": "Orange leather two-seat sofa on slim black legs.",
       "dimensions": "78 in W \u00d7 34 in D \u00d7 31 in H",
       "photo": "https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "aspect": "4/3",
       "featured": true,
-      "alt": "Caramel leather sofa in sunlight"
+      "alt": "Orange leather sofa in sunlight"
     },
     {
       "id": "lv-gray",
-      "name": "Gray Sectional Sofa",
+      "name": "Light Gray Sectional Sofa",
       "price": 6800,
       "category": "Living & Salon",
       "atelier": "Plan2Photo\u2122 Curated Collection",
@@ -94,16 +94,16 @@
     },
     {
       "id": "lv-mustard",
-      "name": "Mustard Velvet Lounge Chair",
+      "name": "Yellow Lounge Chair",
       "price": 1450,
       "category": "Living & Salon",
       "atelier": "Plan2Photo\u2122 Curated Collection",
-      "materials": "Mustard velvet lounge chair with dark tapered legs.",
+      "materials": "Yellow upholstered lounge chair with dark tapered legs.",
       "dimensions": "30 in W \u00d7 32 in D \u00d7 33 in H",
       "photo": "1586023492125-27b2c045efd7",
       "aspect": "3/4",
       "featured": true,
-      "alt": "Mustard velvet lounge chair"
+      "alt": "Yellow lounge chair in a modern living room"
     },
     {
       "id": "lv-beige",
