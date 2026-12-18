@@ -52,6 +52,7 @@
   var root = document.getElementById('shoppable');
   if (!root) return;
   var listEl = document.getElementById('shop-list-body');
+  var totalEl = document.getElementById('shop-room-total');
   var countEl = document.getElementById('shop-count');
   var noneEl = document.getElementById('shop-none');
   var statusEl = document.getElementById('shop-status');
@@ -60,6 +61,12 @@
   var numbersHidden = false;
   var pinToggle = document.getElementById('pin-toggle');
   var partnerOrder = ['Designer Furniture Partner', 'Kitchen & Bath Partner', 'Lighting Partner', 'Finishes Partner'];
+  var partnerStore = {
+    'Designer Furniture Partner': 'furniture',
+    'Kitchen & Bath Partner': 'kitchen',
+    'Lighting Partner': 'lighting',
+    'Finishes Partner': 'finishes'
+  };
   function cards() { return [].slice.call(root.querySelectorAll('.shop-card')); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
@@ -105,7 +112,8 @@
       if (!items || !items.length) return;
       any = true;
       var sub = 0;
-      html += '<div class="shop-group"><h4>' + esc(partner) + '</h4><p class="shop-partner-note">Example partner</p><ul class="shop-lines">';
+      var storeKey = partnerStore[partner] || 'furniture';
+      html += '<div class="shop-group"><h4><span class="store-dot" data-store="' + storeKey + '" aria-hidden="true"></span><span>' + esc(partner) + '</span></h4><p class="shop-partner-note">Example partner</p><ul class="shop-lines">';
       items.forEach(function(card){
         var price = Number(card.getAttribute('data-price'));
         sub += price;
@@ -122,13 +130,19 @@
         : '<p class="shop-empty">Your list is empty. Click a sample item, or a numbered pin on the rendering, to add it.</p>';
     } else {
       var hiddenCount = selected.length - visible.length;
-      html += '<p class="shop-total"><strong>Example total</strong><span>' + money(total) + '</span></p>';
+      html += '<p class="shop-total"><span><strong>Estimated Room Total</strong> <small>example</small></span><span>' + money(total) + '</span></p>';
       html += '<p class="shop-disclaimer">Sample interactive preview — example items &amp; pricing. Grouped by example retail partner. Not a live catalog.</p>';
       if (hiddenCount) html += '<p class="shop-disclaimer">' + hiddenCount + (hiddenCount === 1 ? ' other selected sample item is' : ' other selected sample items are') + ' hidden by this filter and ' + (hiddenCount === 1 ? 'stays' : 'stay') + ' on your list. <button type="button" class="shop-reset">Show all sample items</button></p>';
     }
     listEl.innerHTML = html;
+    if (totalEl) {
+      var totalNote = 'Example pricing';
+      if (!selected.length) totalNote += ' · nothing selected';
+      else if (!any) totalNote += ' · no selected items match this filter';
+      totalEl.innerHTML = '<div><span class="shop-room-total-label">Estimated Room Total</span><span class="shop-room-total-note">' + totalNote + '</span></div><span class="shop-room-total-amt">' + money(any ? total : 0) + ' <small>example</small></span>';
+    }
     var storeBtn = root.querySelector('.shop-stores button[aria-pressed="true"]');
-    var storeNote = storeBtn ? storeBtn.textContent : 'All Stores';
+    var storeNote = storeBtn ? storeBtn.textContent.replace(/\s+/g, ' ').trim() : 'All Stores';
     var tierNote = tiers.length ? 'Price filter on' : 'All example prices';
     if (countEl) countEl.textContent = 'Showing ' + shown + ' of ' + all.length + ' sample items. ' + storeNote + '. ' + tierNote + '. ' + visible.length + ' shown in My Room Shopping List.';
   }
