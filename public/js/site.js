@@ -57,6 +57,8 @@
   var statusEl = document.getElementById('shop-status');
   var store = 'all';
   var tiers = [];
+  var numbersHidden = false;
+  var pinToggle = document.getElementById('pin-toggle');
   var partnerOrder = ['Designer Furniture Partner', 'Kitchen & Bath Partner', 'Lighting Partner', 'Finishes Partner'];
   function cards() { return [].slice.call(root.querySelectorAll('.shop-card')); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -82,7 +84,11 @@
       card.hidden = !on;
       if (on) shown++;
     });
-    root.querySelectorAll('.pin').forEach(function(pin){ pin.hidden = !matches(pin); });
+    root.querySelectorAll('.pin').forEach(function(pin){ pin.hidden = numbersHidden || !matches(pin); });
+    if (pinToggle) {
+      pinToggle.setAttribute('aria-pressed', numbersHidden ? 'true' : 'false');
+      pinToggle.textContent = numbersHidden ? 'Show numbers' : 'Hide numbers';
+    }
     if (noneEl) noneEl.hidden = shown !== 0;
     var selected = all.filter(function(card){ return card.getAttribute('aria-pressed') === 'true'; });
     var visible = selected.filter(matches);
@@ -113,7 +119,7 @@
     if (!any) {
       html = selected.length
         ? '<p class="shop-empty">No selected sample items match this store and price filter. Your other picks stay saved. <button type="button" class="shop-reset">Show all sample items</button></p>'
-        : '<p class="shop-empty">Your list is empty. Click a numbered pin on the rendering or a sample item to add it.</p>';
+        : '<p class="shop-empty">Your list is empty. Click a sample item, or a numbered pin on the rendering, to add it.</p>';
     } else {
       var hiddenCount = selected.length - visible.length;
       html += '<p class="shop-total"><strong>Example total</strong><span>' + money(total) + '</span></p>';
@@ -155,6 +161,12 @@
       var open = note.hasAttribute('hidden');
       note.hidden = !open;
       checkout.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+    if (e.target.closest('#pin-toggle')) {
+      numbersHidden = !numbersHidden;
+      if (statusEl) statusEl.textContent = numbersHidden ? 'Numbers hidden on the rendering. The item list is unchanged.' : 'Numbers shown on the rendering for the current store and price filters.';
+      render();
       return;
     }
     var pin = e.target.closest('.pin');
