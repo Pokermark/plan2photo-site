@@ -140,6 +140,9 @@
       var toggle = el.querySelector('.shop-toggle');
       if (toggle) toggle.textContent = on ? 'Remove' : 'Add';
     });
+    document.querySelectorAll('.story-room [data-item="' + id + '"]').forEach(function(el){
+      if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   }
   function render() {
     var all = cards();
@@ -246,7 +249,8 @@
     var id = pin.getAttribute('data-item');
     var card = root.querySelector('.shop-card[data-item="' + id + '"]');
     if (!card) return;
-    var img = root.querySelector('.shop-room img');
+    var room = pin.closest('.shop-room') || root.querySelector('.shop-room');
+    var img = room && room.querySelector('img');
     var crop = roomDlg.querySelector('.room-crop');
     var src = img ? (img.currentSrc || img.src) : '';
     if (/-800\./.test(src) && img.src) src = img.src;
@@ -275,7 +279,16 @@
   });
   document.addEventListener('p2p-zoom', function(ev) {
     var pin = ev.detail && ev.detail.pin;
-    if (pin && root.contains(pin)) openRoom(pin);
+    if (pin && pin.getAttribute('data-item') && (root.contains(pin) || pin.closest('.story-room'))) openRoom(pin);
+  });
+  document.addEventListener('click', function(e) {
+    var pin = e.target.closest('.story-room .pin');
+    if (!pin) return;
+    if (coarsePointer() && window.p2pTipArmed !== pin) {
+      if (window.p2pShowTip) window.p2pShowTip(pin);
+      return;
+    }
+    toggle(pin.getAttribute('data-item'));
   });
   function coarsePointer() { return window.matchMedia('(pointer: coarse)').matches; }
   root.addEventListener('click', function(e){
@@ -454,11 +467,19 @@
     var anchor = pin.querySelector('.pin-dot') || pin;
     var a = anchor.getBoundingClientRect();
     var roomBox = pin.closest('.shop-room');
+    var storyBox = pin.closest('.story-room');
     var cardBox = pin.closest('.board-card');
     var bounds = roomBox ? roomBox.getBoundingClientRect() : { left: 8, top: 8, right: window.innerWidth - 8, bottom: window.innerHeight - 8 };
     var w = tip.offsetWidth, h = tip.offsetHeight, gap = 8;
     var spots;
-    if (cardBox && !roomBox) {
+    if (storyBox) {
+      var s = storyBox.getBoundingClientRect();
+      spots = [{
+        l: Math.min(Math.max(s.left + 8, a.left - 8), s.right - w - 8),
+        t: s.bottom - h - 8
+      }];
+      bounds = { left: s.left, top: s.top, right: s.right, bottom: s.bottom + 4 };
+    } else if (cardBox && !roomBox) {
       var c = cardBox.getBoundingClientRect();
       var alongBottom = {
         l: Math.min(Math.max(c.left + 8, a.left - w - 10), c.right - w - 8),
