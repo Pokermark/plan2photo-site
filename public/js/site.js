@@ -58,7 +58,7 @@
   var statusEl = document.getElementById('shop-status');
   var store = 'all';
   var tiers = [];
-  var numbersHidden = false;
+  var hotspotsHidden = false;
   var pinToggle = document.getElementById('pin-toggle');
   var partnerOrder = ['Designer Furniture Partner', 'Kitchen & Bath Partner', 'Lighting Partner', 'Finishes Partner'];
   var partnerStore = {
@@ -74,6 +74,64 @@
     var okStore = store === 'all' || el.getAttribute('data-store') === store;
     var okTier = !tiers.length || tiers.indexOf(el.getAttribute('data-tier')) !== -1;
     return okStore && okTier;
+  }
+  // Keep each hotspot tooltip inside the rendering, above the dot, or below/beside when the dot is near an edge.
+  function placePinTip(pin) {
+    var room = pin.closest('.shop-room');
+    var tip = pin.querySelector('.pin-tip');
+    if (!room || !tip || pin.hidden) return;
+    var pad = 8;
+    var gap = 12;
+    tip.style.maxWidth = '';
+    tip.style.left = '50%';
+    tip.style.right = 'auto';
+    tip.style.transform = 'translateX(-50%)';
+    tip.style.top = 'auto';
+    tip.style.bottom = '';
+    var roomRect = room.getBoundingClientRect();
+    var pinRect = pin.getBoundingClientRect();
+    if (roomRect.width < 2 || roomRect.height < 2) return;
+    var maxW = Math.max(96, roomRect.width - pad * 2);
+    if (tip.offsetWidth > maxW) tip.style.maxWidth = maxW + 'px';
+    var tipW = tip.offsetWidth;
+    var tipH = tip.offsetHeight;
+    var arrow = 6;
+    var need = tipH + gap + arrow;
+    var spaceAbove = pinRect.top - roomRect.top;
+    var spaceBelow = roomRect.bottom - pinRect.bottom;
+    var below = spaceAbove < need && spaceBelow > spaceAbove;
+    pin.classList.toggle('tip-below', below);
+    var pinCenter = pinRect.left + pinRect.width / 2;
+    var idealLeft = pinCenter - tipW / 2;
+    var minLeft = roomRect.left + pad;
+    var maxLeft = roomRect.right - pad - tipW;
+    if (maxLeft < minLeft) maxLeft = minLeft;
+    var clampedLeft = Math.min(Math.max(idealLeft, minLeft), maxLeft);
+    tip.style.left = (clampedLeft - pinRect.left) + 'px';
+    tip.style.transform = 'none';
+    var arrowX = pinCenter - clampedLeft;
+    arrowX = Math.max(14, Math.min(tipW - 14, arrowX));
+    tip.style.setProperty('--tip-arrow', arrowX + 'px');
+    if (below) {
+      tip.style.top = (pinRect.height + gap) + 'px';
+      tip.style.bottom = 'auto';
+    } else {
+      tip.style.top = 'auto';
+      tip.style.bottom = (pinRect.height + gap) + 'px';
+    }
+    var tipRect = tip.getBoundingClientRect();
+    var dx = 0;
+    if (tipRect.left < roomRect.left + pad) dx = (roomRect.left + pad) - tipRect.left;
+    else if (tipRect.right > roomRect.right - pad) dx = (roomRect.right - pad) - tipRect.right;
+    if (dx) {
+      clampedLeft += dx;
+      tip.style.left = (clampedLeft - pinRect.left) + 'px';
+      arrowX = Math.max(14, Math.min(tipW - 14, pinCenter - clampedLeft));
+      tip.style.setProperty('--tip-arrow', arrowX + 'px');
+    }
+  }
+  function placePinTips() {
+    root.querySelectorAll('.pin').forEach(placePinTip);
   }
   function setPressed(id, on) {
     root.querySelectorAll('[data-item="' + id + '"]').forEach(function(el){
@@ -91,10 +149,10 @@
       card.hidden = !on;
       if (on) shown++;
     });
-    root.querySelectorAll('.pin').forEach(function(pin){ pin.hidden = numbersHidden || !matches(pin); });
+    root.querySelectorAll('.pin').forEach(function(pin){ pin.hidden = hotspotsHidden || !matches(pin); });
     if (pinToggle) {
-      pinToggle.setAttribute('aria-pressed', numbersHidden ? 'true' : 'false');
-      pinToggle.textContent = numbersHidden ? 'Show numbers' : 'Hide numbers';
+      pinToggle.setAttribute('aria-pressed', hotspotsHidden ? 'true' : 'false');
+      pinToggle.textContent = hotspotsHidden ? 'Show hotspots' : 'Hide hotspots';
     }
     if (noneEl) noneEl.hidden = shown !== 0;
     var selected = all.filter(function(card){ return card.getAttribute('aria-pressed') === 'true'; });
@@ -127,7 +185,7 @@
     if (!any) {
       html = selected.length
         ? '<p class="shop-empty">No selected sample items match this store and price filter. Your other picks stay saved. <button type="button" class="shop-reset">Show all sample items</button></p>'
-        : '<p class="shop-empty">Your list is empty. Click a sample item, or a numbered pin on the rendering, to add it.</p>';
+        : '<p class="shop-empty">Your list is empty. Click a sample item, or a hotspot on the rendering, to add it.</p>';
     } else {
       var hiddenCount = selected.length - visible.length;
       html += '<p class="shop-total"><span><strong>Estimated Room Total</strong> <small>example</small></span><span>' + money(total) + '</span></p>';
@@ -135,6 +193,7 @@
       if (hiddenCount) html += '<p class="shop-disclaimer">' + hiddenCount + (hiddenCount === 1 ? ' other selected sample item is' : ' other selected sample items are') + ' hidden by this filter and ' + (hiddenCount === 1 ? 'stays' : 'stay') + ' on your list. <button type="button" class="shop-reset">Show all sample items</button></p>';
     }
     listEl.innerHTML = html;
+    placePinTips();
     if (totalEl) {
       var totalNote = 'Example pricing';
       if (!selected.length) totalNote += ' · nothing selected';
@@ -178,8 +237,8 @@
       return;
     }
     if (e.target.closest('#pin-toggle')) {
-      numbersHidden = !numbersHidden;
-      if (statusEl) statusEl.textContent = numbersHidden ? 'Numbers hidden on the rendering. The item list is unchanged.' : 'Numbers shown on the rendering for the current store and price filters.';
+      hotspotsHidden = !hotspotsHidden;
+      if (statusEl) statusEl.textContent = hotspotsHidden ? 'Hotspots hidden on the rendering. The item list is unchanged.' : 'Hotspots shown on the rendering for the current store and price filters.';
       render();
       return;
     }
@@ -205,5 +264,17 @@
       render();
     }
   });
+  root.addEventListener('mouseover', function(e) {
+    var pin = e.target.closest('.pin');
+    if (pin && root.contains(pin)) placePinTip(pin);
+  });
+  root.addEventListener('focusin', function(e) {
+    var pin = e.target.closest('.pin');
+    if (pin && root.contains(pin)) placePinTip(pin);
+  });
+  window.addEventListener('resize', placePinTips);
+  window.addEventListener('load', placePinTips);
+  var roomEl = root.querySelector('.shop-room');
+  if (roomEl && 'ResizeObserver' in window) new ResizeObserver(placePinTips).observe(roomEl);
   render();
 })();
