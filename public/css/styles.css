@@ -162,9 +162,19 @@ footer .fine{border-top:1px solid rgba(248,246,242,.12);margin-top:1.8rem;paddin
 .pin-toggle{position:absolute;top:12px;left:12px;z-index:3;border:1px solid rgba(23,21,19,.16);background:rgba(253,252,250,.94);color:var(--ink);border-radius:0;padding:.45rem .7rem;font:inherit;font-weight:500;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:none;min-height:36px}
 .pin-toggle[aria-pressed=true]{background:var(--ink);color:#FDFCFA;border-color:var(--ink)}
 .pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;border-radius:0;background:transparent;color:transparent;padding:0;z-index:2;cursor:pointer;display:grid;place-items:center;box-shadow:none}
+.shop-pins .pin{width:28px;height:28px}
 .pin-dot{width:15px;height:15px;border-radius:50%;border:1.5px solid #FDFCFA;background:rgba(248,246,242,.42);box-shadow:0 0 0 1px rgba(23,21,19,.35);display:block;pointer-events:none}
 .pin[aria-pressed=true] .pin-dot{background:#A6895B;border-color:#FDFCFA;box-shadow:0 0 0 4px rgba(166,137,91,.38)}
 .pin[hidden],.shop-card[hidden]{display:none !important}
+.pin:hover,.pin:focus,.pin:focus-visible{z-index:8}
+.pin-tip{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:.08rem;width:max-content;max-width:220px;padding:.45rem .65rem;background:#171513;color:#FDFCFA;border:1px solid rgba(166,137,91,.55);font-size:.78rem;font-weight:500;line-height:1.25;text-align:left;letter-spacing:0;white-space:normal;pointer-events:none;opacity:0;visibility:hidden;z-index:3}
+.pin-tip-name{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:1.05rem}
+.pin-tip-price{font-weight:500;font-size:.75rem;color:#C6AA78;letter-spacing:.04em}
+.pin:hover>.pin-tip,.pin:focus>.pin-tip,.pin:focus-visible>.pin-tip{opacity:1;visibility:visible}
+.pin-tip::after{content:"";position:absolute;left:var(--tip-arrow,50%);transform:translateX(-50%);border:6px solid transparent;pointer-events:none}
+.pin:not(.tip-below)>.pin-tip::after{top:100%;border-top-color:#171513}
+.pin.tip-below>.pin-tip{bottom:auto;top:calc(100% + 12px)}
+.pin.tip-below>.pin-tip::after{top:auto;bottom:100%;border-bottom-color:#171513}
 .pin:focus-visible,.pin-toggle:focus-visible,.shop-card:focus-visible,.shop-filters button:focus-visible,.shop-remove:focus-visible,.shop-reset:focus-visible,.board-bar button:focus-visible,.board-open:focus-visible,.piece-add:focus-visible,.board-pill:focus-visible,.board-remove:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
 .shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem}
 .shop-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;text-align:left;background:#fff;border:1px solid var(--line);border-radius:0;padding:.85rem .9rem;cursor:pointer;font:inherit;color:inherit;width:100%}
@@ -197,6 +207,9 @@ footer .fine{border-top:1px solid rgba(248,246,242,.12);margin-top:1.8rem;paddin
 .shop-disclaimer,.shop-checkout-note,.shop-empty,.shop-none{font-size:.84rem;color:var(--muted)}
 .shop-none{margin:.7rem 0 0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (min-width:901px){
+  .shop-room-total{position:sticky;top:0;z-index:2}
+}
 
 .crumbs{padding:1.1rem 0 0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
 .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin:0;padding:0;color:var(--muted)}
@@ -308,6 +321,9 @@ body.has-board-pill{padding-bottom:84px}
   .ba-pair{grid-template-columns:1fr}
   .shop-layout{grid-template-columns:1fr}
   .shop-room-wrap,.shop-grid-wrap,.shop-list{grid-column:1;grid-row:auto;position:static;max-height:none;overflow:visible}
+  .shop-room-wrap{order:1}
+  .shop-list{order:2}
+  .shop-grid-wrap{order:3}
   .piece-sheet{grid-template-columns:1fr;margin:0;width:100%;min-height:100%}
   .piece-media img{max-height:52vh}
 }
