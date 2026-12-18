@@ -1,0 +1,33 @@
+# Plan2Photo
+
+> Plan2Photo turns architectural plans and ordinary photos into photorealistic renderings of home exteriors, interiors, backyards, pools and commercial spaces. It is built for homeowners, contractors, builders, remodelers, architects and designers, realtors, landscapers and paint stores.
+
+Canonical site: https://plan2photo.com
+
+## What Plan2Photo does
+
+- Starts from architectural plans or a photo of an existing room, house or yard.
+- Produces photorealistic renderings of exteriors, interiors, pools, backyards and commercial spaces.
+- Lets users describe the shots they want in their own words, such as "the kitchen from the dining room at sunset".
+- Visual Asset Catalog: on the Rendering screen, users browse picture thumbnails and tap to choose furniture and decor, kitchen and bath fixtures and appliances, lighting, plants and landscaping, and exterior finishes. Picks stay in sync with the render options and the AI Design Assistant. As of December 17, 2026 the catalog has 252 thumbnails across 5 categories and is being expanded.
+- Paint colors: look up real Sherwin-Williams, Benjamin Moore and Behr colors by code or name, and compare up to three colors at morning, noon and sunset. Screen colors are close but not exact, so check a real paint chip before buying. Plan2Photo is not affiliated with these paint brands.
+
+## Free preview
+
+- The free preview lets anyone try every feature of the full Plan2Photo app with no account.
+- Free previews are lower resolution (960x540 for 3D renderings, up to 960 pixels on the long side for photo edits), watermarked, have no download or save button, and are deleted after 24 hours.
+- Full-resolution finals and custom render requests handled by the Plan2Photo team are not part of the free preview.
+- Free preview: https://plan2photo-production.up.railway.app/try
+
+## Access and pricing
+
+- Plan2Photo is invite-only while testing. Anyone can join the waiting list for the public release: https://plan2photo.com/pricing#waitlist
+- Early pricing (subject to change): Room set $39, Exterior set $59, Realtor pack $99-149, Trade $89/month, Team $249/month.
+
+## Pages
+
+- [Home](https://plan2photo.com/): overview, how it works, Visual Asset Catalog, who it is for, paint colors
+- [Gallery](https://plan2photo.com/gallery): renderings of exteriors, interiors and commercial spaces, with before-and-after comparisons
+- [Pricing and waiting list](https://plan2photo.com/pricing): early pricing and the waiting list form
+- [About and FAQ](https://plan2photo.com/about): background and answers to common questions
+- [Sitemap](https://plan2photo.com/sitemap.xml)

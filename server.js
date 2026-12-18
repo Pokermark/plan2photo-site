@@ -21,6 +21,9 @@ const ROUTES = { '/': 'index.html', '/gallery': 'gallery.html', '/pricing': 'pri
 const ROLES = ['Homeowner', 'Contractor', 'Remodeler', 'Realtor', 'Landscaper', 'Paint store', 'Designer or architect', 'Other'];
 
 function secHeaders(res) {
+  // SEO: the Railway service hostname is a duplicate of plan2photo.com, so ask search engines not to index it.
+  const reqHost = String((res.req && res.req.headers.host) || '').toLowerCase().split(':')[0];
+  if (reqHost.endsWith('.up.railway.app')) res.setHeader('X-Robots-Tag', 'noindex, follow');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
