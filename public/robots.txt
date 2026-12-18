@@ -1,4 +1,4 @@
-# Plan2Photo marketing site (https://plan2photo.com)
+# Plan2Photo™ marketing site (https://plan2photo.com)
 # All standard search engines and AI search crawlers are welcome on public pages.
 
 User-agent: *
