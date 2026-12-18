@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img">
+  <title>Sample compare-colors layout</title>
+  <rect width="960" height="640" fill="#fbfaf7"/>
+  <text x="36" y="42" fill="#0f5c6e" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="1.5">SAMPLE LAYOUT</text>
+  <text x="36" y="70" fill="#14213a" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="800">Compare colors through the day</text>
+  <text x="36" y="98" fill="#55607a" font-family="Inter, system-ui, sans-serif" font-size="15">Example colors only. No manufacturer names. Screen colors are approximate.</text>
+  <g font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f5c6e">
+    <text x="318" y="146" text-anchor="middle">Morning</text>
+    <text x="548" y="146" text-anchor="middle">Noon</text>
+    <text x="778" y="146" text-anchor="middle">Sunset</text>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#14213a">
+    <text x="36" y="230">Sample color A</text>
+    <text x="36" y="378">Sample color B</text>
+    <text x="36" y="526">Sample color C</text>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="#55607a">
+    <text x="36" y="250">Warm light</text>
+    <text x="36" y="398">Cool light</text>
+    <text x="36" y="546">Soft neutral</text>
+  </g>
+  <!-- row A -->
+  <g>
+    <rect x="230" y="176" width="176" height="112" rx="10" fill="#d9ecf5"/>
+    <rect x="460" y="176" width="176" height="112" rx="10" fill="#f4e7c8"/>
+    <rect x="690" y="176" width="176" height="112" rx="10" fill="#f0c9a0"/>
+  </g>
+  <!-- row B -->
+  <g>
+    <rect x="230" y="324" width="176" height="112" rx="10" fill="#d5e4ee"/>
+    <rect x="460" y="324" width="176" height="112" rx="10" fill="#e7eef3"/>
+    <rect x="690" y="324" width="176" height="112" rx="10" fill="#e7d0c0"/>
+  </g>
+  <!-- row C -->
+  <g>
+    <rect x="230" y="472" width="176" height="112" rx="10" fill="#e7efe4"/>
+    <rect x="460" y="472" width="176" height="112" rx="10" fill="#f7f4ee"/>
+    <rect x="690" y="472" width="176" height="112" rx="10" fill="#f0d2b4"/>
+  </g>
+  <defs>
+    <g id="house">
+      <polygon points="18,48 88,18 158,48" fill="#3e4a5c"/>
+      <rect x="32" y="48" width="112" height="58" fill="currentColor"/>
+      <rect x="74" y="70" width="22" height="36" fill="#6b5344"/>
+      <rect x="46" y="62" width="16" height="14" fill="#d7e7ef"/>
+      <rect x="114" y="62" width="16" height="14" fill="#d7e7ef"/>
+    </g>
+  </defs>
+  <use href="#house" x="238" y="184" color="#f4e2c4"/>
+  <use href="#house" x="468" y="184" color="#f0d09a"/>
+  <use href="#house" x="698" y="184" color="#e7a56d"/>
+  <use href="#house" x="238" y="332" color="#d5e2ec"/>
+  <use href="#house" x="468" y="332" color="#c5d4e1"/>
+  <use href="#house" x="698" y="332" color="#e3bba8"/>
+  <use href="#house" x="238" y="480" color="#e4eee0"/>
+  <use href="#house" x="468" y="480" color="#efe8dc"/>
+  <use href="#house" x="698" y="480" color="#efd0b0"/>
+</svg>

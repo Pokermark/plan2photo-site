@@ -10,7 +10,7 @@
     if('ResizeObserver' in window){new ResizeObserver(size).observe(ba);}
   });
   // gallery filter + lightbox
-  var tabs=document.querySelectorAll('.tabs button');
+  var tabs=document.querySelectorAll('button[data-filter]');
   tabs.forEach(function(t){t.addEventListener('click',function(){
     tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false');});
     var f=t.dataset.filter;
@@ -36,7 +36,7 @@
     msg.hidden=true;btn.disabled=true;btn.textContent='Sending…';
     fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
-      .then(function(res){msg.hidden=false;if(res.ok){msg.className='form-msg ok';msg.textContent='Thank you! You’re on the waiting list. We’ll let you know when Plan2Photo opens to everyone.';f.reset();}
+      .then(function(res){msg.hidden=false;if(res.ok){msg.className='form-msg ok';msg.textContent='Thank you! You’re on the waiting list. We’ll let you know when full-resolution Plan2Photo™ renders are available to everyone.';f.reset();}
         else{msg.className='form-msg err';msg.textContent=res.j.error||'Something went wrong. Please try again.';}})
       .catch(function(){msg.hidden=false;msg.className='form-msg err';msg.textContent='Could not send. Please check your connection and try again.';})
       .finally(function(){btn.disabled=false;btn.textContent='Join the waiting list';});
@@ -44,10 +44,140 @@
 })();
 // "Try it free" buttons: destination comes from one config value (js/config.js)
 (function(){
-  var url = window.P2P_TRY_URL || '/pricing?try=soon#waitlist';
-  var soon = /[?&]try=soon\b/.test(url) || /#waitlist$/.test(url);
-  document.querySelectorAll('[data-try]').forEach(function(a){ a.setAttribute('href', url); if(soon) a.setAttribute('title','Free tryout opening soon'); });
-  document.querySelectorAll('[data-try-note]').forEach(function(n){ n.hidden = !soon; });
-  var banner = document.getElementById('try-soon');
-  if(banner && soon && /[?&]try=soon\b/.test(location.search)) banner.hidden = false;
+  var url = window.P2P_TRY_URL || 'https://plan2photo-production.up.railway.app/try';
+  document.querySelectorAll('[data-try]').forEach(function(a){ a.setAttribute('href', url); });
+})();
+// Sample shoppable room: store pills, price tiers, pins, and My Room Shopping List.
+(function(){
+  var root = document.getElementById('shoppable');
+  if (!root) return;
+  var listEl = document.getElementById('shop-list-body');
+  var countEl = document.getElementById('shop-count');
+  var noneEl = document.getElementById('shop-none');
+  var statusEl = document.getElementById('shop-status');
+  var store = 'all';
+  var tiers = [];
+  var partnerOrder = ['Designer Furniture Partner', 'Kitchen & Bath Partner', 'Lighting Partner', 'Finishes Partner'];
+  function cards() { return [].slice.call(root.querySelectorAll('.shop-card')); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
+  function matches(el) {
+    var okStore = store === 'all' || el.getAttribute('data-store') === store;
+    var okTier = !tiers.length || tiers.indexOf(el.getAttribute('data-tier')) !== -1;
+    return okStore && okTier;
+  }
+  function setPressed(id, on) {
+    root.querySelectorAll('[data-item="' + id + '"]').forEach(function(el){
+      if (!el.hasAttribute('aria-pressed')) return;
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var toggle = el.querySelector('.shop-toggle');
+      if (toggle) toggle.textContent = on ? 'Remove' : 'Add';
+    });
+  }
+  function render() {
+    var all = cards();
+    var shown = 0;
+    all.forEach(function(card){
+      var on = matches(card);
+      card.hidden = !on;
+      if (on) shown++;
+    });
+    root.querySelectorAll('.pin').forEach(function(pin){ pin.hidden = !matches(pin); });
+    if (noneEl) noneEl.hidden = shown !== 0;
+    var selected = all.filter(function(card){ return card.getAttribute('aria-pressed') === 'true'; });
+    var visible = selected.filter(matches);
+    var groups = {};
+    visible.forEach(function(card){
+      var partner = card.getAttribute('data-partner');
+      (groups[partner] || (groups[partner] = [])).push(card);
+    });
+    var html = '';
+    var total = 0;
+    var any = false;
+    partnerOrder.forEach(function(partner){
+      var items = groups[partner];
+      if (!items || !items.length) return;
+      any = true;
+      var sub = 0;
+      html += '<div class="shop-group"><h4>' + esc(partner) + '</h4><p class="shop-partner-note">Example partner</p><ul class="shop-lines">';
+      items.forEach(function(card){
+        var price = Number(card.getAttribute('data-price'));
+        sub += price;
+        html += '<li><div><span class="shop-line-name">' + esc(card.getAttribute('data-name')) + '</span><span class="shop-line-kind">' + esc(card.getAttribute('data-kind')) + ' · example</span></div><div class="shop-line-end"><span>' + money(price) + ' <small>example</small></span><div><button type="button" class="shop-remove" data-remove="' + esc(card.getAttribute('data-item')) + '">Remove</button></div></div></li>';
+      });
+      total += sub;
+      html += '</ul><p class="shop-sub"><span>Example subtotal</span><span>' + money(sub) + '</span></p>';
+      html += '<button type="button" class="btn ghost sm shop-checkout" data-checkout="1" aria-expanded="false">Sample partner checkout</button>';
+      html += '<p class="shop-checkout-note" hidden>Sample only. This preview stays on Plan2Photo™ and does not place an order. On a partner room, checkout opens that retailer&rsquo;s website through a tracked affiliate link. The retailer handles payment, sales tax, freight, and returns. Plan2Photo™ does not hold inventory or take the shopper&rsquo;s payment.</p></div>';
+    });
+    if (!any) {
+      html = selected.length
+        ? '<p class="shop-empty">No selected sample items match this store and price filter. Your other picks stay saved. <button type="button" class="shop-reset">Show all sample items</button></p>'
+        : '<p class="shop-empty">Your list is empty. Click a numbered pin on the rendering or a sample item to add it.</p>';
+    } else {
+      var hiddenCount = selected.length - visible.length;
+      html += '<p class="shop-total"><strong>Example total</strong><span>' + money(total) + '</span></p>';
+      html += '<p class="shop-disclaimer">Sample interactive preview — example items &amp; pricing. Grouped by example retail partner. Not a live catalog.</p>';
+      if (hiddenCount) html += '<p class="shop-disclaimer">' + hiddenCount + (hiddenCount === 1 ? ' other selected sample item is' : ' other selected sample items are') + ' hidden by this filter and ' + (hiddenCount === 1 ? 'stays' : 'stay') + ' on your list. <button type="button" class="shop-reset">Show all sample items</button></p>';
+    }
+    listEl.innerHTML = html;
+    var storeBtn = root.querySelector('.shop-stores button[aria-pressed="true"]');
+    var storeNote = storeBtn ? storeBtn.textContent : 'All Stores';
+    var tierNote = tiers.length ? 'Price filter on' : 'All example prices';
+    if (countEl) countEl.textContent = 'Showing ' + shown + ' of ' + all.length + ' sample items. ' + storeNote + '. ' + tierNote + '. ' + visible.length + ' shown in My Room Shopping List.';
+  }
+  function toggle(id) {
+    var card = root.querySelector('.shop-card[data-item="' + id + '"]');
+    if (!card) return;
+    var on = card.getAttribute('aria-pressed') !== 'true';
+    setPressed(id, on);
+    if (statusEl) statusEl.textContent = (on ? 'Added ' : 'Removed ') + card.getAttribute('data-name') + (on ? ' to ' : ' from ') + 'My Room Shopping List.';
+    render();
+  }
+  function resetFilters() {
+    store = 'all';
+    tiers = [];
+    root.querySelectorAll('.shop-stores button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-store') === 'all' ? 'true' : 'false');
+    });
+    root.querySelectorAll('.shop-tiers button').forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
+    if (statusEl) statusEl.textContent = 'Showing all sample stores and example prices.';
+    render();
+  }
+  root.addEventListener('click', function(e){
+    if (e.target.closest('.shop-reset')) { resetFilters(); return; }
+    var rm = e.target.closest('[data-remove]');
+    if (rm) { toggle(rm.getAttribute('data-remove')); return; }
+    var checkout = e.target.closest('[data-checkout]');
+    if (checkout) {
+      var note = checkout.nextElementSibling;
+      if (!note) return;
+      var open = note.hasAttribute('hidden');
+      note.hidden = !open;
+      checkout.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+    var pin = e.target.closest('.pin');
+    if (pin && root.contains(pin)) { toggle(pin.getAttribute('data-item')); return; }
+    var card = e.target.closest('.shop-card');
+    if (card) { toggle(card.getAttribute('data-item')); return; }
+    var storeBtn = e.target.closest('.shop-stores button');
+    if (storeBtn) {
+      store = storeBtn.getAttribute('data-store');
+      root.querySelectorAll('.shop-stores button').forEach(function(b){
+        b.setAttribute('aria-pressed', b === storeBtn ? 'true' : 'false');
+      });
+      render();
+      return;
+    }
+    var tierBtn = e.target.closest('.shop-tiers button');
+    if (tierBtn) {
+      var tier = tierBtn.getAttribute('data-tier');
+      var idx = tiers.indexOf(tier);
+      if (idx === -1) tiers.push(tier); else tiers.splice(idx, 1);
+      tierBtn.setAttribute('aria-pressed', idx === -1 ? 'true' : 'false');
+      render();
+    }
+  });
+  render();
 })();
