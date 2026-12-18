@@ -10,7 +10,7 @@ Canonical site: https://plan2photo.com
 - Produces photorealistic renderings of exteriors, interiors, pools, backyards and commercial spaces.
 - Lets users describe the shots they want in their own words, such as "the kitchen from the dining room at sunset".
 - Visual Asset Catalog: on the Rendering screen, users browse picture thumbnails and tap to choose furniture and decor, kitchen and bath fixtures and appliances, lighting, plants and landscaping, and exterior finishes. Picks stay in sync with the render options and the AI Design Assistant. As of December 17, 2026 the catalog has 252 thumbnails across 5 categories and is being expanded.
-- Shoppable rooms: the home page includes a sample kitchen rendering with numbered pins and a My Room Shopping List grouped by example retail partner. Sample interactive preview — example items and pricing. Store names, item names, and prices there are illustrative examples, not a live catalog and not real retailers.
+- Shoppable rooms: the home page includes a sample kitchen rendering with circle hotspots and a My Room Shopping List grouped by example retail partner. Sample interactive preview — example items and pricing. Store names, item names, and prices there are illustrative examples, not a live catalog and not real retailers.
 - Paint colors: look up colors by code or name, and compare up to three colors at morning, noon and sunset. Plan2Photo™ is not affiliated with paint manufacturers. Screen colors are close but not exact, so check a real paint chip before buying.
 
 ## Free preview

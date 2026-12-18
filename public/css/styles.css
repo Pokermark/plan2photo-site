@@ -109,29 +109,36 @@ footer .fine{border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;paddin
 .shop-room-wrap{grid-column:1;grid-row:1}
 .shop-grid-wrap{grid-column:1;grid-row:2}
 .shop-list{grid-column:2;grid-row:1 / span 2;position:sticky;top:82px;max-height:calc(100vh - 100px);overflow:auto}
-.shop-room{position:relative;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);background:#ddd}
+.shop-room{position:relative;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);background:#ddd;overflow:visible}
 .shop-room img{width:100%;height:auto;border-radius:var(--radius);display:block}
-.shop-pins{position:absolute;inset:0}
-.pin-toggle{position:absolute;top:12px;left:12px;z-index:3;border:1px solid rgba(20,33,58,.12);background:rgba(255,255,255,.95);color:var(--ink);border-radius:999px;padding:.45rem .9rem;font:inherit;font-weight:800;font-size:.88rem;cursor:pointer;box-shadow:0 2px 10px rgba(20,33,58,.18);min-height:44px}
+.shop-pins{position:absolute;inset:0;overflow:visible}
+.pin-toggle{position:absolute;top:12px;left:12px;z-index:4;border:1px solid rgba(20,33,58,.12);background:rgba(255,255,255,.95);color:var(--ink);border-radius:999px;padding:.45rem .9rem;font:inherit;font-weight:800;font-size:.88rem;cursor:pointer;box-shadow:0 2px 10px rgba(20,33,58,.18);min-height:44px}
 .pin-toggle[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
-.pin{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:var(--store-furniture);color:#fff;font-weight:800;font-size:.82rem;cursor:pointer;box-shadow:0 2px 8px rgba(20,33,58,.28);padding:0;z-index:2;font-family:inherit;display:grid;place-items:center}
-.pin[data-store=furniture]{background:var(--store-furniture)}
-.pin[data-store=kitchen]{background:var(--store-kitchen)}
-.pin[data-store=lighting]{background:var(--store-lighting)}
-.pin[data-store=finishes]{background:var(--store-finishes)}
-.pin[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 5px #c6a15a,0 0 0 9px rgba(198,161,90,.38),0 2px 8px rgba(20,33,58,.28)}
-.pin[aria-pressed=true]::after{content:"✓";position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;background:#f8f1e4;color:#6b4a12;border:1.5px solid #c6a15a;font-size:10px;font-weight:800;display:grid;place-items:center;line-height:1}
+.pin{position:absolute;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;border:2px solid #fff;background-color:var(--store-furniture);background-image:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,255,255,0) 48%);color:#fff;cursor:pointer;box-shadow:0 1px 4px rgba(20,33,58,.45),0 0 0 1px rgba(20,33,58,.16);padding:0;z-index:2;font-family:inherit}
+.pin::before{content:"";position:absolute;inset:-8px;border-radius:50%}
+.pin[data-store=furniture]{background-color:var(--store-furniture)}
+.pin[data-store=kitchen]{background-color:var(--store-kitchen)}
+.pin[data-store=lighting]{background-color:var(--store-lighting)}
+.pin[data-store=finishes]{background-color:var(--store-finishes)}
+.pin[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 5px #c6a15a,0 0 14px 1px rgba(198,161,90,.85)}
+.pin[aria-pressed=true]::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 1px rgba(20,33,58,.12)}
+.pin:hover,.pin:focus,.pin:focus-visible{z-index:8}
+.pin:hover,.pin:focus-visible{box-shadow:0 0 0 4px rgba(255,255,255,.95),0 2px 10px rgba(20,33,58,.4)}
+.pin[aria-pressed=true]:hover,.pin[aria-pressed=true]:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 5px #c6a15a,0 0 16px 2px rgba(198,161,90,.95)}
+.pin-tip{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:.08rem;width:max-content;max-width:220px;padding:.42rem .68rem .4rem;background:rgba(20,33,58,.96);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:10px;box-shadow:0 10px 28px rgba(20,33,58,.32);font-size:.82rem;font-weight:700;line-height:1.25;text-align:left;letter-spacing:0;white-space:normal;pointer-events:none;opacity:0;visibility:hidden;z-index:3}
+.pin-tip-name{font-weight:800}
+.pin-tip-price{font-weight:700;font-size:.78rem;color:#f6e7c1}
+.pin:hover>.pin-tip,.pin:focus>.pin-tip,.pin:focus-visible>.pin-tip{opacity:1;visibility:visible}
+.pin-tip::after{content:"";position:absolute;left:var(--tip-arrow,50%);transform:translateX(-50%);border:6px solid transparent;pointer-events:none}
+.pin:not(.tip-below)>.pin-tip::after{top:100%;border-top-color:rgba(20,33,58,.96)}
+.pin.tip-below>.pin-tip{bottom:auto;top:calc(100% + 12px)}
+.pin.tip-below>.pin-tip::after{top:auto;bottom:100%;border-bottom-color:rgba(20,33,58,.96)}
 .pin[hidden],.shop-card[hidden]{display:none !important}
 #shoppable .steps{margin-top:1.8rem}
 .pin:focus-visible,.pin-toggle:focus-visible,.shop-card:focus-visible,.shop-filters button:focus-visible,.shop-remove:focus-visible,.shop-reset:focus-visible{outline:3px solid rgba(15,92,110,.35);outline-offset:2px}
 .shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.9rem}
-.shop-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.12rem;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.75rem 2.4rem .75rem .85rem;cursor:pointer;font:inherit;color:inherit;width:100%}
+.shop-card{display:flex;flex-direction:column;align-items:flex-start;gap:.12rem;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;cursor:pointer;font:inherit;color:inherit;width:100%}
 .shop-card[aria-pressed=true]{border-color:#c6a15a;background:#fffaf3;box-shadow:0 0 0 2px rgba(198,161,90,.45)}
-.shop-num{position:absolute;top:.65rem;right:.65rem;width:1.55rem;height:1.55rem;border-radius:50%;background:var(--store-furniture);color:#fff;font-size:.78rem;font-weight:800;display:grid;place-items:center}
-.shop-card[data-store=furniture] .shop-num{background:var(--store-furniture)}
-.shop-card[data-store=kitchen] .shop-num{background:var(--store-kitchen)}
-.shop-card[data-store=lighting] .shop-num{background:var(--store-lighting)}
-.shop-card[data-store=finishes] .shop-num{background:var(--store-finishes)}
 .shop-kind{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
 .shop-name{font-weight:800;line-height:1.25}
 .shop-meta{color:var(--muted);font-size:.82rem}
@@ -172,8 +179,9 @@ footer .fine{border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;paddin
 }
 @media (max-width:600px){
   .shop-grid{grid-template-columns:1fr}
-  .pin{width:32px;height:32px;font-size:.75rem}
-  .pin[aria-pressed=true]::after{width:14px;height:14px;font-size:9px;top:-6px;right:-6px}
+  .pin{width:16px;height:16px}
+  .pin::before{inset:-6px}
+  .pin[aria-pressed=true]::after{width:5px;height:5px}
   .shop-room-total{align-items:flex-start}
   .shop-room-total-amt{font-size:1.1rem}
 }
