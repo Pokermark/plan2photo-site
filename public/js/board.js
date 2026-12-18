@@ -6,10 +6,9 @@
   var CATS = ['All', 'Living & Salon', 'Lighting & Chandeliers', "Chef's Kitchen", 'Primary Bath', 'Dining & Entertaining', 'Outdoor & Pool House', 'Wine Cellar & Home Bar'];
   var TIERS = [
     { id: 'all', label: 'All' },
-    { id: 'signature', label: 'Signature $1k–$10k' },
+    { id: 'signature', label: 'Signature under $10k' },
     { id: 'atelier', label: 'Atelier $10k–$25k' },
-    { id: 'estate', label: 'Estate $25k–$100k' },
-    { id: 'bespoke', label: 'Bespoke $100k–$500k' }
+    { id: 'estate', label: 'Estate $25k–$95k' }
   ];
   var catalog = [];
   var ids = load();
@@ -26,7 +25,6 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {} }
   function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
   function tierOf(price) {
-    if (price >= 100000) return 'bespoke';
     if (price >= 25000) return 'estate';
     if (price >= 10000) return 'atelier';
     return 'signature';
@@ -41,6 +39,9 @@
   }
   function has(id) { return ids.indexOf(id) !== -1; }
   function imgUrl(photo, w) {
+    if (photo.indexOf('https://') === 0) {
+      return /[?&]w=\d+/.test(photo) ? photo.replace(/([?&]w=)\d+/, '$1' + w) : photo;
+    }
     return 'https://images.unsplash.com/photo-' + photo + '?auto=format&fit=crop&w=' + w + '&q=80';
   }
   function pinLabel(item, on) {
@@ -81,7 +82,7 @@
     '<div class="board-drawer-body" id="board-drawer-body"></div>' +
     '<div class="board-drawer-foot"><p class="board-budget"><span>Combined budget estimate</span><strong id="board-budget"></strong></p>' +
     '<a class="btn primary" id="board-app" href="' + APP + '">Bring These Pieces Into Your Rendering</a>' +
-    '<p class="caption">Estimates for planning a Plan2Photo™ rendering. Plan2Photo™ holds no inventory and does not sell these pieces.</p></div>';
+    '<p class="caption">Estimates for planning a Plan2Photo™ rendering. Plan2Photo™ holds no inventory and does not sell these pieces. Representative luxury pricing — partner catalog onboarding in progress.</p></div>';
   document.body.appendChild(drawer);
 
   var dlg = document.createElement('dialog');
@@ -91,7 +92,7 @@
     '<div class="piece-media"><img alt="" referrerpolicy="no-referrer"><div class="piece-pin-slot"></div></div>' +
     '<div class="piece-copy"><p class="eyebrow piece-cat"></p><h2 class="piece-name"></h2><p class="piece-price"></p>' +
     '<p class="piece-atelier"></p><p class="piece-notes"></p><p class="piece-dims"></p><p class="piece-tier"></p>' +
-    '<button type="button" class="piece-add"></button><p class="caption">Planning estimate for a Plan2Photo™ rendering. Plan2Photo™ holds no inventory and does not sell this piece.</p></div></div>';
+    '<button type="button" class="piece-add"></button><p class="caption">Planning estimate for a Plan2Photo™ rendering. Plan2Photo™ holds no inventory and does not sell this piece. Representative luxury pricing — partner catalog onboarding in progress.</p></div></div>';
   document.body.appendChild(dlg);
 
   function makePin(item, extra) {
