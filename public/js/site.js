@@ -44,7 +44,7 @@
 })();
 // "Try it free" buttons: destination comes from one config value (js/config.js)
 (function(){
-  var url = window.P2P_TRY_URL || 'https://plan2photo-production.up.railway.app/try';
+  var url = window.P2P_TRY_URL || 'https://plan2photo-app-production.up.railway.app';
   document.querySelectorAll('[data-try]').forEach(function(a){ a.setAttribute('href', url); });
 })();
 // Sample shoppable room: store pills, price tiers, pins, and My Room Shopping List.
