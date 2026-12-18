@@ -1,10 +1,22 @@
 # Plan2Photo™ marketing site (https://plan2photo.com)
-# All standard search engines and AI search crawlers are welcome on public pages.
+# Public marketing, collection and regional pages are open to
+# search engines and AI answer engines. Private and preview routes are not.
 
 User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /api/
+Disallow: /v1/
+Disallow: /account
+Disallow: /cart
+Disallow: /checkout
+Disallow: /projects/
+Disallow: /sessions/
+Disallow: /previews/
+Disallow: /try
+Disallow: /signin
+Disallow: /signup
+Disallow: /reset
 
 # Search engines
 User-agent: Googlebot
@@ -16,8 +28,19 @@ User-agent: Slurp
 Allow: /
 Disallow: /admin
 Disallow: /api/
+Disallow: /v1/
+Disallow: /account
+Disallow: /cart
+Disallow: /checkout
+Disallow: /projects/
+Disallow: /sessions/
+Disallow: /previews/
+Disallow: /try
+Disallow: /signin
+Disallow: /signup
+Disallow: /reset
 
-# AI search and assistant crawlers
+# AI search and assistant crawlers (kept welcome, as on the current site)
 User-agent: GPTBot
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
@@ -31,5 +54,16 @@ User-agent: Applebot-Extended
 Allow: /
 Disallow: /admin
 Disallow: /api/
+Disallow: /v1/
+Disallow: /account
+Disallow: /cart
+Disallow: /checkout
+Disallow: /projects/
+Disallow: /sessions/
+Disallow: /previews/
+Disallow: /try
+Disallow: /signin
+Disallow: /signup
+Disallow: /reset
 
 Sitemap: https://plan2photo.com/sitemap.xml

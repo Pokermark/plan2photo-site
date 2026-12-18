@@ -115,6 +115,54 @@ async function handleWaitlist(req, res) {
   return json(res, 200, { ok: true });
 }
 
+
+// ---- shelter & rescue contact form (For Shelters & Rescues page) ----
+const SHELTER_FILE = path.join(DATA_DIR, 'shelter-inquiries.jsonl');
+const ORG_TYPES = ['Municipal or county shelter', 'Nonprofit rescue', 'Other (please describe)'];
+const LISTED = ['Yes', 'No', 'Not sure'];
+const HELP = ['We\u2019d like our dogs included', 'Please confirm our listing', 'We\u2019d prefer our dogs not be shown', 'We have a question'];
+function readShelterEntries() {
+  let txt = '';
+  try { txt = fs.readFileSync(SHELTER_FILE, 'utf8'); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  const out = [];
+  for (const line of txt.split('\n')) { if (!line.trim()) continue; try { out.push(JSON.parse(line)); } catch (e) {} }
+  return out;
+}
+async function handleShelter(req, res) {
+  if (limited(clientIp(req))) return json(res, 429, { error: 'Too many requests. Please try again in a few minutes.' });
+  let raw; try { raw = await readBody(req, 20000); } catch (e) { return json(res, 413, { error: 'Request too large.' }); }
+  let data = {};
+  const ct = String(req.headers['content-type'] || '');
+  try {
+    if (ct.includes('application/json')) data = JSON.parse(raw || '{}');
+    else { for (const [k, v] of new URLSearchParams(raw)) data[k] = v; }
+  } catch (e) { return json(res, 400, { error: 'Invalid request.' }); }
+  const clean = s => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim();
+  if (clean(data.website2)) return json(res, 200, { ok: true }); // honeypot
+  const entry = {
+    id: crypto.randomUUID(), createdAt: new Date().toISOString(),
+    org: clean(data.org).slice(0, 160), orgType: clean(data.orgType), contactName: clean(data.contactName).slice(0, 120),
+    email: clean(data.email).toLowerCase().slice(0, 200), phone: clean(data.phone).slice(0, 40), orgWebsite: clean(data.orgWebsite).slice(0, 300),
+    location: clean(data.location).slice(0, 160), listed: clean(data.listed), help: clean(data.help), message: clean(data.message).slice(0, 2000),
+    confirmedShelterOrRescue: data.confirm === true || data.confirm === 'true' || data.confirm === 'on',
+  };
+  if (!entry.org) return json(res, 400, { error: 'Please enter your organization name.' });
+  if (!ORG_TYPES.includes(entry.orgType)) return json(res, 400, { error: 'Please choose your organization type.' });
+  if (!entry.contactName) return json(res, 400, { error: 'Please enter your name and role.' });
+  if (!EMAIL_RE.test(entry.email)) return json(res, 400, { error: 'Please enter a valid email address.' });
+  if (!entry.location) return json(res, 400, { error: 'Please enter your city, state, and ZIP code.' });
+  if (!LISTED.includes(entry.listed)) return json(res, 400, { error: 'Please tell us whether you use a public shelter listing service.' });
+  if (!HELP.includes(entry.help)) return json(res, 400, { error: 'Please tell us how we can help.' });
+  if (!entry.confirmedShelterOrRescue) return json(res, 400, { error: 'Please confirm your organization is an animal shelter or rescue, not a breeder, and does not sell dogs.' });
+  entry.priority = entry.help === 'We\u2019d prefer our dogs not be shown' ? 'removal request' : 'normal';
+  try {
+    const fd = fs.openSync(SHELTER_FILE, 'a');
+    try { fs.writeSync(fd, JSON.stringify(entry) + '\n'); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+  } catch (e) { console.error('shelter inquiry write failed:', e.code); return json(res, 500, { error: 'Could not send your note. Please try again later.' }); }
+  console.log('shelter inquiry saved', entry.id, entry.priority);
+  return json(res, 200, { ok: true });
+}
+
 // ---- admin ----
 function safeEq(a, b) { const A = Buffer.from(String(a)), B = Buffer.from(String(b)); return A.length === B.length && crypto.timingSafeEqual(A, B); }
 function parseCookies(req) { const o = {}; String(req.headers.cookie || '').split(';').forEach(p => { const i = p.indexOf('='); if (i > 0) o[p.slice(0, i).trim()] = decodeURIComponent(p.slice(i + 1).trim()); }); return o; }
@@ -150,6 +198,14 @@ async function handleAdmin(req, res, url) {
     if (/^[0-9a-f-]{36}$/.test(id)) { appendLine({ deleted: id, at: new Date().toISOString() }); console.log('waitlist entry deleted', id); }
     secHeaders(res); res.writeHead(303, Object.assign({ Location: '/admin' }, noStore)); return res.end();
   }
+  if (url.pathname === '/admin/shelters.json') { const se = readShelterEntries(); return json(res, 200, { count: se.length, entries: se }); }
+  if (url.pathname === '/admin/shelters.csv') {
+    const se = readShelterEntries().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+    const q = x => '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"';
+    const cols = ['id', 'createdAt', 'priority', 'org', 'orgType', 'contactName', 'email', 'phone', 'orgWebsite', 'location', 'listed', 'help', 'message', 'confirmedShelterOrRescue'];
+    const csv = [cols.join(',')].concat(se.map(e => cols.map(c => q(c === 'createdAt' ? ctTime(e.createdAt) : e[c])).join(','))).join('\n') + '\n';
+    return send(res, 200, csv, 'text/csv; charset=utf-8', Object.assign({ 'Content-Disposition': 'attachment; filename="plan2photo-shelter-inquiries.csv"' }, noStore));
+  }
   const entries = readEntries().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
   if (url.pathname === '/admin/entries.json') return json(res, 200, { count: entries.length, entries });
   if (url.pathname === '/admin/entries.csv') {
@@ -182,13 +238,21 @@ const server = http.createServer((req, res) => {
     if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed' });
     return handleWaitlist(req, res).catch(() => json(res, 500, { error: 'Server error' }));
   }
+  if (url.pathname === '/api/shelter-inquiry') {
+    if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed' });
+    return handleShelter(req, res).catch(() => json(res, 500, { error: 'Server error' }));
+  }
   if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
     if (!['GET', 'HEAD', 'POST'].includes(req.method)) return send(res, 405, 'Method not allowed');
     return handleAdmin(req, res, url).catch(() => send(res, 500, 'Server error'));
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   let p; try { p = decodeURIComponent(url.pathname); } catch (e) { return send(res, 400, 'Bad request'); }
+  // SEO: trailing-slash URLs 301 to the clean no-slash form (except the home page).
+  if (p.length > 1 && p.endsWith('/')) { secHeaders(res); res.writeHead(301, { Location: p.replace(/\/+$/, '') + url.search }); return res.end(); }
   if (ROUTES[p]) return serveFile(req, res, path.join(PUBLIC, ROUTES[p]));
+  const htmlClean = p.replace(/\.html$/, '');
+  if (p.endsWith('.html') && p !== '/404.html' && fs.existsSync(path.join(PUBLIC, htmlClean + '.html')) && path.normalize(path.join(PUBLIC, htmlClean)).startsWith(PUBLIC + path.sep)) { secHeaders(res); res.writeHead(301, { Location: htmlClean === '/index' ? '/' : htmlClean }); return res.end(); }
   if (/^\/(gallery|pricing|about)\.html$/.test(p) || p === '/index.html') { secHeaders(res); res.writeHead(301, { Location: p === '/index.html' ? '/' : p.replace('.html', '') }); return res.end(); }
   const file = path.normalize(path.join(PUBLIC, p));
   if (!file.startsWith(PUBLIC + path.sep)) return serve404(res);
