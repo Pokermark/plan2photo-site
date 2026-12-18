@@ -44,7 +44,7 @@
 })();
 // "Try it free" buttons: destination comes from one config value (js/config.js)
 (function(){
-  var url = window.P2P_TRY_URL || 'https://plan2photo-app-production.up.railway.app';
+  var url = window.P2P_TRY_URL || 'https://app.plan2photo.com';
   document.querySelectorAll('[data-try]').forEach(function(a){ a.setAttribute('href', url); });
 })();
 // Sample shoppable room: store pills, price tiers, pins, and My Room Shopping List.
@@ -58,7 +58,7 @@
   var statusEl = document.getElementById('shop-status');
   var store = 'all';
   var tiers = [];
-  var numbersHidden = false;
+  var hotspotsHidden = false;
   var pinToggle = document.getElementById('pin-toggle');
   var partnerOrder = ['Designer Furniture Partner', 'Kitchen & Bath Partner', 'Lighting Partner', 'Finishes Partner'];
   var partnerStore = {
@@ -91,10 +91,10 @@
       card.hidden = !on;
       if (on) shown++;
     });
-    root.querySelectorAll('.pin').forEach(function(pin){ pin.hidden = numbersHidden || !matches(pin); });
+    root.querySelectorAll('.pin').forEach(function(pin){ pin.hidden = hotspotsHidden || !matches(pin); });
     if (pinToggle) {
-      pinToggle.setAttribute('aria-pressed', numbersHidden ? 'true' : 'false');
-      pinToggle.textContent = numbersHidden ? 'Show numbers' : 'Hide numbers';
+      pinToggle.setAttribute('aria-pressed', hotspotsHidden ? 'true' : 'false');
+      pinToggle.textContent = hotspotsHidden ? 'Show hotspots' : 'Hide hotspots';
     }
     if (noneEl) noneEl.hidden = shown !== 0;
     var selected = all.filter(function(card){ return card.getAttribute('aria-pressed') === 'true'; });
@@ -120,18 +120,16 @@
         html += '<li><div><span class="shop-line-name">' + esc(card.getAttribute('data-name')) + '</span><span class="shop-line-kind">' + esc(card.getAttribute('data-kind')) + ' · example</span></div><div class="shop-line-end"><span>' + money(price) + ' <small>example</small></span><div><button type="button" class="shop-remove" data-remove="' + esc(card.getAttribute('data-item')) + '">Remove</button></div></div></li>';
       });
       total += sub;
-      html += '</ul><p class="shop-sub"><span>Example subtotal</span><span>' + money(sub) + '</span></p>';
-      html += '<button type="button" class="btn ghost sm shop-checkout" data-checkout="1" aria-expanded="false">Sample partner checkout</button>';
-      html += '<p class="shop-checkout-note" hidden>Sample only. This preview stays on Plan2Photo™ and does not place an order. On a partner room, checkout opens that retailer&rsquo;s website through a tracked affiliate link. The retailer handles payment, sales tax, freight, and returns. Plan2Photo™ does not hold inventory or take the shopper&rsquo;s payment.</p></div>';
+      html += '</ul><p class="shop-sub"><span>Example subtotal</span><span>' + money(sub) + '</span></p></div>';
     });
     if (!any) {
       html = selected.length
         ? '<p class="shop-empty">No selected sample items match this store and price filter. Your other picks stay saved. <button type="button" class="shop-reset">Show all sample items</button></p>'
-        : '<p class="shop-empty">Your list is empty. Click a sample item, or a numbered pin on the rendering, to add it.</p>';
+        : '<p class="shop-empty">Your list is empty. Click a circle on the rendering, or a sample piece, to add it.</p>';
     } else {
       var hiddenCount = selected.length - visible.length;
       html += '<p class="shop-total"><span><strong>Estimated Room Total</strong> <small>example</small></span><span>' + money(total) + '</span></p>';
-      html += '<p class="shop-disclaimer">Sample interactive preview — example items &amp; pricing. Grouped by example retail partner. Not a live catalog.</p>';
+      html += '<p class="shop-disclaimer">Sample interactive preview. Example pieces and prices, so you can see how a Plan2Photo™ rendering is shopped. Not a live catalog.</p>';
       if (hiddenCount) html += '<p class="shop-disclaimer">' + hiddenCount + (hiddenCount === 1 ? ' other selected sample item is' : ' other selected sample items are') + ' hidden by this filter and ' + (hiddenCount === 1 ? 'stays' : 'stay') + ' on your list. <button type="button" class="shop-reset">Show all sample items</button></p>';
     }
     listEl.innerHTML = html;
@@ -178,8 +176,8 @@
       return;
     }
     if (e.target.closest('#pin-toggle')) {
-      numbersHidden = !numbersHidden;
-      if (statusEl) statusEl.textContent = numbersHidden ? 'Numbers hidden on the rendering. The item list is unchanged.' : 'Numbers shown on the rendering for the current store and price filters.';
+      hotspotsHidden = !hotspotsHidden;
+      if (statusEl) statusEl.textContent = hotspotsHidden ? 'Hotspots hidden on the rendering. The item list is unchanged.' : 'Hotspots shown on the rendering for the current filters.';
       render();
       return;
     }
@@ -206,4 +204,63 @@
     }
   });
   render();
+})();
+// Circle hotspots: a fixed tooltip so the name and price are never clipped by the photo.
+(function () {
+  var tip = document.createElement('div');
+  tip.id = 'p2p-tip';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  var nameEl = document.createElement('strong');
+  var priceEl = document.createElement('span');
+  tip.appendChild(nameEl);
+  tip.appendChild(priceEl);
+  document.body.appendChild(tip);
+  var current = null;
+  function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
+  function hide() { tip.hidden = true; current = null; }
+  function pinOf(t) { return t && t.closest ? t.closest('.pin') : null; }
+  function place(pin) {
+    if (!pin || pin.hidden || !pin.isConnected) { hide(); return; }
+    var name = pin.getAttribute('data-name') || '';
+    var price = pin.getAttribute('data-price');
+    if (!name) { hide(); return; }
+    var host = pin.closest('dialog') || document.body;
+    if (tip.parentNode !== host) host.appendChild(tip);
+    nameEl.textContent = name;
+    priceEl.textContent = price ? money(price) : '';
+    tip.hidden = false;
+    var anchor = pin.querySelector('.pin-dot') || pin;
+    var r = anchor.getBoundingClientRect();
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = r.left + r.width / 2 - w / 2;
+    var top = r.top - h - 10;
+    if (top < 8) top = r.bottom + 10;
+    if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 10);
+    if (left < 8) left = 8;
+    if (left + w > window.innerWidth - 8) left = Math.max(8, window.innerWidth - 8 - w);
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+    current = pin;
+  }
+  document.addEventListener('mouseover', function (e) {
+    var pin = pinOf(e.target);
+    if (pin) place(pin);
+  });
+  document.addEventListener('mouseout', function (e) {
+    var pin = pinOf(e.target);
+    if (!pin || pin !== current) return;
+    if (e.relatedTarget && pin.contains(e.relatedTarget)) return;
+    hide();
+  });
+  document.addEventListener('focusin', function (e) {
+    var pin = pinOf(e.target);
+    if (pin) place(pin);
+  });
+  document.addEventListener('focusout', function (e) {
+    var pin = pinOf(e.target);
+    if (pin && pin === current) hide();
+  });
+  window.addEventListener('scroll', function () { if (current) place(current); }, true);
+  window.addEventListener('resize', function () { if (current) place(current); });
 })();

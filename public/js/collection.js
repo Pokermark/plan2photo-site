@@ -39,18 +39,6 @@
     apply();
   }
 
-  // Affiliate links: plain retailer links until a network is approved and enabled in /data/affiliate-config.json.
-  // When enabled, each link can be wrapped by its network's link template. Until then nothing changes.
-  fetch('/data/affiliate-config.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (cfg) {
-    if (!cfg || !cfg.enabled) return;
-    document.querySelectorAll('a.cat-link[data-network]').forEach(function (a) {
-      var n = cfg.networks && cfg.networks[a.dataset.network];
-      if (!n || !n.enabled || !n.trackingId || !n.linkTemplate) return;
-      a.href = n.linkTemplate.replace('{trackingId}', encodeURIComponent(n.trackingId)).replace('{url}', encodeURIComponent(a.href));
-      a.rel = 'noopener noreferrer sponsored';
-    });
-  }).catch(function () {});
-
   // ZIP-code to region matching (kept in the browser; not sent anywhere and not added to links).
   var form = document.getElementById('zip-form');
   if (form) {
