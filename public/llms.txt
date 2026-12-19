@@ -27,7 +27,7 @@ Canonical site: https://plan2photo.com
 
 ## Pages
 
-- [Home](https://plan2photo.com/): two-path home with the hook "See your room before you build — and shop every piece in it", the Homeowners & Designers and Showrooms & Dealers paths, and the sample shoppable kitchen
+- [Home](https://plan2photo.com/): two-path home with the hook "See your room before you build.", the Homeowners & Designers and Showrooms & Dealers paths, and the sample kitchen with architectural labels. Shopping each piece opens when verified partner prices are live.
 - [Homeowners & Designers](https://plan2photo.com/homeowners-designers): Path 1, floor plan or photo to a rendered room, with the Verified Partner Catalog launching as partner feeds go live, and the free preview terms
 - [Showrooms & Dealers](https://plan2photo.com/showrooms-dealers): Path 2, for lumber yards, kitchen and bath shops, furniture dealers, lighting showrooms and retailers. Also the inquiry for the Verified Partner Catalog
 - [Verified Partner Catalog](https://plan2photo.com/designer-luxury-collection): opening soon. Six editorial categories — Living & Salon, Dining & Kitchen, Architectural Lighting, Plumbing & Fixtures, Rugs & Surfaces, Outdoor Living. No placeholder products and no guessed prices. Open to every visitor, with no login
