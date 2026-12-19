@@ -250,6 +250,16 @@ const server = http.createServer((req, res) => {
   let p; try { p = decodeURIComponent(url.pathname); } catch (e) { return send(res, 400, 'Bad request'); }
   // SEO: trailing-slash URLs 301 to the clean no-slash form (except the home page).
   if (p.length > 1 && p.endsWith('/')) { secHeaders(res); res.writeHead(301, { Location: p.replace(/\/+$/, '') + url.search }); return res.end(); }
+  const LEGACY = {
+    '/homeowners': '/homeowners-designers',
+    '/designer-luxury-collection/under-500': '/designer-luxury-collection',
+    '/designer-luxury-collection/500-1000': '/designer-luxury-collection',
+    '/designer-luxury-collection/1000-2000': '/designer-luxury-collection',
+    '/designer-luxury-collection/2000-plus': '/designer-luxury-collection',
+    '/designer-luxury-collection/luxury-5000-plus': '/designer-luxury-collection',
+    '/designer-luxury-collection/estate-25000-plus': '/designer-luxury-collection'
+  };
+  if (LEGACY[p]) { secHeaders(res); res.writeHead(301, { Location: LEGACY[p] + url.search }); return res.end(); }
   if (ROUTES[p]) return serveFile(req, res, path.join(PUBLIC, ROUTES[p]));
   const htmlClean = p.replace(/\.html$/, '');
   if (p.endsWith('.html') && p !== '/404.html' && fs.existsSync(path.join(PUBLIC, htmlClean + '.html')) && path.normalize(path.join(PUBLIC, htmlClean)).startsWith(PUBLIC + path.sep)) { secHeaders(res); res.writeHead(301, { Location: htmlClean === '/index' ? '/' : htmlClean }); return res.end(); }
