@@ -201,9 +201,9 @@ footer .fine{border-top:1px solid rgba(212,180,131,.2);margin-top:1.8rem;padding
 .shop-pins .pin{width:56px;height:56px}
 .shop-pins .pin::before{content:"";position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%) scale(.82);border-radius:50%;background:radial-gradient(circle, rgba(212,180,131,.42) 0%, rgba(212,180,131,.14) 36%, rgba(212,180,131,0) 70%);opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;z-index:0}
 .shop-pins .pin:hover::before,.shop-pins .pin:focus-visible::before,.shop-pins .pin.is-hot::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.pin-dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #F7F1E6;background:rgba(22,17,14,.35);box-shadow:0 0 0 1px rgba(16,10,8,.9), 0 0 0 3px rgba(244,237,227,.35);display:block;pointer-events:none;position:relative;z-index:1}
-.pin:hover .pin-dot,.pin:focus-visible .pin-dot,.pin.is-hot .pin-dot{background:#D4B483;border-color:#F7F1E6;box-shadow:0 0 0 1px rgba(16,10,8,.9), 0 0 0 4px rgba(212,180,131,.55), 0 0 14px rgba(212,180,131,.75)}
-.pin[aria-pressed=true] .pin-dot{background:#D4B483;border-color:#F7F1E6;box-shadow:0 0 0 1.5px rgba(16,10,8,.92), 0 0 0 5px rgba(212,180,131,.62), 0 0 12px rgba(212,180,131,.5)}
+.pin-dot{width:11px;height:11px;border-radius:50%;border:1.25px solid #F7F1E6;background:rgba(22,17,14,.35);box-shadow:0 0 0 1px rgba(16,10,8,.9), 0 0 0 2.25px rgba(244,237,227,.35);display:block;pointer-events:none;position:relative;z-index:1}
+.pin:hover .pin-dot,.pin:focus-visible .pin-dot,.pin.is-hot .pin-dot{background:#D4B483;border-color:#F7F1E6;box-shadow:0 0 0 1px rgba(16,10,8,.9), 0 0 0 3px rgba(212,180,131,.55), 0 0 11px rgba(212,180,131,.75)}
+.pin[aria-pressed=true] .pin-dot{background:#D4B483;border-color:#F7F1E6;box-shadow:0 0 0 1.25px rgba(16,10,8,.92), 0 0 0 3.75px rgba(212,180,131,.62), 0 0 10px rgba(212,180,131,.5)}
 .pin[hidden],.shop-card[hidden]{display:none !important}
 .pin:hover,.pin:focus,.pin:focus-visible,.pin.is-hot{z-index:8}
 .pin>.pin-tip{display:none !important}
