@@ -10,7 +10,7 @@ Canonical site: https://plan2photo.com
 - Produces photorealistic renderings of exteriors, interiors, pools, backyards and commercial spaces.
 - Lets users describe the shots they want in their own words, such as "the kitchen from the dining room at sunset".
 - Visual Asset Catalog: on the Rendering screen, users browse picture thumbnails and tap to choose furniture and decor, kitchen and bath fixtures and appliances, lighting, plants and landscaping, and exterior finishes. Picks stay in sync with the render options and the AI Design Assistant. As of December 17, 2026 the catalog has 252 thumbnails across 5 categories and is being expanded.
-- Shoppable rooms: the home page includes a sample kitchen rendering with circle hotspots and a My Room Shopping List grouped by example retail partner. Sample interactive preview — example items and pricing. Store names, item names, and prices there are illustrative examples, not a live catalog and not real retailers.
+- Shoppable rooms: the home page includes a kitchen rendering with circle hotspots and a Shopping List of architectural item names. Verified Partner Pricing — Coming Soon. No placeholder products, no guessed prices, and no third-party retailer names.
 - Paint colors: look up colors by code or name, and compare up to three colors at morning, noon and sunset. Plan2Photo™ is not affiliated with paint manufacturers. Screen colors are close but not exact, so check a real paint chip before buying.
 
 ## Free preview
@@ -28,11 +28,10 @@ Canonical site: https://plan2photo.com
 ## Pages
 
 - [Home](https://plan2photo.com/): two-path home with the hook "See your room before you build — and shop every piece in it", the Homeowners & Designers and Showrooms & Dealers paths, and the sample shoppable kitchen
-- [Homeowners & Designers](https://plan2photo.com/homeowners-designers): Path 1, floor plan or photo to a rendered room you can shop, with price tiers and the free preview terms
-- [Showrooms & Dealers](https://plan2photo.com/showrooms-dealers): Path 2, for lumber yards, kitchen and bath shops, furniture dealers, lighting showrooms and retailers
-- [Designer & Luxury Collection](https://plan2photo.com/designer-luxury-collection): a masonry board of individual pieces, from signature works to bespoke kitchen installations. Representative luxury pricing — partner catalog onboarding in progress. Hover a photograph for the plain-English name and price. Click the circle to add the piece to the Shopping List (My Room Board), or open the photo to see just that item. Open to every visitor, with no login
-- [Price tiers](https://plan2photo.com/designer-luxury-collection/under-500): also /500-1000, /1000-2000, /2000-plus, /luxury-5000-plus and /estate-25000-plus under /designer-luxury-collection
-- [Regional and ZIP-code matching](https://plan2photo.com/designer-luxury-collection/regions): enter a ZIP code to see your region; regional showroom listings are not connected yet
+- [Homeowners & Designers](https://plan2photo.com/homeowners-designers): Path 1, floor plan or photo to a rendered room, with the Verified Partner Catalog launching as partner feeds go live, and the free preview terms
+- [Showrooms & Dealers](https://plan2photo.com/showrooms-dealers): Path 2, for lumber yards, kitchen and bath shops, furniture dealers, lighting showrooms and retailers. Also the inquiry for the Verified Partner Catalog
+- [Verified Partner Catalog](https://plan2photo.com/designer-luxury-collection): opening soon. Six editorial categories — Living & Salon, Dining & Kitchen, Architectural Lighting, Plumbing & Fixtures, Rugs & Surfaces, Outdoor Living. No placeholder products and no guessed prices. Open to every visitor, with no login
+- [Regional and ZIP-code matching](https://plan2photo.com/designer-luxury-collection/regions): enter a ZIP code to see your region; regional showroom listings are not connected yet. Former price-tier URLs redirect here to the catalog preview
 
 - [Home, earlier overview](https://plan2photo.com/): overview, how it works, sample shoppable room and My Room Shopping List, Visual Asset Catalog, who it is for, paint colors
 - [Gallery](https://plan2photo.com/gallery): renderings of exteriors, interiors and commercial spaces, with before-and-after comparisons

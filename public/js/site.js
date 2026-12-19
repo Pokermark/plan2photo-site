@@ -47,7 +47,7 @@
   var url = window.P2P_TRY_URL || 'https://app.plan2photo.com';
   document.querySelectorAll('[data-try]').forEach(function(a){ a.setAttribute('href', url); });
 })();
-// Sample shoppable room: store pills, price tiers, pins, and My Room Shopping List.
+// Sample shoppable room: category filters, pins, and My Room Shopping List. No product prices.
 (function(){
   var root = document.getElementById('shoppable');
   if (!root) return;
@@ -57,23 +57,20 @@
   var noneEl = document.getElementById('shop-none');
   var statusEl = document.getElementById('shop-status');
   var store = 'all';
-  var tiers = [];
   var hotspotsHidden = false;
   var pinToggle = document.getElementById('pin-toggle');
-  var partnerOrder = ['Designer Furniture Partner', 'Kitchen & Bath Partner', 'Lighting Partner', 'Finishes Partner'];
+  var COMING = 'Verified Partner Pricing — Coming Soon';
+  var partnerOrder = ['Furniture', 'Kitchen & Bath', 'Lighting', 'Finishes'];
   var partnerStore = {
-    'Designer Furniture Partner': 'furniture',
-    'Kitchen & Bath Partner': 'kitchen',
-    'Lighting Partner': 'lighting',
-    'Finishes Partner': 'finishes'
+    'Furniture': 'furniture',
+    'Kitchen & Bath': 'kitchen',
+    'Lighting': 'lighting',
+    'Finishes': 'finishes'
   };
   function cards() { return [].slice.call(root.querySelectorAll('.shop-card')); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
   function matches(el) {
-    var okStore = store === 'all' || el.getAttribute('data-store') === store;
-    var okTier = !tiers.length || tiers.indexOf(el.getAttribute('data-tier')) !== -1;
-    return okStore && okTier;
+    return store === 'all' || el.getAttribute('data-store') === store;
   }
   // Keep each hotspot tooltip inside the rendering, above the dot, or below/beside when the dot is near an edge.
   function placePinTip(pin) {
@@ -166,47 +163,38 @@
       (groups[partner] || (groups[partner] = [])).push(card);
     });
     var html = '';
-    var total = 0;
     var any = false;
     partnerOrder.forEach(function(partner){
       var items = groups[partner];
       if (!items || !items.length) return;
       any = true;
-      var sub = 0;
       var storeKey = partnerStore[partner] || 'furniture';
-      html += '<div class="shop-group"><h4><span class="store-dot" data-store="' + storeKey + '" aria-hidden="true"></span><span>' + esc(partner) + '</span></h4><p class="shop-partner-note">Example partner</p><ul class="shop-lines">';
+      html += '<div class="shop-group"><h4><span class="store-dot" data-store="' + storeKey + '" aria-hidden="true"></span><span>' + esc(partner) + '</span></h4><ul class="shop-lines">';
       items.forEach(function(card){
-        var price = Number(card.getAttribute('data-price'));
-        sub += price;
-        html += '<li><div><span class="shop-line-name">' + esc(card.getAttribute('data-name')) + '</span><span class="shop-line-kind">' + esc(card.getAttribute('data-kind')) + ' · example</span></div><div class="shop-line-end"><span>' + money(price) + ' <small>example</small></span><div><button type="button" class="shop-remove" data-remove="' + esc(card.getAttribute('data-item')) + '">Remove</button></div></div></li>';
+        html += '<li><div><span class="shop-line-name">' + esc(card.getAttribute('data-name')) + '</span><span class="shop-line-kind">' + esc(card.getAttribute('data-kind')) + '</span></div><div class="shop-line-end"><span class="shop-line-soon">' + COMING + '</span><div><button type="button" class="shop-remove" data-remove="' + esc(card.getAttribute('data-item')) + '">Remove</button></div></div></li>';
       });
-      total += sub;
-      html += '</ul><p class="shop-sub"><span>Example subtotal</span><span>' + money(sub) + '</span></p></div>';
+      html += '</ul></div>';
     });
     if (!any) {
       html = selected.length
-        ? '<p class="shop-empty">No selected sample items match this store and price filter. Your other picks stay saved. <button type="button" class="shop-reset">Show all sample items</button></p>'
-        : '<p class="shop-empty">Your Shopping List is empty. Hover a circle to see the piece and price, then click the circle to add it.</p>';
+        ? '<p class="shop-empty">No selected pieces match this category. Your other picks stay saved. <button type="button" class="shop-reset">Show every category</button></p>'
+        : '<p class="shop-empty">Your Shopping List is empty. Hover a circle to see the piece, then click the circle to add it.</p>';
     } else {
       var hiddenCount = selected.length - visible.length;
-      html += '<p class="shop-total"><span><strong>Estimated Room Total</strong> <small>example</small></span><span>' + money(total) + '</span></p>';
-      html += '<p class="shop-disclaimer">Sample interactive preview. Example pieces and prices, so you can see how a Plan2Photo™ rendering is shopped. Not a live catalog.</p>';
-      if (hiddenCount) html += '<p class="shop-disclaimer">' + hiddenCount + (hiddenCount === 1 ? ' other selected sample item is' : ' other selected sample items are') + ' hidden by this filter and ' + (hiddenCount === 1 ? 'stays' : 'stay') + ' on your list. <button type="button" class="shop-reset">Show all sample items</button></p>';
+      html += '<p class="shop-disclaimer">Architectural labels on this rendering. ' + COMING + '. Not a live catalog, and not an offer of sale.</p>';
+      if (hiddenCount) html += '<p class="shop-disclaimer">' + hiddenCount + (hiddenCount === 1 ? ' other selected piece is' : ' other selected pieces are') + ' hidden by this category and ' + (hiddenCount === 1 ? 'stays' : 'stay') + ' on your list. <button type="button" class="shop-reset">Show every category</button></p>';
     }
     listEl.innerHTML = html;
     placePinTips();
     if (totalEl) {
-      var totalNote = 'Example pricing';
-      if (!selected.length) totalNote += ' · nothing selected';
-      else if (!any) totalNote += ' · no selected items match this filter';
-      totalEl.innerHTML = '<div><span class="shop-room-total-label">Shopping List total</span><span class="shop-room-total-note">' + totalNote + '</span></div><span class="shop-room-total-amt">' + money(any ? total : 0) + ' <small>example</small></span>';
+      var totalNote = selected.length ? (any ? 'Live prices arrive with partner feeds' : 'No selected pieces match this category') : 'Nothing selected yet';
+      totalEl.innerHTML = '<div><span class="shop-room-total-label">Verified Partner Pricing</span><span class="shop-room-total-note">' + totalNote + '</span></div>';
     }
     if (window.p2pRefreshTip) window.p2pRefreshTip();
     syncRoomAdd();
     var storeBtn = root.querySelector('.shop-stores button[aria-pressed="true"]');
-    var storeNote = storeBtn ? storeBtn.textContent.replace(/\s+/g, ' ').trim() : 'All Stores';
-    var tierNote = tiers.length ? 'Price filter on' : 'All example prices';
-    if (countEl) countEl.textContent = 'Showing ' + shown + ' of ' + all.length + ' sample items. ' + storeNote + '. ' + tierNote + '. ' + visible.length + ' shown in My Room Shopping List.';
+    var storeNote = storeBtn ? storeBtn.textContent.replace(/\s+/g, ' ').trim() : 'All categories';
+    if (countEl) countEl.textContent = 'Showing ' + shown + ' of ' + all.length + ' labeled pieces. ' + storeNote + '. ' + visible.length + ' shown in the Shopping List. ' + COMING + '.';
   }
   function toggle(id) {
     var card = root.querySelector('.shop-card[data-item="' + id + '"]');
@@ -218,12 +206,10 @@
   }
   function resetFilters() {
     store = 'all';
-    tiers = [];
     root.querySelectorAll('.shop-stores button').forEach(function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-store') === 'all' ? 'true' : 'false');
     });
-    root.querySelectorAll('.shop-tiers button').forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
-    if (statusEl) statusEl.textContent = 'Showing all sample stores and example prices.';
+    if (statusEl) statusEl.textContent = 'Showing every category. ' + COMING + '.';
     render();
   }
   var roomDlg = document.createElement('dialog');
@@ -234,7 +220,7 @@
     '<div class="piece-copy"><p class="eyebrow piece-cat"></p><h2 class="piece-name"></h2><p class="piece-price"></p>' +
     '<p class="piece-atelier"></p><p class="piece-notes"></p>' +
     '<button type="button" class="piece-add"></button>' +
-    '<p class="caption">Sample preview. This close-up is the piece on the rendering. Example price, not a live offer. Plan2Photo™ holds no inventory.</p></div></div>';
+    '<p class="caption">This close-up is the piece on the rendering. Verified Partner Pricing — Coming Soon. Plan2Photo™ holds no inventory.</p></div></div>';
   document.body.appendChild(roomDlg);
   function syncRoomAdd() {
     var id = roomDlg.dataset.item;
@@ -263,8 +249,8 @@
     roomDlg.dataset.item = id;
     roomDlg.querySelector('.piece-cat').textContent = card.getAttribute('data-kind') || 'Piece';
     roomDlg.querySelector('.piece-name').textContent = name;
-    roomDlg.querySelector('.piece-price').textContent = money(card.getAttribute('data-price')) + ' example';
-    roomDlg.querySelector('.piece-atelier').textContent = 'Sample · ' + (card.getAttribute('data-partner') || 'example');
+    roomDlg.querySelector('.piece-price').textContent = COMING;
+    roomDlg.querySelector('.piece-atelier').textContent = card.getAttribute('data-partner') || '';
     roomDlg.querySelector('.piece-notes').textContent = card.getAttribute('data-blurb') || '';
     syncRoomAdd();
     if (typeof roomDlg.showModal === 'function') roomDlg.showModal();
@@ -306,7 +292,7 @@
     }
     if (e.target.closest('#pin-toggle')) {
       hotspotsHidden = !hotspotsHidden;
-      if (statusEl) statusEl.textContent = hotspotsHidden ? 'Hotspots hidden on the rendering. The item list is unchanged.' : 'Hotspots shown on the rendering for the current store and price filters.';
+      if (statusEl) statusEl.textContent = hotspotsHidden ? 'Hotspots hidden on the rendering. The item list is unchanged.' : 'Hotspots shown on the rendering for the current category.';
       render();
       return;
     }
@@ -330,14 +316,6 @@
       render();
       return;
     }
-    var tierBtn = e.target.closest('.shop-tiers button');
-    if (tierBtn) {
-      var tier = tierBtn.getAttribute('data-tier');
-      var idx = tiers.indexOf(tier);
-      if (idx === -1) tiers.push(tier); else tiers.splice(idx, 1);
-      tierBtn.setAttribute('aria-pressed', idx === -1 ? 'true' : 'false');
-      render();
-    }
   });
   root.addEventListener('mouseover', function(e) {
     var pin = e.target.closest('.pin');
@@ -353,7 +331,7 @@
   if (roomEl && 'ResizeObserver' in window) new ResizeObserver(placePinTips).observe(roomEl);
   render();
 })();
-// Compact hover tag: name, price, and a close-up crop on room hotspots.
+// Compact hover tag: architectural name, coming-soon pricing, and a close-up crop.
 (function () {
   var tip = document.createElement('div');
   tip.id = 'p2p-tip';
@@ -390,11 +368,7 @@
   tip.appendChild(cues);
   document.body.appendChild(tip);
   var current = null;
-  function money(n) {
-    var num = Number(String(n).replace(/[^0-9.]/g, ''));
-    if (!isFinite(num)) return '';
-    return '$' + num.toLocaleString('en-US');
-  }
+  var COMING = 'Verified Partner Pricing — Coming Soon';
   function coarse() { return window.matchMedia('(pointer: coarse)').matches; }
   function clearHot() {
     document.querySelectorAll('.pin.is-hot').forEach(function (p) { p.classList.remove('is-hot'); });
@@ -408,22 +382,16 @@
   }
   function meta(pin) {
     var name = pin.getAttribute('data-name') || '';
-    var price = pin.getAttribute('data-price') || '';
     if (!name) {
       var id = pin.getAttribute('data-item');
       var card = id && document.querySelector('.shop-card[data-item="' + id + '"]');
-      if (card) {
-        name = card.getAttribute('data-name') || '';
-        price = card.getAttribute('data-price') || price;
-      }
+      if (card) name = card.getAttribute('data-name') || '';
     }
     if (!name) {
       var inline = pin.querySelector('.pin-tip-name');
       if (inline) name = inline.textContent || '';
-      var inlinePrice = pin.querySelector('.pin-tip-price');
-      if (!price && inlinePrice) price = inlinePrice.textContent || '';
     }
-    return { name: name, price: price };
+    return { name: name };
   }
   function pinOf(node) {
     if (!node || !node.closest) return null;
@@ -441,7 +409,7 @@
     var host = pin.closest('dialog') || document.body;
     if (tip.parentNode !== host) host.appendChild(tip);
     nameEl.textContent = info.name;
-    priceEl.textContent = info.price ? money(info.price) : '';
+    priceEl.textContent = COMING;
     var on = pin.getAttribute('aria-pressed') === 'true';
     addCue.textContent = on ? '✓' : '+';
     addCue.setAttribute('aria-label', on ? 'Remove from Shopping List' : 'Add to Shopping List');

@@ -71,13 +71,13 @@
     function show(zip) {
       if (!/^\d{5}$/.test(zip)) { out.textContent = 'Please enter a 5-digit ZIP code.'; return; }
       var r = lookup(zip);
-      if (!r) { out.textContent = 'We could not match ' + zip + ' to a U.S. region. Showing pieces from every region.'; return; }
+      if (!r) { out.textContent = 'We could not match ' + zip + ' to a U.S. region. Regional showroom listings are not connected yet.'; return; }
       var area = gulf(zip) ? 'Mississippi Gulf Coast, ' : '';
-      out.textContent = 'ZIP code ' + zip + ' is in ' + area + r[0] + ' (' + r[1] + ' region). Showing all pieces; regional showroom and pickup listings are not connected yet.';
+      out.textContent = 'ZIP code ' + zip + ' is in ' + area + r[0] + ' (' + r[1] + ' region). Verified Partner Catalog — launching as partner feeds go live. Regional showroom listings are not connected yet.';
       try { localStorage.setItem('p2p_zip', zip); } catch (e) {}
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); show(input.value.trim()); });
-    if (clear) clear.addEventListener('click', function () { input.value = ''; out.textContent = 'No ZIP code entered. Showing pieces from every region.'; try { localStorage.removeItem('p2p_zip'); } catch (e) {} });
+    if (clear) clear.addEventListener('click', function () { input.value = ''; out.textContent = 'No ZIP code entered. Regional showroom listings are not connected yet.'; try { localStorage.removeItem('p2p_zip'); } catch (e) {} });
     try { var saved = localStorage.getItem('p2p_zip'); if (saved) { input.value = saved; show(saved); } } catch (e) {}
   }
 })();
