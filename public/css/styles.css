@@ -130,7 +130,7 @@ dialog.lb::backdrop{background:rgba(10,8,6,.88)}
 .lb button{position:absolute;border:1px solid rgba(212,180,131,.55);background:rgba(22,17,14,.9);color:var(--ivory);width:40px;height:40px;border-radius:50%;font-size:1rem;cursor:pointer;display:grid;place-items:center}
 .lb .close{top:10px;right:10px}.lb .prev{left:10px;top:calc(50% - 22px)}.lb .next{right:10px;top:calc(50% - 22px)}
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.price-grid.two{grid-template-columns:repeat(2,1fr);max-width:860px}
+.price-grid.two{grid-template-columns:repeat(2,1fr)}
 .price-free-wrap{max-width:820px;margin:0 auto}
 .price{display:flex;flex-direction:column}
 .price .amt{font-family:"Cormorant Garamond",Georgia,serif;font-size:3rem;font-weight:500;letter-spacing:-.02em}
