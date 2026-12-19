@@ -29,33 +29,75 @@ function secHeaders(res) {
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 }
+function failSafe(res, code, body) {
+  try {
+    if (res.writableEnded || res.destroyed) return;
+    if (res.headersSent) { res.end(); return; }
+    res.writeHead(code || 400, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(body || 'Bad request');
+  } catch (e) { try { res.destroy(); } catch (e2) {} }
+}
+function isSafeHeaderValue(value) {
+  const v = String(value == null ? '' : value);
+  if (!v || /[\u0000-\u0008\u000a-\u001f\u007f]/.test(v)) return false;
+  try { http.validateHeaderValue('Location', v); return true; } catch (e) { return false; }
+}
+function safeLocation(location) {
+  const raw = String(location == null ? '' : location);
+  if (isSafeHeaderValue(raw)) return raw;
+  try {
+    const encoded = encodeURI(raw);
+    if (isSafeHeaderValue(encoded)) return encoded;
+  } catch (e) {}
+  return '';
+}
 function send(res, code, body, type, extra) {
-  secHeaders(res);
-  res.writeHead(code, Object.assign({ 'Content-Type': type || 'text/plain; charset=utf-8' }, extra || {}));
-  res.end(body);
+  try {
+    secHeaders(res);
+    res.writeHead(code, Object.assign({ 'Content-Type': type || 'text/plain; charset=utf-8' }, extra || {}));
+    res.end(body);
+  } catch (e) { failSafe(res, 400, 'Bad request'); }
 }
 function json(res, code, obj) { send(res, code, JSON.stringify(obj), 'application/json; charset=utf-8', { 'Cache-Control': 'no-store' }); }
+function redirect(res, code, location, extra) {
+  const loc = safeLocation(location);
+  if (!loc) return send(res, 400, 'Bad request');
+  try {
+    secHeaders(res);
+    res.writeHead(code, Object.assign({ Location: loc }, extra || {}));
+    res.end();
+  } catch (e) { failSafe(res, 400, 'Bad request'); }
+}
+function hasUnsafeUrlChars(s) {
+  return /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(String(s || ''));
+}
 
 function serveFile(req, res, file, code) {
   fs.stat(file, (err, st) => {
-    if (err || !st.isFile()) return notFound(req, res);
-    const ext = path.extname(file).toLowerCase();
-    const type = TYPES[ext] || 'application/octet-stream';
-    const etag = '"' + st.size.toString(16) + '-' + Math.round(st.mtimeMs).toString(16) + '"';
-    const cache = ext === '.html' ? 'no-cache' : (['.webp', '.jpg', '.png', '.svg', '.ico'].includes(ext) ? 'public, max-age=604800' : 'public, max-age=3600');
-    secHeaders(res);
-    if (req.headers['if-none-match'] === etag) { res.writeHead(304, { ETag: etag, 'Cache-Control': cache }); return res.end(); }
-    const headers = { 'Content-Type': type, 'Cache-Control': cache, ETag: etag };
-    const compressible = ['.html', '.css', '.js', '.svg', '.txt', '.xml', '.json'].includes(ext);
-    const ae = String(req.headers['accept-encoding'] || '');
-    let stream = fs.createReadStream(file);
-    if (compressible && /\bgzip\b/.test(ae)) { headers['Content-Encoding'] = 'gzip'; headers['Vary'] = 'Accept-Encoding'; res.writeHead(code || 200, headers); stream.pipe(zlib.createGzip()).pipe(res); }
-    else { headers['Content-Length'] = st.size; res.writeHead(code || 200, headers); if (req.method === 'HEAD') return res.end(); stream.pipe(res); }
+    try {
+      if (err || !st.isFile()) return notFound(req, res);
+      const ext = path.extname(file).toLowerCase();
+      const type = TYPES[ext] || 'application/octet-stream';
+      const etag = '"' + st.size.toString(16) + '-' + Math.round(st.mtimeMs).toString(16) + '"';
+      const cache = ext === '.html' ? 'no-cache' : (['.webp', '.jpg', '.png', '.svg', '.ico'].includes(ext) ? 'public, max-age=604800' : 'public, max-age=3600');
+      secHeaders(res);
+      if (req.headers['if-none-match'] === etag) { res.writeHead(304, { ETag: etag, 'Cache-Control': cache }); return res.end(); }
+      const headers = { 'Content-Type': type, 'Cache-Control': cache, ETag: etag };
+      const compressible = ['.html', '.css', '.js', '.svg', '.txt', '.xml', '.json'].includes(ext);
+      const ae = String(req.headers['accept-encoding'] || '');
+      let stream = fs.createReadStream(file);
+      stream.on('error', () => failSafe(res, 500, 'Server error'));
+      if (compressible && /\bgzip\b/.test(ae)) { headers['Content-Encoding'] = 'gzip'; headers['Vary'] = 'Accept-Encoding'; res.writeHead(code || 200, headers); stream.pipe(zlib.createGzip()).pipe(res); }
+      else { headers['Content-Length'] = st.size; res.writeHead(code || 200, headers); if (req.method === 'HEAD') return res.end(); stream.pipe(res); }
+    } catch (e) { failSafe(res, 400, 'Bad request'); }
   });
 }
 function notFound(req, res) { serve404(res); }
 function serve404(res) {
-  fs.readFile(path.join(PUBLIC, '404.html'), (err, buf) => send(res, 404, err ? 'Not found' : buf, 'text/html; charset=utf-8', { 'Cache-Control': 'no-cache' }));
+  fs.readFile(path.join(PUBLIC, '404.html'), (err, buf) => {
+    try { send(res, 404, err ? 'Not found' : buf, 'text/html; charset=utf-8', { 'Cache-Control': 'no-cache' }); }
+    catch (e) { failSafe(res, 404, 'Not found'); }
+  });
 }
 
 // ---- waitlist storage (append-only JSON lines on the persistent volume) ----
@@ -165,7 +207,18 @@ async function handleShelter(req, res) {
 
 // ---- admin ----
 function safeEq(a, b) { const A = Buffer.from(String(a)), B = Buffer.from(String(b)); return A.length === B.length && crypto.timingSafeEqual(A, B); }
-function parseCookies(req) { const o = {}; String(req.headers.cookie || '').split(';').forEach(p => { const i = p.indexOf('='); if (i > 0) o[p.slice(0, i).trim()] = decodeURIComponent(p.slice(i + 1).trim()); }); return o; }
+function parseCookies(req) {
+  const o = {};
+  String(req.headers.cookie || '').split(';').forEach(p => {
+    const i = p.indexOf('=');
+    if (i > 0) {
+      const k = p.slice(0, i).trim();
+      const v = p.slice(i + 1).trim();
+      try { o[k] = decodeURIComponent(v); } catch (e) { o[k] = v; }
+    }
+  });
+  return o;
+}
 function adminAuthed(req) {
   if (!ADMIN_TOKEN) return false;
   const h = String(req.headers.authorization || '');
@@ -182,21 +235,21 @@ async function handleAdmin(req, res, url) {
     let raw = ''; try { raw = await readBody(req, 5000); } catch (e) {}
     const tok = new URLSearchParams(raw).get('token') || '';
     if (ADMIN_TOKEN && safeEq(tok, ADMIN_TOKEN)) {
-      secHeaders(res); res.writeHead(303, Object.assign({ Location: '/admin', 'Set-Cookie': `p2p_admin=${encodeURIComponent(tok)}; HttpOnly; Secure; SameSite=Strict; Path=/admin; Max-Age=43200` }, noStore)); return res.end();
+      return redirect(res, 303, '/admin', Object.assign({ 'Set-Cookie': `p2p_admin=${encodeURIComponent(tok)}; HttpOnly; Secure; SameSite=Strict; Path=/admin; Max-Age=43200` }, noStore));
     }
     return loginPage(res, 401, 'That token was not accepted.');
   }
-  if (url.pathname === '/admin/logout') { secHeaders(res); res.writeHead(303, Object.assign({ Location: '/admin', 'Set-Cookie': 'p2p_admin=; HttpOnly; Secure; SameSite=Strict; Path=/admin; Max-Age=0' }, noStore)); return res.end(); }
+  if (url.pathname === '/admin/logout') return redirect(res, 303, '/admin', Object.assign({ 'Set-Cookie': 'p2p_admin=; HttpOnly; Secure; SameSite=Strict; Path=/admin; Max-Age=0' }, noStore));
   const qTok = url.searchParams.get('token');
   if (qTok && ADMIN_TOKEN && safeEq(qTok, ADMIN_TOKEN)) {
-    secHeaders(res); res.writeHead(303, Object.assign({ Location: url.pathname.startsWith('/admin/entries') ? url.pathname + '?dl=1' : '/admin', 'Set-Cookie': `p2p_admin=${encodeURIComponent(qTok)}; HttpOnly; Secure; SameSite=Strict; Path=/admin; Max-Age=43200` }, noStore)); return res.end();
+    return redirect(res, 303, url.pathname.startsWith('/admin/entries') ? url.pathname + '?dl=1' : '/admin', Object.assign({ 'Set-Cookie': `p2p_admin=${encodeURIComponent(qTok)}; HttpOnly; Secure; SameSite=Strict; Path=/admin; Max-Age=43200` }, noStore));
   }
   if (!adminAuthed(req)) return loginPage(res, 401);
   if (url.pathname === '/admin/delete' && req.method === 'POST') {
     let raw = ''; try { raw = await readBody(req, 5000); } catch (e) {}
     const id = new URLSearchParams(raw).get('id') || '';
     if (/^[0-9a-f-]{36}$/.test(id)) { appendLine({ deleted: id, at: new Date().toISOString() }); console.log('waitlist entry deleted', id); }
-    secHeaders(res); res.writeHead(303, Object.assign({ Location: '/admin' }, noStore)); return res.end();
+    return redirect(res, 303, '/admin', noStore);
   }
   if (url.pathname === '/admin/shelters.json') { const se = readShelterEntries(); return json(res, 200, { count: se.length, entries: se }); }
   if (url.pathname === '/admin/shelters.csv') {
@@ -227,11 +280,13 @@ function loginPage(res, code, err) {
   return send(res, code, html, 'text/html; charset=utf-8', { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
 }
 
-const server = http.createServer((req, res) => {
+function handleRequest(req, res) {
+  if (hasUnsafeUrlChars(req.url)) return send(res, 400, 'Bad request');
   const host = String(req.headers.host || '').toLowerCase().split(':')[0];
   let url; try { url = new URL(req.url, 'http://' + (host || 'localhost')); } catch (e) { return send(res, 400, 'Bad request'); }
+  if (hasUnsafeUrlChars(url.pathname) || hasUnsafeUrlChars(url.search)) return send(res, 400, 'Bad request');
   if (host === 'www.' + CANONICAL_HOST && (req.method === 'GET' || req.method === 'HEAD')) {
-    secHeaders(res); res.writeHead(301, { Location: 'https://' + CANONICAL_HOST + req.url }); return res.end();
+    return redirect(res, 301, 'https://' + CANONICAL_HOST + req.url);
   }
   if (url.pathname === '/healthz') return send(res, 200, 'ok');
   if (url.pathname === '/api/waitlist') {
@@ -248,8 +303,9 @@ const server = http.createServer((req, res) => {
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   let p; try { p = decodeURIComponent(url.pathname); } catch (e) { return send(res, 400, 'Bad request'); }
+  if (hasUnsafeUrlChars(p)) return send(res, 400, 'Bad request');
   // SEO: trailing-slash URLs 301 to the clean no-slash form (except the home page).
-  if (p.length > 1 && p.endsWith('/')) { secHeaders(res); res.writeHead(301, { Location: p.replace(/\/+$/, '') + url.search }); return res.end(); }
+  if (p.length > 1 && p.endsWith('/')) return redirect(res, 301, p.replace(/\/+$/, '') + url.search);
   const LEGACY = {
     '/homeowners': '/homeowners-designers',
     '/designer-luxury-collection/under-500': '/designer-luxury-collection',
@@ -259,14 +315,38 @@ const server = http.createServer((req, res) => {
     '/designer-luxury-collection/luxury-5000-plus': '/designer-luxury-collection',
     '/designer-luxury-collection/estate-25000-plus': '/designer-luxury-collection'
   };
-  if (LEGACY[p]) { secHeaders(res); res.writeHead(301, { Location: LEGACY[p] + url.search }); return res.end(); }
+  if (LEGACY[p]) return redirect(res, 301, LEGACY[p] + url.search);
   if (ROUTES[p]) return serveFile(req, res, path.join(PUBLIC, ROUTES[p]));
   const htmlClean = p.replace(/\.html$/, '');
-  if (p.endsWith('.html') && p !== '/404.html' && fs.existsSync(path.join(PUBLIC, htmlClean + '.html')) && path.normalize(path.join(PUBLIC, htmlClean)).startsWith(PUBLIC + path.sep)) { secHeaders(res); res.writeHead(301, { Location: htmlClean === '/index' ? '/' : htmlClean }); return res.end(); }
-  if (/^\/(gallery|pricing|about)\.html$/.test(p) || p === '/index.html') { secHeaders(res); res.writeHead(301, { Location: p === '/index.html' ? '/' : p.replace('.html', '') }); return res.end(); }
-  const file = path.normalize(path.join(PUBLIC, p));
+  let htmlCleanFile = '';
+  try { htmlCleanFile = path.join(PUBLIC, htmlClean + '.html'); } catch (e) { return send(res, 400, 'Bad request'); }
+  if (p.endsWith('.html') && p !== '/404.html' && fs.existsSync(htmlCleanFile) && path.normalize(path.join(PUBLIC, htmlClean)).startsWith(PUBLIC + path.sep)) { return redirect(res, 301, htmlClean === '/index' ? '/' : htmlClean); }
+  if (/^\/(gallery|pricing|about)\.html$/.test(p) || p === '/index.html') { return redirect(res, 301, p === '/index.html' ? '/' : p.replace('.html', '')); }
+  let file;
+  try { file = path.normalize(path.join(PUBLIC, p)); } catch (e) { return send(res, 400, 'Bad request'); }
   if (!file.startsWith(PUBLIC + path.sep)) return serve404(res);
-  if (fs.existsSync(file + '.html') && !path.extname(p)) return serveFile(req, res, file + '.html');
+  try {
+    if (fs.existsSync(file + '.html') && !path.extname(p)) return serveFile(req, res, file + '.html');
+  } catch (e) { return send(res, 400, 'Bad request'); }
   return serveFile(req, res, file);
+}
+
+const server = http.createServer((req, res) => {
+  try { handleRequest(req, res); }
+  catch (err) {
+    console.error('request failed', err && err.code);
+    failSafe(res, 400, 'Bad request');
+  }
 });
-server.listen(PORT, '0.0.0.0', () => console.log(`plan2photo-site listening on ${PORT}; data dir ${DATA_DIR}; admin ${ADMIN_TOKEN ? 'enabled' : 'DISABLED (ADMIN_TOKEN not set)'}`));
+server.on('clientError', (err, socket) => {
+  try {
+    if (socket.writable) socket.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');
+    else socket.destroy();
+  } catch (e) { try { socket.destroy(); } catch (e2) {} }
+});
+process.on('uncaughtException', err => { console.error('uncaughtException', err && err.code); });
+process.on('unhandledRejection', err => { console.error('unhandledRejection', err && err.code); });
+if (require.main === module) {
+  server.listen(PORT, '0.0.0.0', () => console.log(`plan2photo-site listening on ${server.address().port}; data dir ${DATA_DIR}; admin ${ADMIN_TOKEN ? 'enabled' : 'DISABLED (ADMIN_TOKEN not set)'}`));
+}
+module.exports = { server };
