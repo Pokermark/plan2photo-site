@@ -300,3 +300,81 @@ describe('free everyday pricing copy', () => {
     assert.match(saved, /homeowner@example.com/);
   });
 });
+
+describe('gallery kitchen cabinet comparison', () => {
+  const assets = [
+    'int-kitchen-painted-shaker.jpg',
+    'int-kitchen-painted-shaker.webp',
+    'int-kitchen-painted-shaker-800.webp',
+    'int-kitchen-painted-raised-panel.jpg',
+    'int-kitchen-painted-raised-panel.webp',
+    'int-kitchen-painted-raised-panel-800.webp',
+    'int-kitchen-wood-shaker.jpg',
+    'int-kitchen-wood-shaker.webp',
+    'int-kitchen-wood-shaker-800.webp',
+    'int-kitchen-wood-raised-panel.jpg',
+    'int-kitchen-wood-raised-panel.webp',
+    'int-kitchen-wood-raised-panel-800.webp',
+  ];
+
+  it('shows the paired kitchen cabinet comparison on /gallery', async () => {
+    const res = await request({ path: '/gallery' });
+    assert.equal(res.status, 200);
+    const html = res.body;
+    assert.match(html, /Same Kitchen, Different Cabinet Door Styles &amp; Finishes/);
+    assert.match(html, /Plan2Photo™ lets homeowners, designers, and builders compare cabinet door styles \(flat-panel Shaker vs\. raised panel\) and finishes \(painted vs\. stained wood\) inside the exact same kitchen before ordering cabinets/);
+    assert.match(html, /Painted cream-white cabinets/);
+    assert.match(html, /Stained wood cabinets/);
+    const paintedShaker = html.indexOf('/img/int-kitchen-painted-shaker.jpg');
+    const paintedRaised = html.indexOf('/img/int-kitchen-painted-raised-panel.jpg');
+    const woodShaker = html.indexOf('/img/int-kitchen-wood-shaker.jpg');
+    const woodRaised = html.indexOf('/img/int-kitchen-wood-raised-panel.jpg');
+    assert.ok(paintedShaker > -1, 'missing painted Shaker image');
+    assert.ok(paintedRaised > paintedShaker, 'painted raised-panel should follow painted Shaker');
+    assert.ok(woodShaker > paintedRaised, 'stained wood Shaker should follow the painted row');
+    assert.ok(woodRaised > woodShaker, 'stained wood raised-panel should follow stained wood Shaker');
+    assert.match(html, /alt="Painted cream-white cabinets with flat-panel Shaker doors"/);
+    assert.match(html, /alt="Painted cream-white cabinets with raised-panel doors"/);
+    assert.match(html, /alt="Stained wood cabinets with flat-panel Shaker doors"/);
+    assert.match(html, /alt="Stained wood cabinets with raised-panel doors"/);
+    assert.match(html, /int-kitchen-painted-shaker-800\.webp/);
+    assert.match(html, /int-kitchen-wood-raised-panel-800\.webp/);
+    assert.doesNotMatch(html, /Plan2Photo®/);
+    assert.doesNotMatch(html, /\$\d/);
+  });
+
+  it('uses the stained wood raised-panel kitchen in the homepage hero', async () => {
+    const res = await request({ path: '/' });
+    assert.equal(res.status, 200);
+    const html = res.body;
+    const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf('id="luxury-exteriors"'));
+    assert.match(hero, /int-kitchen-wood-raised-panel\.jpg/);
+    assert.match(hero, /int-kitchen-wood-raised-panel\.webp/);
+    assert.match(hero, /int-kitchen-wood-raised-panel-800\.webp/);
+    assert.match(hero, /Photorealistic Plan2Photo™ rendering of a kitchen with stained wood raised-panel cabinets/);
+    assert.match(hero, /circles on the pendant light, bar stool, faucet, and range hood/);
+    assert.match(hero, /data-name="Glass Dome Pendant Light"[^>]*left:39\.6%;top:28\.2%/);
+    assert.match(hero, /data-name="Stained Wood Range Hood"[^>]*left:62%;top:31\.6%/);
+    assert.match(hero, /data-name="Chrome Kitchen Faucet"[^>]*left:16\.8%;top:50\.1%/);
+    assert.match(hero, /data-name="Wood Bar Stool"[^>]*left:37\.4%;top:86\.4%/);
+    assert.doesNotMatch(hero, /\/img\/int-kitchen\.jpg/);
+    assert.match(html, /Houses rendered before they are built/);
+    assert.match(html, /ext-coastal-home\.jpg/);
+    assert.match(html, /ext-limestone-timber\.jpg/);
+    assert.match(html, /ext-lowcountry-estate\.jpg/);
+    assert.match(html, /ext-contemporary-stucco\.jpg/);
+    assert.match(html, /id="shoppable"/);
+    assert.match(html, /Photorealistic Plan2Photo™ kitchen rendering used as a sample shoppable room/);
+    assert.doesNotMatch(html, /Plan2Photo®/);
+  });
+
+  it('serves the kitchen comparison JPEG and WebP assets', async () => {
+    for (const file of assets) {
+      const res = await request({ path: '/img/' + file });
+      assert.equal(res.status, 200, file + ' should be served');
+      const type = res.headers['content-type'] || '';
+      if (file.endsWith('.jpg')) assert.match(type, /image\/jpeg/);
+      else assert.match(type, /image\/webp/);
+    }
+  });
+});
