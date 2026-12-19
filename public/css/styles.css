@@ -116,6 +116,7 @@ blockquote.story footer{margin-top:.7rem;color:var(--muted);font-family:"DM Sans
 .tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--brass)}
 .group h2{margin-top:1.6rem}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.grid.luxury-exteriors{grid-template-columns:repeat(2,1fr)}
 .tile{position:relative;border:1px solid var(--line);padding:0;border-radius:0;overflow:hidden;cursor:zoom-in;background:var(--photo);box-shadow:var(--shadow);text-align:left}
 .tile img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s ease}
 .tile:hover img{transform:scale(1.03)}
@@ -391,7 +392,7 @@ body.has-board-pill{padding-bottom:84px}
   .nav ul{display:none;position:absolute;top:var(--header);left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;padding:.6rem 1.1rem 1rem;border-bottom:1px solid var(--line)}
   .nav ul.open{display:flex}
   .nav ul li .btn{width:100%}
-  .steps,.aud,.price-grid,.grid,.path-grid,.tier-cards,.catalog-grid,.catalog-cta{grid-template-columns:1fr}
+  .steps,.aud,.price-grid,.grid,.grid.luxury-exteriors,.path-grid,.tier-cards,.catalog-grid,.catalog-cta{grid-template-columns:1fr}
   form.wait .row{grid-template-columns:1fr}
   .hero-actions .btn{width:100%}
   .shop-grid{grid-template-columns:1fr}
