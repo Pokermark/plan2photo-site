@@ -117,6 +117,12 @@ blockquote.story footer{margin-top:.7rem;color:var(--muted);font-family:"DM Sans
 .group h2{margin-top:1.6rem}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .grid.luxury-exteriors{grid-template-columns:repeat(2,1fr)}
+.luxury-showcase{margin-top:1.6rem}
+.luxury-showcase figure{margin:0;position:relative;border:1px solid var(--line);overflow:hidden;background:var(--photo);box-shadow:var(--shadow)}
+.luxury-showcase picture,.luxury-showcase img{display:block;width:100%}
+.luxury-showcase img{aspect-ratio:16/10;object-fit:cover}
+.luxury-showcase figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem .9rem .75rem;color:var(--ivory);font-weight:500;font-size:.92rem;font-family:"Cormorant Garamond",Georgia,serif;background:linear-gradient(transparent,rgba(12,8,6,.72))}
+.luxury-showcase-link{margin:1.15rem 0 0}
 .tile{position:relative;border:1px solid var(--line);padding:0;border-radius:0;overflow:hidden;cursor:zoom-in;background:var(--photo);box-shadow:var(--shadow);text-align:left}
 .tile img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s ease}
 .tile:hover img{transform:scale(1.03)}
@@ -195,9 +201,9 @@ footer .fine{border-top:1px solid rgba(212,180,131,.2);margin-top:1.8rem;padding
 .shop-pins .pin{width:56px;height:56px}
 .shop-pins .pin::before{content:"";position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%) scale(.82);border-radius:50%;background:radial-gradient(circle, rgba(212,180,131,.42) 0%, rgba(212,180,131,.14) 36%, rgba(212,180,131,0) 70%);opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;z-index:0}
 .shop-pins .pin:hover::before,.shop-pins .pin:focus-visible::before,.shop-pins .pin.is-hot::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.pin-dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #F7F1E6;background:rgba(22,17,14,.35);box-shadow:0 0 0 1px rgba(16,10,8,.9), 0 0 0 3px rgba(244,237,227,.35);display:block;pointer-events:none;position:relative;z-index:1}
-.pin:hover .pin-dot,.pin:focus-visible .pin-dot,.pin.is-hot .pin-dot{background:#D4B483;border-color:#F7F1E6;box-shadow:0 0 0 1px rgba(16,10,8,.9), 0 0 0 4px rgba(212,180,131,.55), 0 0 14px rgba(212,180,131,.75)}
-.pin[aria-pressed=true] .pin-dot{background:#D4B483;border-color:#F7F1E6;box-shadow:0 0 0 1.5px rgba(16,10,8,.92), 0 0 0 5px rgba(212,180,131,.62), 0 0 12px rgba(212,180,131,.5)}
+.pin-dot{width:11px;height:11px;border-radius:50%;border:1.25px solid #F7F1E6;background:rgba(22,17,14,.35);box-shadow:0 0 0 1px rgba(16,10,8,.9), 0 0 0 2.25px rgba(244,237,227,.35);display:block;pointer-events:none;position:relative;z-index:1}
+.pin:hover .pin-dot,.pin:focus-visible .pin-dot,.pin.is-hot .pin-dot{background:#D4B483;border-color:#F7F1E6;box-shadow:0 0 0 1px rgba(16,10,8,.9), 0 0 0 3px rgba(212,180,131,.55), 0 0 11px rgba(212,180,131,.75)}
+.pin[aria-pressed=true] .pin-dot{background:#D4B483;border-color:#F7F1E6;box-shadow:0 0 0 1.25px rgba(16,10,8,.92), 0 0 0 3.75px rgba(212,180,131,.62), 0 0 10px rgba(212,180,131,.5)}
 .pin[hidden],.shop-card[hidden]{display:none !important}
 .pin:hover,.pin:focus,.pin:focus-visible,.pin.is-hot{z-index:8}
 .pin>.pin-tip{display:none !important}
