@@ -4,6 +4,6 @@
   "private": true,
   "description": "Plan2Photo marketing website with invite waitlist",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
+  "scripts": { "start": "node server.js", "test": "node --test" },
   "engines": { "node": ">=18" }
 }
