@@ -28,19 +28,6 @@
       "alt": "Cluster of five brass dome pendant lights"
     },
     {
-      "id": "lv-caramel",
-      "name": "Orange Leather Sofa",
-      "price": 4200,
-      "category": "Living & Salon",
-      "atelier": "Plan2Photo\u2122 Curated Collection",
-      "materials": "Orange leather two-seat sofa on slim black legs.",
-      "dimensions": "78 in W \u00d7 34 in D \u00d7 31 in H",
-      "photo": "https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "aspect": "4/3",
-      "featured": true,
-      "alt": "Orange leather sofa in sunlight"
-    },
-    {
       "id": "lv-gray",
       "name": "Light Gray Sectional Sofa",
       "price": 6800,
