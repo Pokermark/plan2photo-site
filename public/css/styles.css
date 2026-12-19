@@ -117,6 +117,12 @@ blockquote.story footer{margin-top:.7rem;color:var(--muted);font-family:"DM Sans
 .group h2{margin-top:1.6rem}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .grid.luxury-exteriors{grid-template-columns:repeat(2,1fr)}
+.luxury-showcase{margin-top:1.6rem}
+.luxury-showcase figure{margin:0;position:relative;border:1px solid var(--line);overflow:hidden;background:var(--photo);box-shadow:var(--shadow)}
+.luxury-showcase picture,.luxury-showcase img{display:block;width:100%}
+.luxury-showcase img{aspect-ratio:16/10;object-fit:cover}
+.luxury-showcase figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem .9rem .75rem;color:var(--ivory);font-weight:500;font-size:.92rem;font-family:"Cormorant Garamond",Georgia,serif;background:linear-gradient(transparent,rgba(12,8,6,.72))}
+.luxury-showcase-link{margin:1.15rem 0 0}
 .tile{position:relative;border:1px solid var(--line);padding:0;border-radius:0;overflow:hidden;cursor:zoom-in;background:var(--photo);box-shadow:var(--shadow);text-align:left}
 .tile img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s ease}
 .tile:hover img{transform:scale(1.03)}
