@@ -116,7 +116,10 @@ blockquote.story footer{margin-top:.7rem;color:var(--muted);font-family:"DM Sans
 .tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--brass)}
 .group h2{margin-top:1.6rem}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.grid.luxury-exteriors{grid-template-columns:repeat(2,1fr)}
+.grid.luxury-exteriors,.grid.kitchen-pair{grid-template-columns:repeat(2,1fr)}
+.kitchen-compare{margin-top:1.6rem}
+.kitchen-compare-row{margin-top:1.4rem}
+.kitchen-compare-row h3{margin:0 0 .8rem;font-size:1.45rem}
 .luxury-showcase{margin-top:1.6rem}
 .luxury-showcase figure{margin:0;position:relative;border:1px solid var(--line);overflow:hidden;background:var(--photo);box-shadow:var(--shadow)}
 .luxury-showcase picture,.luxury-showcase img{display:block;width:100%}
@@ -404,7 +407,7 @@ body.has-board-pill{padding-bottom:84px}
   .nav ul{display:none;position:absolute;top:var(--header);left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;padding:.6rem 1.1rem 1rem;border-bottom:1px solid var(--line)}
   .nav ul.open{display:flex}
   .nav ul li .btn{width:100%}
-  .steps,.aud,.price-grid,.grid,.grid.luxury-exteriors,.path-grid,.tier-cards,.catalog-grid,.catalog-cta{grid-template-columns:1fr}
+  .steps,.aud,.price-grid,.grid,.grid.luxury-exteriors,.grid.kitchen-pair,.path-grid,.tier-cards,.catalog-grid,.catalog-cta{grid-template-columns:1fr}
   form.wait .row{grid-template-columns:1fr}
   .hero-actions .btn{width:100%}
   .shop-grid{grid-template-columns:1fr}
