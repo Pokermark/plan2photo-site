@@ -203,3 +203,100 @@ describe('malformed URL payloads', () => {
     assert.equal(child.exitCode, null);
   });
 });
+
+const OLD_FREE_TIER = [
+  /watermarked, reduced-resolution images that cannot be saved/i,
+  /cannot be saved/i,
+  /deleted after 24 hours/i,
+  /no download or save button/i,
+];
+
+describe('free everyday pricing copy', () => {
+  const publicPages = [
+    '/',
+    '/pricing',
+    '/about',
+    '/gallery',
+    '/homeowners-designers',
+    '/showrooms-dealers',
+    '/designer-luxury-collection',
+    '/designer-luxury-collection/regions',
+    '/shelters',
+  ];
+
+  it('serves Free Everyday Preview above paid upgrades on /pricing', async () => {
+    const res = await request({ path: '/pricing' });
+    assert.equal(res.status, 200);
+    const html = res.body;
+    const freeAt = html.indexOf('Free Everyday Preview');
+    const upgradesAt = html.indexOf('High-Resolution &amp; Pro Upgrades');
+    assert.ok(freeAt > -1, 'missing Free Everyday Preview');
+    assert.ok(upgradesAt > -1, 'missing High-Resolution & Pro Upgrades');
+    assert.ok(freeAt < upgradesAt, 'Free Everyday Preview should appear above paid upgrades');
+    assert.match(html, /\$0/);
+    assert.match(html, /no credit card/i);
+    assert.match(html, /limited number of free, clean, unwatermarked standard-resolution/i);
+    assert.match(html, /renders you can save/i);
+    assert.match(html, /960&times;540/);
+    assert.match(html, /Room set<\/h3><div class="amt">\$39/);
+    assert.match(html, /Exterior set<\/h3><div class="amt">\$59/);
+    assert.match(html, /Realtor pack<\/h3><div class="amt">\$99–149/);
+    assert.match(html, /Trade<\/h3><div class="amt">\$89/);
+    assert.match(html, /Team<\/h3><div class="amt">\$249/);
+    assert.match(html, /Early pricing, subject to change/);
+    assert.match(html, /id="waitlist-form"/);
+    assert.match(html, /Join the waiting list/);
+    assert.doesNotMatch(html, /Plan2Photo®/);
+  });
+
+  for (const route of publicPages) {
+    it(route + ' has no leftover watermarked no-save free-tier copy', async () => {
+      const res = await request({ path: route });
+      assert.equal(res.status, 200);
+      for (const pattern of OLD_FREE_TIER) {
+        assert.doesNotMatch(res.body, pattern, route + ' still contains ' + pattern);
+      }
+      assert.match(res.body, /unwatermarked standard-resolution renders they can save|unwatermarked standard-resolution renders you can save/);
+      assert.match(res.body, /Plan2Photo™|Plan2Photo<sup>™<\/sup>/);
+      assert.doesNotMatch(res.body, /Plan2Photo®/);
+    });
+  }
+
+  it('homepage and about summarize free everyday use plus optional upgrades', async () => {
+    const home = await request({ path: '/' });
+    const about = await request({ path: '/about' });
+    assert.match(home.body, /Free for regular customers/);
+    assert.match(home.body, /See pricing/);
+    assert.match(about.body, /free for regular customers/i);
+    assert.match(about.body, /\$39 for a room set/);
+    assert.match(about.body, /Early pricing, subject to change/);
+  });
+
+  it('llms.txt describes the free saveable standard-resolution tier', async () => {
+    const res = await request({ path: '/llms.txt' });
+    assert.equal(res.status, 200);
+    for (const pattern of OLD_FREE_TIER) {
+      assert.doesNotMatch(res.body, pattern);
+    }
+    assert.match(res.body, /Free Everyday Preview/);
+    assert.match(res.body, /renders they can save/);
+    assert.match(res.body, /Room set \$39/);
+  });
+
+  it('waitlist form still accepts a valid signup', async () => {
+    const res = await request({
+      method: 'POST',
+      path: '/api/waitlist',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Test Homeowner',
+        email: 'homeowner@example.com',
+        role: 'Homeowner',
+        message: 'Need a kitchen render',
+      }),
+    });
+    assert.equal(res.status, 200);
+    const saved = fs.readFileSync(path.join(DATA_DIR, 'waitlist.jsonl'), 'utf8');
+    assert.match(saved, /homeowner@example.com/);
+  });
+});

@@ -13,29 +13,30 @@ Canonical site: https://plan2photo.com
 - Shoppable rooms: the home page includes a kitchen rendering with circle hotspots and a Shopping List of architectural item names. Verified Partner Pricing — Coming Soon. No placeholder products, no guessed prices, and no third-party retailer names.
 - Paint colors: look up colors by code or name, and compare up to three colors at morning, noon and sunset. Plan2Photo™ is not affiliated with paint manufacturers. Screen colors are close but not exact, so check a real paint chip before buying.
 
-## Free preview
+## Free Everyday Preview
 
-- The free preview lets anyone try every feature of the full Plan2Photo™ app with no account.
-- Free previews are watermarked, reduced-resolution images (960x540 for 3D renderings, up to 960 pixels on the long side for photo edits) that cannot be saved. There is no download or save button, and free previews are deleted after 24 hours.
-- Full-resolution finals and custom render requests handled by the Plan2Photo™ team are not part of the free preview.
-- Free preview: open to everyone from the "Try it free" buttons on https://plan2photo.com (terms: https://plan2photo.com/homeowners-designers#try-free)
+- Regular customers can use Plan2Photo™ for free, with no credit card and no account required.
+- Free Everyday Preview includes a limited number of clean, unwatermarked standard-resolution (reduced-resolution) renders they can save: 960x540 for 3D renderings, up to 960 pixels on the long side for photo edits.
+- Pay only to upgrade to full high-resolution renders, more renders or higher volume, or Pro/Trade plans.
+- Full-resolution finals and custom render requests handled by the Plan2Photo™ team are optional upgrades.
+- Free Everyday Preview is open to everyone from the "Try it free" buttons on https://plan2photo.com (terms: https://plan2photo.com/homeowners-designers#try-free)
 
 ## Access and pricing
 
-- The free preview is open. Full-resolution renders you can keep are invite-only while that release is in testing. Anyone can join the waiting list: https://plan2photo.com/pricing#waitlist
+- Free for regular customers. Optional upgrades for full high-resolution renders, more renders, and Pro/Trade plans. Anyone can join the waiting list: https://plan2photo.com/pricing#waitlist
 - Early pricing (subject to change): Room set $39, Exterior set $59, Realtor pack $99-149, Trade $89/month, Team $249/month.
 
 ## Pages
 
 - [Home](https://plan2photo.com/): two-path home with the hook "See your room before you build.", the Homeowners & Designers and Showrooms & Dealers paths, and the sample kitchen with architectural labels. Shopping each piece opens when verified partner prices are live.
-- [Homeowners & Designers](https://plan2photo.com/homeowners-designers): Path 1, floor plan or photo to a rendered room, with the Verified Partner Catalog launching as partner feeds go live, and the free preview terms
+- [Homeowners & Designers](https://plan2photo.com/homeowners-designers): Path 1, floor plan or photo to a rendered room, with the Verified Partner Catalog launching as partner feeds go live, and the Free Everyday Preview terms
 - [Showrooms & Dealers](https://plan2photo.com/showrooms-dealers): Path 2, for lumber yards, kitchen and bath shops, furniture dealers, lighting showrooms and retailers. Also the inquiry for the Verified Partner Catalog
 - [Verified Partner Catalog](https://plan2photo.com/designer-luxury-collection): opening soon. Six editorial categories — Living & Salon, Dining & Kitchen, Architectural Lighting, Plumbing & Fixtures, Rugs & Surfaces, Outdoor Living. No placeholder products and no guessed prices. Open to every visitor, with no login
 - [Regional and ZIP-code matching](https://plan2photo.com/designer-luxury-collection/regions): enter a ZIP code to see your region; regional showroom listings are not connected yet. Former price-tier URLs redirect here to the catalog preview
 
 - [Home, earlier overview](https://plan2photo.com/): overview, how it works, sample shoppable room and My Room Shopping List, Visual Asset Catalog, who it is for, paint colors
 - [Gallery](https://plan2photo.com/gallery): renderings of exteriors, interiors and commercial spaces, with before-and-after comparisons
-- [Pricing and waiting list](https://plan2photo.com/pricing): early pricing, free preview terms, and the waiting list form
+- [Pricing and waiting list](https://plan2photo.com/pricing): Free Everyday Preview, optional High-Resolution and Pro upgrades, early pricing, and the waiting list form
 - [About and FAQ](https://plan2photo.com/about): background and answers to common questions
 - [For Shelters & Rescues](https://plan2photo.com/shelters): Adopt-a-Dog information for local animal shelters and rescues. Strictly local shelter and rescue adoptions only, never breeders and never dogs for sale. The live adoption feed is not connected yet.
 - [Sitemap](https://plan2photo.com/sitemap.xml)

@@ -136,12 +136,18 @@ dialog.lb::backdrop{background:rgba(10,8,6,.88)}
 .lb button{position:absolute;border:1px solid rgba(212,180,131,.55);background:rgba(22,17,14,.9);color:var(--ivory);width:40px;height:40px;border-radius:50%;font-size:1rem;cursor:pointer;display:grid;place-items:center}
 .lb .close{top:10px;right:10px}.lb .prev{left:10px;top:calc(50% - 22px)}.lb .next{right:10px;top:calc(50% - 22px)}
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.price-grid.two{grid-template-columns:repeat(2,1fr)}
+.price-free-wrap{max-width:820px;margin:0 auto}
 .price{display:flex;flex-direction:column}
 .price .amt{font-family:"Cormorant Garamond",Georgia,serif;font-size:3rem;font-weight:500;letter-spacing:-.02em}
 .price .amt small{font-family:"DM Sans",sans-serif;font-size:.9rem;color:var(--muted);font-weight:500}
 .price ul{padding-left:1.1rem;margin:.4rem 0 1.2rem;color:var(--muted)}
 .price .btn{margin-top:auto}
 .price.featured{border:1px solid var(--ink);position:relative}
+.price-free{padding:2rem 1.8rem 1.8rem}
+.price-free h2{font-size:clamp(2rem,3.4vw,2.8rem);margin-bottom:.35em}
+.price-free .amt{font-size:3.6rem}
+.upgrade-heading{margin:2rem 0 1rem;font-size:1.7rem}
 .tag{position:absolute;top:-12px;left:1.1rem;background:var(--brass);color:var(--on-gold);font-size:.62rem;font-weight:500;padding:.28rem .55rem;border-radius:0;letter-spacing:.16em;text-transform:uppercase}
 .note{display:inline-block;background:transparent;color:var(--muted);border:0;border-bottom:1px solid var(--brass);border-radius:0;padding:0 0 .12rem;font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
 form.wait{display:grid;gap:1rem}
@@ -380,7 +386,7 @@ body.has-board-pill{padding-bottom:84px}
   .story{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.7rem;padding-bottom:.4rem;margin-right:-1.5rem;padding-right:1.5rem}
   .story-panel{flex:0 0 86%;scroll-snap-align:center}
   .story-arrow{flex:0 0 28px;align-self:center;margin-top:0}
-  .steps,.aud,.price-grid{grid-template-columns:repeat(2,1fr)}
+  .steps,.aud,.price-grid,.price-grid.two{grid-template-columns:repeat(2,1fr)}
   .grid,.path-grid,.tier-cards,.catalog-grid,.catalog-cta{grid-template-columns:repeat(2,1fr)}
   .ba-pair{grid-template-columns:1fr}
   .shop-layout{grid-template-columns:1fr}
