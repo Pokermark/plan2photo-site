@@ -20,7 +20,7 @@
   if(lb){
     var tiles=[].slice.call(document.querySelectorAll('.tile')),idx=0,img=lb.querySelector('img'),cap=lb.querySelector('figcaption'),src=lb.querySelector('source'),last=null;
     function show(i){var vis=tiles.filter(function(t){return !t.closest('.group').hidden;});idx=(i+vis.length)%vis.length;var t=vis[idx];
-      src.srcset=t.dataset.full.replace(/\.jpg$/,'.webp');img.src=t.dataset.full;img.alt=t.dataset.caption;cap.textContent=t.dataset.caption;lb._vis=vis;}
+      src.srcset=t.dataset.full.replace(/\.jpe?g(?=\?|$)/i,'.webp');img.src=t.dataset.full;img.alt=t.dataset.caption;cap.textContent=t.dataset.caption;lb._vis=vis;}
     tiles.forEach(function(t){t.addEventListener('click',function(){var vis=tiles.filter(function(x){return !x.closest('.group').hidden;});last=t;show(vis.indexOf(t));lb.showModal();});});
     lb.querySelector('.close').onclick=function(){lb.close();};
     lb.querySelector('.prev').onclick=function(){show(lb._vis.indexOf(lb._vis[idx])-1);};
@@ -42,10 +42,13 @@
       .finally(function(){btn.disabled=false;btn.textContent='Join the waiting list';});
   });}
 })();
-// "Try it free" buttons: destination comes from one config value (js/config.js)
+// App buttons: destinations come from js/config.js. HTML hrefs match, so the
+// links work before this script runs.
 (function(){
-  var url = window.P2P_TRY_URL || 'https://app.plan2photo.com';
-  document.querySelectorAll('[data-try]').forEach(function(a){ a.setAttribute('href', url); });
+  var tryUrl = window.P2P_TRY_URL || 'https://plan2photo-app-production.up.railway.app/try';
+  var signInUrl = window.P2P_SIGNIN_URL || 'https://plan2photo-app-production.up.railway.app/signin';
+  document.querySelectorAll('[data-try]').forEach(function(a){ a.setAttribute('href', tryUrl); });
+  document.querySelectorAll('[data-signin]').forEach(function(a){ a.setAttribute('href', signInUrl); });
 })();
 // Sample shoppable room: category filters, pins, and My Room Shopping List. No product prices.
 (function(){
