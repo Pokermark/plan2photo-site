@@ -5,6 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const zlib = require('zlib');
+const { answerQuestion } = require('./lib/assistant-guide');
+const { ASSISTANT_SNIPPET, injectAssistant } = require('./lib/assistant-widget');
 
 const PORT = parseInt(process.env.PORT || '8080', 10);
 const PUBLIC = path.join(__dirname, 'public');
@@ -72,18 +74,46 @@ function hasUnsafeUrlChars(s) {
   return /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(String(s || ''));
 }
 
+const ASSISTANT_ETAG = crypto.createHash('sha1').update(ASSISTANT_SNIPPET).digest('hex').slice(0, 8);
+
+function sendHtml(req, res, code, html, extra) {
+  try {
+    const body = Buffer.from(injectAssistant(html), 'utf8');
+    secHeaders(res);
+    const headers = Object.assign({ 'Content-Type': 'text/html; charset=utf-8' }, extra || {});
+    const ae = String(req.headers['accept-encoding'] || '');
+    if (/\bgzip\b/.test(ae)) {
+      headers['Content-Encoding'] = 'gzip';
+      headers['Vary'] = 'Accept-Encoding';
+      res.writeHead(code, headers);
+      if (req.method === 'HEAD') return res.end();
+      return res.end(zlib.gzipSync(body));
+    }
+    headers['Content-Length'] = body.length;
+    res.writeHead(code, headers);
+    if (req.method === 'HEAD') return res.end();
+    res.end(body);
+  } catch (e) { failSafe(res, code || 400, 'Bad request'); }
+}
+
 function serveFile(req, res, file, code) {
   fs.stat(file, (err, st) => {
     try {
       if (err || !st.isFile()) return notFound(req, res);
       const ext = path.extname(file).toLowerCase();
       const type = TYPES[ext] || 'application/octet-stream';
-      const etag = '"' + st.size.toString(16) + '-' + Math.round(st.mtimeMs).toString(16) + '"';
+      const etag = '"' + st.size.toString(16) + '-' + Math.round(st.mtimeMs).toString(16) + (ext === '.html' ? '-' + ASSISTANT_ETAG : '') + '"';
       const cache = ext === '.html' ? 'no-cache' : (['.webp', '.jpg', '.png', '.svg', '.ico'].includes(ext) ? 'public, max-age=604800' : 'public, max-age=3600');
       secHeaders(res);
       if (req.headers['if-none-match'] === etag) { res.writeHead(304, { ETag: etag, 'Cache-Control': cache }); return res.end(); }
+      if (ext === '.html') {
+        return fs.readFile(file, (readErr, buf) => {
+          if (readErr) return notFound(req, res);
+          sendHtml(req, res, code || 200, buf, { 'Cache-Control': cache, ETag: etag });
+        });
+      }
       const headers = { 'Content-Type': type, 'Cache-Control': cache, ETag: etag };
-      const compressible = ['.html', '.css', '.js', '.svg', '.txt', '.xml', '.json'].includes(ext);
+      const compressible = ['.css', '.js', '.svg', '.txt', '.xml', '.json'].includes(ext);
       const ae = String(req.headers['accept-encoding'] || '');
       let stream = fs.createReadStream(file);
       stream.on('error', () => failSafe(res, 500, 'Server error'));
@@ -92,10 +122,10 @@ function serveFile(req, res, file, code) {
     } catch (e) { failSafe(res, 400, 'Bad request'); }
   });
 }
-function notFound(req, res) { serve404(res); }
-function serve404(res) {
+function notFound(req, res) { serve404(req, res); }
+function serve404(req, res) {
   fs.readFile(path.join(PUBLIC, '404.html'), (err, buf) => {
-    try { send(res, 404, err ? 'Not found' : buf, 'text/html; charset=utf-8', { 'Cache-Control': 'no-cache' }); }
+    try { sendHtml(req, res, 404, err ? 'Not found' : buf, { 'Cache-Control': 'no-cache' }); }
     catch (e) { failSafe(res, 404, 'Not found'); }
   });
 }
@@ -124,6 +154,28 @@ function limited(ip) {
   arr.push(now); hits.set(ip, arr); return false;
 }
 function clientIp(req) { return String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim(); }
+
+const assistantHits = new Map();
+function assistantLimited(ip) {
+  const now = Date.now(); const arr = (assistantHits.get(ip) || []).filter(t => now - t < 600000);
+  if (arr.length >= 40) { assistantHits.set(ip, arr); return true; }
+  arr.push(now); assistantHits.set(ip, arr); return false;
+}
+
+async function handleAssistant(req, res) {
+  if (assistantLimited(clientIp(req))) return json(res, 429, { error: 'Too many requests. Please try again in a few minutes.' });
+  let raw; try { raw = await readBody(req, 8000); } catch (e) { return json(res, 413, { error: 'Request too large.' }); }
+  let data = {};
+  const ct = String(req.headers['content-type'] || '');
+  try {
+    if (ct.includes('application/json')) data = JSON.parse(raw || '{}');
+    else { for (const [k, v] of new URLSearchParams(raw)) data[k] = v; }
+  } catch (e) { return json(res, 400, { error: 'Invalid request.' }); }
+  const clean = s => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim();
+  const question = clean(data.question).slice(0, 500);
+  if (!question) return json(res, 400, { error: 'Please enter a question.' });
+  return json(res, 200, answerQuestion(question));
+}
 
 function readBody(req, max) {
   return new Promise((resolve, reject) => {
@@ -296,6 +348,10 @@ function handleRequest(req, res) {
   if (url.pathname === '/api/shelter-inquiry') {
     if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed' });
     return handleShelter(req, res).catch(() => json(res, 500, { error: 'Server error' }));
+  }
+  if (url.pathname === '/api/assistant') {
+    if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed' });
+    return handleAssistant(req, res).catch(() => json(res, 500, { error: 'Server error' }));
   }
   if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
     if (!['GET', 'HEAD', 'POST'].includes(req.method)) return send(res, 405, 'Method not allowed');

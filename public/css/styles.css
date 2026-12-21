@@ -21,7 +21,7 @@
   --header:72px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;color-scheme:dark}
+html{scroll-behavior:smooth;color-scheme:dark;overflow-x:clip}
 body{margin:0;font-family:"DM Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background-color:#2E2016;background-image:
   url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.38  0 0 0 0 0.22  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
   radial-gradient(1100px 620px at 50% -8%, rgba(240,206,150,.24), transparent 62%),
@@ -201,7 +201,7 @@ footer .fine{border-top:1px solid rgba(212,180,131,.2);margin-top:1.8rem;padding
 .shop-room-wrap{grid-column:1;grid-row:1}
 .shop-grid-wrap{grid-column:1;grid-row:2}
 .shop-list{grid-column:2;grid-row:1 / span 2;position:sticky;top:calc(var(--header) + 12px);max-height:calc(100vh - 110px);overflow:auto;background:var(--card)}
-.shop-room{position:relative;border-radius:0;box-shadow:var(--shadow);border:1px solid rgba(212,180,131,.38);background:var(--photo);overflow:visible}
+.shop-room{position:relative;border-radius:0;box-shadow:var(--shadow);border:1px solid rgba(212,180,131,.38);background:var(--photo);overflow:hidden}
 .shop-room img{width:100%;height:auto;border-radius:0;display:block}
 .shop-pins{position:absolute;inset:0}
 .pin-toggle{position:absolute;top:12px;left:12px;z-index:4;border:1px solid rgba(212,180,131,.5);background:rgba(22,17,14,.9);color:var(--ivory);border-radius:0;padding:.45rem .7rem;font:inherit;font-weight:500;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:none;min-height:36px}
@@ -428,4 +428,52 @@ body.has-board-pill{padding-bottom:84px}
   *{transition:none!important;scroll-behavior:auto!important}
   .board-card:hover img,.tile:hover img{transform:none}
   .shop-pins .pin::before{transition:none}
+}
+
+/* Floating Plan2Photo™ AI Assistant: injected on every public HTML page. */
+footer.site{padding-bottom:6.2rem}
+.p2p-assistant-launch{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:80;display:inline-flex;align-items:center;gap:.55rem;max-width:calc(100vw - 24px);padding:.85rem 1.05rem;border:1px solid var(--brass);background:var(--brass);color:var(--on-gold);font-family:"DM Sans",sans-serif;font-weight:500;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 14px 32px rgba(0,0,0,.42)}
+.p2p-assistant-launch:hover,.p2p-assistant-launch[aria-expanded=true]{background:var(--brass2);border-color:var(--brass2)}
+.p2p-assistant-launch[aria-expanded=true]{visibility:hidden}
+.p2p-assistant-launch:focus-visible,.p2p-assistant-close:focus-visible,.p2p-assistant-prompt:focus-visible,.p2p-assistant-form .btn:focus-visible,.p2p-assistant-links a:focus-visible{outline:1px solid var(--brass2);outline-offset:3px}
+.p2p-assistant-icon{width:18px;height:18px;flex:none}
+.p2p-assistant-backdrop{position:fixed;inset:0;z-index:81;background:rgba(8,6,4,.55)}
+.p2p-assistant-backdrop[hidden],.p2p-assistant-panel[hidden]{display:none}
+.p2p-assistant-panel{position:fixed;top:0;right:0;bottom:0;z-index:82;width:min(420px,100vw);height:100dvh;max-height:100dvh;display:flex;flex-direction:column;padding:1.25rem 1.2rem max(1.1rem,env(safe-area-inset-bottom));background:#1A140F;border-left:1px solid rgba(212,180,131,.38);color:var(--ivory);box-shadow:-18px 0 40px rgba(0,0,0,.35)}
+.p2p-assistant-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.7rem}
+.p2p-assistant-head h2{font-size:2.15rem;margin:0}
+.p2p-assistant-close{border:0;background:transparent;color:var(--ink);font:inherit;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:.35rem 0}
+.p2p-assistant-lead{color:var(--muted);font-size:.92rem;margin:0 0 .9rem}
+.p2p-assistant-prompts{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .9rem}
+.p2p-assistant-prompt{border:1px solid rgba(212,180,131,.42);background:transparent;color:var(--ink);font:inherit;font-size:.78rem;line-height:1.3;padding:.45rem .65rem;cursor:pointer;text-align:left}
+.p2p-assistant-prompt:hover{border-color:var(--brass);color:var(--brass2)}
+.p2p-assistant-log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:.7rem;padding:0 .15rem .6rem 0;min-height:8rem}
+.p2p-assistant-msg{border:1px solid var(--line);padding:.75rem .8rem;background:rgba(50,38,28,.72)}
+.p2p-assistant-msg p{margin:0;color:var(--ink);font-size:.92rem}
+.p2p-assistant-msg.user{background:transparent}
+.p2p-assistant-msg.user p{color:var(--muted)}
+.p2p-assistant-links{list-style:none;margin:.65rem 0 0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+.p2p-assistant-links a{color:var(--brass2);text-underline-offset:.18em}
+.p2p-assistant-status{min-height:1.1em;margin:.45rem 0 0;color:var(--muted);font-size:.8rem}
+.p2p-assistant-form{margin-top:.7rem;padding-top:.75rem;border-top:1px solid var(--line)}
+.p2p-assistant-compose{display:flex;gap:.55rem;align-items:flex-end}
+.p2p-assistant-compose input{flex:1}
+.p2p-assistant-compose .btn{flex:none;padding:.75rem .9rem}
+body.p2p-assistant-open{overflow:hidden}
+body.has-assistant{padding-bottom:0}
+@media (max-width:720px){
+  footer.site{padding-bottom:6.8rem}
+  .hero{padding-top:1.15rem;padding-bottom:4.6rem}
+  .hero h1{margin-bottom:.35em}
+  .hero .lead{margin-bottom:.7em;line-height:1.45}
+  .hero .caption{margin-top:.4rem}
+  .hero-actions{flex-direction:column;align-items:flex-start;margin-top:.75rem;margin-bottom:.4rem;padding-bottom:5.4rem}
+  .hero-actions .btn,.split .btn{width:calc(100% - 10.6rem);max-width:100%}
+  .story{margin-top:.7rem;margin-bottom:0}
+  .story-panel figcaption{margin-top:.35rem}
+  .p2p-assistant-launch{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));padding:.72rem .82rem}
+  .section,.wl-band{scroll-margin-bottom:5.5rem}
+  .p2p-assistant-panel{width:100vw;border-left:0;padding:1.1rem 1rem max(1rem,env(safe-area-inset-bottom))}
+  .p2p-assistant-compose{flex-direction:column;align-items:stretch}
+  .p2p-assistant-compose .btn{width:100%}
 }
