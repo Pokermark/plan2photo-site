@@ -40,4 +40,7 @@ Canonical site: https://plan2photo.com
 - [About and FAQ](https://plan2photo.com/about): background and answers to common questions
 - [Guide](https://plan2photo.com/guide): plain-English instructions for getting a better rendering on the first try, including how to talk with the Plan2Photo™ Assistant, copy-ready fix examples, and the built-in quality check
 - [For Shelters & Rescues](https://plan2photo.com/shelters): Adopt-a-Dog information for local animal shelters and rescues. Strictly local shelter and rescue adoptions only, never breeders and never dogs for sale. The live adoption feed is not connected yet.
+- [Free Adopt-a-Dog shelter tool](https://plan2photo.com/adopt-a-dog): A free tool that lets local animal shelters and rescues show real adoptable dogs in home settings. Local shelters and rescues only, never breeders and never dogs for sale.
+- [Financing Options (preview)](https://plan2photo.com/financing-options): How financing comparison will work once approved partners connect. No lenders are connected yet and no rates or offers are shown.
+- [Affiliate Disclosure](https://plan2photo.com/affiliate-disclosure): How Plan2Photo™ handles partner and affiliate links. No affiliate links are live today.
 - [Sitemap](https://plan2photo.com/sitemap.xml)

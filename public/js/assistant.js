@@ -11,7 +11,52 @@
   var log = document.getElementById('p2p-assistant-log');
   var prompts = document.getElementById('p2p-assistant-prompts');
   var statusEl = document.getElementById('p2p-assistant-status');
+  var clearBtn = document.getElementById('p2p-assistant-clear');
   if (!launch || !panel || !form || !input || !log) return;
+
+  // Keep the same conversation going as the visitor moves from page to page.
+  // sessionStorage lasts for this browser tab only and is cleared when the tab closes.
+  var STORE_KEY = 'p2p-assistant-thread-v1';
+  var MAX_STORED = 40;
+  var thread = [];
+
+  function storage() {
+    try {
+      var s = window.sessionStorage;
+      s.setItem(STORE_KEY + '-probe', '1');
+      s.removeItem(STORE_KEY + '-probe');
+      return s;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveThread() {
+    var s = storage();
+    if (!s) return;
+    try {
+      if (!thread.length) s.removeItem(STORE_KEY);
+      else s.setItem(STORE_KEY, JSON.stringify({ messages: thread.slice(-MAX_STORED), open: open }));
+    } catch (e) {}
+  }
+
+  function loadThread() {
+    var s = storage();
+    if (!s) return null;
+    try {
+      var raw = s.getItem(STORE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.messages)) return null;
+      return data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function updateClear() {
+    if (clearBtn) clearBtn.hidden = !thread.length;
+  }
 
   var lastFocus = null;
   var open = false;
@@ -28,6 +73,7 @@
     panel.hidden = !open;
     if (backdrop) backdrop.hidden = !open;
     document.body.classList.toggle('p2p-assistant-open', open);
+    saveThread();
     if (open) {
       lastFocus = document.activeElement;
       window.setTimeout(function () { input.focus(); }, 0);
@@ -38,7 +84,7 @@
     }
   }
 
-  function addMessage(role, text, links) {
+  function addMessage(role, text, links, restoring) {
     var item = document.createElement('div');
     item.className = 'p2p-assistant-msg ' + role;
     var p = document.createElement('p');
@@ -61,14 +107,24 @@
       item.appendChild(list);
     }
     log.appendChild(item);
+    if (restoring) return item;
     if (role === 'assistant') item.scrollIntoView({ block: 'start', inline: 'nearest' });
     else log.scrollTop = log.scrollHeight;
+    return item;
+  }
+
+  function remember(role, text, links) {
+    thread.push({ role: role, text: String(text || ''), links: Array.isArray(links) ? links : [] });
+    if (thread.length > MAX_STORED) thread = thread.slice(-MAX_STORED);
+    updateClear();
+    saveThread();
   }
 
   function ask(question) {
     var q = String(question || '').trim();
     if (!q) return;
     addMessage('user', q);
+    remember('user', q);
     if (statusEl) statusEl.textContent = 'Looking that up…';
     fetch('/api/assistant', {
       method: 'POST',
@@ -78,17 +134,55 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (!res.ok) {
-          addMessage('assistant', (res.j && res.j.error) || 'I could not answer just now. Please try again.');
+          var errText = (res.j && res.j.error) || 'I could not answer just now. Please try again.';
+          addMessage('assistant', errText);
+          remember('assistant', errText);
         } else {
           addMessage('assistant', res.j.answer, res.j.links);
+          remember('assistant', res.j.answer, res.j.links);
         }
       })
       .catch(function () {
-        addMessage('assistant', 'I could not reach the Plan2Photo™ guide. Please check your connection and try again.');
+        var offline = 'I could not reach the Plan2Photo™ guide. Please check your connection and try again.';
+        addMessage('assistant', offline);
+        remember('assistant', offline);
       })
       .finally(function () {
         if (statusEl) statusEl.textContent = '';
       });
+  }
+
+  function safeHref(href) {
+    href = String(href || '');
+    return /^(\/(?!\/)|https?:\/\/|#)/i.test(href) ? href : '#';
+  }
+
+  (function restore() {
+    var data = loadThread();
+    if (!data) { updateClear(); return; }
+    data.messages.slice(-MAX_STORED).forEach(function (m) {
+      if (!m || (m.role !== 'user' && m.role !== 'assistant')) return;
+      var links = Array.isArray(m.links) ? m.links.filter(function (l) { return l && l.label; }).map(function (l) {
+        return { href: safeHref(l.href), label: String(l.label) };
+      }) : [];
+      addMessage(m.role, String(m.text || ''), links, true);
+      thread.push({ role: m.role, text: String(m.text || ''), links: links });
+    });
+    updateClear();
+    if (thread.length && data.open) setOpen(true);
+    if (thread.length) log.scrollTop = log.scrollHeight;
+  })();
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      thread = [];
+      while (log.firstChild) log.removeChild(log.firstChild);
+      if (statusEl) statusEl.textContent = '';
+      var s = storage();
+      if (s) { try { s.removeItem(STORE_KEY); } catch (e) {} }
+      updateClear();
+      input.focus();
+    });
   }
 
   launch.addEventListener('click', function () { setOpen(!open); });

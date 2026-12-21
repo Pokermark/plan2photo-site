@@ -437,3 +437,37 @@ describe('rendering guide page', () => {
     assert.match(llms.body, /https:\/\/plan2photo.com\/guide/);
   });
 });
+
+describe('live-only pages synced from plan2photo.com', () => {
+  it('serves Guided Site Journeys, Financing Options and Affiliate Disclosure with the assistant and Guide link', async () => {
+    for (const route of ['/journeys', '/financing-options', '/affiliate-disclosure']) {
+      const res = await request({ path: route });
+      assert.equal(res.status, 200, route);
+      assert.match(res.body, /id="p2p-assistant-launch"/, route);
+      assert.match(res.body, /<a class="lnk" href="\/guide">Guide<\/a>/, route);
+      assert.match(res.body, /\/img\/header-dark\.png/, route);
+    }
+    const home = await request({ path: '/' });
+    assert.match(home.body, /Guided Site Journeys/);
+    assert.match(home.body, /id="p2p-assistant-launch"/);
+  });
+
+  it('keeps the live redirects for Adopt-a-Dog, financing and affiliate', async () => {
+    const adopt = await request({ path: '/adopt-a-dog?x=1' });
+    assert.equal(adopt.status, 302);
+    assert.equal(adopt.headers.location, 'https://plan2photo-shelter-tool-production.up.railway.app/?x=1');
+    const fin = await request({ path: '/financing' });
+    assert.equal(fin.status, 301);
+    assert.equal(fin.headers.location, '/financing-options');
+    const aff = await request({ path: '/affiliate' });
+    assert.equal(aff.status, 301);
+    assert.equal(aff.headers.location, '/affiliate-disclosure');
+  });
+
+  it('serves the synced journeys assets and current logo files', async () => {
+    for (const asset of ['/css/journeys.css', '/js/journeys.js', '/img/header-dark.png', '/img/plan2photo-app-icon-192.png', '/img/adopt-a-dog-callout-willow.jpg']) {
+      const res = await request({ path: asset });
+      assert.equal(res.status, 200, asset);
+    }
+  });
+});
