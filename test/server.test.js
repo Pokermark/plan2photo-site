@@ -93,7 +93,7 @@ after(() => {
 });
 
 describe('normal routes', () => {
-  const routes = ['/', '/gallery', '/pricing', '/about', '/shelters', '/designer-luxury-collection', '/homeowners-designers', '/healthz'];
+  const routes = ['/', '/gallery', '/pricing', '/about', '/guide', '/shelters', '/designer-luxury-collection', '/homeowners-designers', '/healthz'];
   for (const route of routes) {
     it('GET ' + route + ' returns 200', async () => {
       const res = await request({ path: route });
@@ -109,6 +109,7 @@ describe('normal trailing-slash redirects', () => {
     ['/gallery/', '/gallery'],
     ['/pricing/', '/pricing'],
     ['/about/', '/about'],
+    ['/guide/', '/guide'],
     ['/shelters/', '/shelters'],
     ['/designer-luxury-collection/', '/designer-luxury-collection'],
     ['/homeowners-designers/', '/homeowners-designers'],
@@ -132,6 +133,12 @@ describe('normal trailing-slash redirects', () => {
     const res = await request({ path: '/gallery.html' });
     assert.equal(res.status, 301);
     assert.equal(res.headers.location, '/gallery');
+  });
+
+  it('redirects /guide.html to /guide', async () => {
+    const res = await request({ path: '/guide.html' });
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.location, '/guide');
   });
 
   it('redirects legacy /homeowners to /homeowners-designers', async () => {
@@ -216,6 +223,7 @@ describe('free everyday pricing copy', () => {
     '/',
     '/pricing',
     '/about',
+    '/guide',
     '/gallery',
     '/homeowners-designers',
     '/showrooms-dealers',
@@ -376,5 +384,54 @@ describe('gallery kitchen cabinet comparison', () => {
       if (file.endsWith('.jpg')) assert.match(type, /image\/jpeg/);
       else assert.match(type, /image\/webp/);
     }
+  });
+});
+
+describe('rendering guide page', () => {
+  it('serves the guide at the clean /guide URL', async () => {
+    const res = await request({ path: '/guide' });
+    assert.equal(res.status, 200);
+    assert.match(res.headers['content-type'] || '', /text\/html/);
+    const html = res.body;
+    assert.match(html, /<h1>Want to make your renderings even better\? Read this\.<\/h1>/);
+    assert.match(html, /Start with a clean input/);
+    assert.match(html, /crisp floor plan or a well-lit room photo/);
+    assert.match(html, /architectural style and finish palette/);
+    assert.match(html, /real room dimensions intact/);
+    assert.match(html, /exactly what to change, and what to leave untouched/);
+    assert.match(html, /the window on the left wall/);
+    assert.match(html, /the upper cabinets beside the doorway/);
+    assert.match(html, /the island pendant lights/);
+    assert.match(html, /Instead of saying/);
+    assert.match(html, /Try saying/);
+    assert.match(html, /Window placement or size/);
+    assert.match(html, /Cabinets behind a door or odd trim/);
+    assert.match(html, /Cabinet door style, paint, or stain/);
+    assert.match(html, /Hardware, fixtures, and lighting/);
+    assert.match(html, /Exteriors and landscaping/);
+    assert.match(html, /Built-in quality check/);
+    assert.match(html, /small visual glitches/);
+    assert.match(html, /data-try/);
+    assert.match(html, /aria-current="page">Guide/);
+    assert.doesNotMatch(html, /Plan2Photo®/);
+    assert.doesNotMatch(html, /\$\d/);
+    assert.doesNotMatch(html, /\bAI\b/);
+    assert.doesNotMatch(html, /prompt engineering/i);
+  });
+
+  it('links to the guide from the homepage nav and footer', async () => {
+    const res = await request({ path: '/' });
+    assert.equal(res.status, 200);
+    assert.match(res.body, /<a class="lnk" href="\/guide">Guide<\/a>/);
+    assert.match(res.body, /<a href="\/guide">Want to make your renderings even better\? Read this\.<\/a>/);
+  });
+
+  it('lists the guide in the core sitemap and llms.txt', async () => {
+    const sitemap = await request({ path: '/sitemaps/sitemap-core.xml' });
+    assert.equal(sitemap.status, 200);
+    assert.match(sitemap.body, /https:\/\/plan2photo.com\/guide/);
+    const llms = await request({ path: '/llms.txt' });
+    assert.equal(llms.status, 200);
+    assert.match(llms.body, /https:\/\/plan2photo.com\/guide/);
   });
 });

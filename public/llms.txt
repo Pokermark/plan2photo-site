@@ -38,5 +38,6 @@ Canonical site: https://plan2photo.com
 - [Gallery](https://plan2photo.com/gallery): renderings of exteriors, interiors and commercial spaces, with before-and-after comparisons
 - [Pricing and waiting list](https://plan2photo.com/pricing): Free Everyday Preview, optional High-Resolution and Pro upgrades, early pricing, and the waiting list form
 - [About and FAQ](https://plan2photo.com/about): background and answers to common questions
+- [Guide](https://plan2photo.com/guide): plain-English instructions for getting a better rendering on the first try, including how to talk with the Plan2Photo™ Assistant, copy-ready fix examples, and the built-in quality check
 - [For Shelters & Rescues](https://plan2photo.com/shelters): Adopt-a-Dog information for local animal shelters and rescues. Strictly local shelter and rescue adoptions only, never breeders and never dogs for sale. The live adoption feed is not connected yet.
 - [Sitemap](https://plan2photo.com/sitemap.xml)
