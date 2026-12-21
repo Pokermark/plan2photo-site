@@ -61,7 +61,7 @@
       var text = target ? target.textContent.trim() : '';
       if (!text) return;
       function done(ok){
-        btn.textContent = ok ? 'Copied' : 'Copy this wording';
+        btn.textContent = ok ? 'Copied' : 'Select and copy';
         if (status) status.textContent = ok ? 'Wording copied. You can paste it to the Plan2Photo Assistant.' : 'Could not copy. Please select the wording and copy it yourself.';
         window.setTimeout(function(){ btn.textContent = 'Copy this wording'; }, 1800);
       }

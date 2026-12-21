@@ -393,6 +393,7 @@ describe('rendering guide page', () => {
     assert.equal(res.status, 200);
     assert.match(res.headers['content-type'] || '', /text\/html/);
     const html = res.body;
+    const guideCopy = html.replace(/<div id="p2p-assistant"[\s\S]*$/, '');
     assert.match(html, /<h1>Want to make your renderings even better\? Read this\.<\/h1>/);
     assert.match(html, /Start with a clean input/);
     assert.match(html, /crisp floor plan or a well-lit room photo/);
@@ -414,9 +415,10 @@ describe('rendering guide page', () => {
     assert.match(html, /data-try/);
     assert.match(html, /aria-current="page">Guide/);
     assert.doesNotMatch(html, /Plan2Photo®/);
-    assert.doesNotMatch(html, /\$\d/);
-    assert.doesNotMatch(html, /\bAI\b/);
-    assert.doesNotMatch(html, /prompt engineering/i);
+    assert.doesNotMatch(guideCopy, /\$\d/);
+    assert.doesNotMatch(guideCopy, /\bAI\b/);
+    assert.doesNotMatch(guideCopy, /prompt engineering/i);
+    assert.match(html, /id="p2p-assistant-launch"/);
   });
 
   it('links to the guide from the homepage nav and footer', async () => {

@@ -449,6 +449,7 @@ body.has-board-pill{padding-bottom:84px}
 @media (max-width:720px){
   .guide-toc{margin-top:-.4rem}
   .guide-try .btn{width:100%}
+  body.guide-page .cta{padding-bottom:5.8rem}
 }
 
 @media (prefers-reduced-motion:reduce){
