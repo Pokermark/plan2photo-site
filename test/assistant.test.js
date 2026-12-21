@@ -373,3 +373,100 @@ describe('AI Assistant open, close, and interaction', () => {
     });
   });
 });
+
+describe('AI Assistant conversation persists across pages', () => {
+  const logState = `(() => {
+    const log = document.getElementById('p2p-assistant-log');
+    const clear = document.getElementById('p2p-assistant-clear');
+    return {
+      text: log.textContent,
+      count: log.querySelectorAll('.p2p-assistant-msg').length,
+      links: log.querySelectorAll('.p2p-assistant-links a').length,
+      open: document.getElementById('p2p-assistant-launch').getAttribute('aria-expanded'),
+      clearHidden: clear ? clear.hidden : null,
+      stored: sessionStorage.getItem('p2p-assistant-thread-v1')
+    };
+  })()`;
+  const waitFor = (pattern) => `new Promise(resolve => {
+    const start = Date.now();
+    const tick = () => {
+      const text = document.getElementById('p2p-assistant-log').textContent;
+      if (${pattern}.test(text) || Date.now() - start > 4000) resolve(text);
+      else setTimeout(tick, 50);
+    };
+    tick();
+  })`;
+
+  it('restores the Q&A thread and open drawer on the next page, and Clear empties it', async () => {
+    await withBrowser(async page => {
+      await openPage(page, '/');
+      await page.evaluate('sessionStorage.clear()');
+      await page.evaluate('document.getElementById("p2p-assistant-launch").click()');
+      await page.evaluate(`(() => {
+        const input = document.getElementById('p2p-assistant-input');
+        input.value = 'How does Plan2Photo™ work?';
+        document.getElementById('p2p-assistant-form').requestSubmit();
+      })()`);
+      await page.evaluate(waitFor('/unwatermarked standard-resolution renders you can save/'));
+      await page.evaluate(`(() => {
+        const input = document.getElementById('p2p-assistant-input');
+        input.value = 'Is the Adopt-a-Dog feed live?';
+        document.getElementById('p2p-assistant-form').requestSubmit();
+      })()`);
+      await page.evaluate(waitFor('/live adoption feed is not connected yet/'));
+      const before = await page.evaluate(logState);
+      assert.equal(before.count, 4);
+      assert.ok(before.links > 0, 'answers include links');
+      assert.equal(before.open, 'true');
+      assert.equal(before.clearHidden, false);
+      assert.ok(before.stored && before.stored.includes('Adopt-a-Dog'), 'thread saved in sessionStorage');
+
+      for (const route of ['/journeys', '/financing-options', '/guide']) {
+        await openPage(page, route);
+        const after = await page.evaluate(logState);
+        assert.equal(after.count, 4, 'same message count on ' + route);
+        assert.equal(after.links, before.links, 'answer links restored on ' + route);
+        assert.match(after.text, /How does Plan2Photo™ work\?/);
+        assert.match(after.text, /unwatermarked standard-resolution renders you can save/);
+        assert.match(after.text, /Is the Adopt-a-Dog feed live\?/);
+        assert.match(after.text, /live adoption feed is not connected yet/);
+        assert.equal(after.open, 'true', 'drawer stays open on ' + route);
+        assert.equal(after.clearHidden, false);
+      }
+
+      await page.evaluate('document.getElementById("p2p-assistant-clear").click()');
+      const cleared = await page.evaluate(logState);
+      assert.equal(cleared.count, 0);
+      assert.equal(cleared.clearHidden, true);
+      assert.equal(cleared.stored, null);
+
+      await openPage(page, '/pricing');
+      const fresh = await page.evaluate(logState);
+      assert.equal(fresh.count, 0, 'cleared thread does not come back');
+      assert.equal(fresh.open, 'false');
+    });
+  });
+
+  it('does not reopen the drawer on the next page if the visitor closed it', async () => {
+    await withBrowser(async page => {
+      await openPage(page, '/');
+      await page.evaluate('sessionStorage.clear()');
+      await page.evaluate('document.getElementById("p2p-assistant-launch").click()');
+      await page.evaluate(`(() => {
+        const input = document.getElementById('p2p-assistant-input');
+        input.value = 'How does Plan2Photo™ work?';
+        document.getElementById('p2p-assistant-form').requestSubmit();
+      })()`);
+      await page.evaluate(waitFor('/unwatermarked standard-resolution renders you can save/'));
+      await page.evaluate('document.getElementById("p2p-assistant-close").click()');
+      await openPage(page, '/journeys');
+      const after = await page.evaluate(logState);
+      assert.equal(after.count, 2);
+      assert.equal(after.open, 'false');
+      await page.evaluate('document.getElementById("p2p-assistant-launch").click()');
+      const reopened = await page.evaluate(logState);
+      assert.equal(reopened.open, 'true');
+      assert.match(reopened.text, /unwatermarked standard-resolution renders you can save/);
+    });
+  });
+});

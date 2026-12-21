@@ -372,6 +372,10 @@ function handleRequest(req, res) {
     '/designer-luxury-collection/estate-25000-plus': '/designer-luxury-collection'
   };
   if (LEGACY[p]) return redirect(res, 301, LEGACY[p] + url.search);
+  // Live routes served outside GitHub before this sync: keep them working exactly as on plan2photo.com.
+  if (p === '/adopt-a-dog') return redirect(res, 302, 'https://plan2photo-shelter-tool-production.up.railway.app/' + url.search);
+  if (p === '/financing') return redirect(res, 301, '/financing-options' + url.search);
+  if (p === '/affiliate') return redirect(res, 301, '/affiliate-disclosure' + url.search);
   if (ROUTES[p]) return serveFile(req, res, path.join(PUBLIC, ROUTES[p]));
   const htmlClean = p.replace(/\.html$/, '');
   let htmlCleanFile = '';
