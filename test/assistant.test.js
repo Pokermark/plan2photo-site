@@ -15,6 +15,7 @@ const PUBLIC_PAGES = [
   '/gallery',
   '/pricing',
   '/about',
+  '/guide',
   '/shelters',
   '/designer-luxury-collection',
   '/designer-luxury-collection/regions',

@@ -1,6 +1,8 @@
 (function(){
   var mb=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
-  if(mb&&menu){mb.addEventListener('click',function(){var o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false');});}
+  if(mb&&menu){mb.addEventListener('click',function(){var o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false');});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){menu.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.focus();}});
+  }
   // before/after sliders
   document.querySelectorAll('.ba').forEach(function(ba){
     var r=ba.querySelector('input[type=range]'),bw=ba.querySelector('.before-wrap'),h=ba.querySelector('.handle'),bi=bw.querySelector('img');
@@ -50,6 +52,26 @@
   var signInUrl = window.P2P_SIGNIN_URL || 'https://plan2photo-app-production.up.railway.app/signin';
   document.querySelectorAll('[data-try]').forEach(function(a){ a.setAttribute('href', tryUrl); });
   document.querySelectorAll('[data-signin]').forEach(function(a){ a.setAttribute('href', signInUrl); });
+})();
+(function(){
+  var status = document.getElementById('copy-status');
+  document.querySelectorAll('.copy-prompt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = document.getElementById(btn.getAttribute('data-copy-target') || '');
+      var text = target ? target.textContent.trim() : '';
+      if (!text) return;
+      function done(ok){
+        btn.textContent = ok ? 'Copied' : 'Select and copy';
+        if (status) status.textContent = ok ? 'Wording copied. You can paste it to the Plan2Photo Assistant.' : 'Could not copy. Please select the wording and copy it yourself.';
+        window.setTimeout(function(){ btn.textContent = 'Copy this wording'; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ done(false); });
+      } else {
+        done(false);
+      }
+    });
+  });
 })();
 // Sample shoppable room: category filters, pins, and My Room Shopping List. No product prices.
 (function(){

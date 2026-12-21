@@ -19,7 +19,7 @@ fs.mkdirSync(DATA_DIR, { recursive: true });
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8', '.ico': 'image/x-icon', '.json': 'application/json; charset=utf-8' };
-const ROUTES = { '/': 'index.html', '/gallery': 'gallery.html', '/pricing': 'pricing.html', '/about': 'about.html' };
+const ROUTES = { '/': 'index.html', '/gallery': 'gallery.html', '/pricing': 'pricing.html', '/about': 'about.html', '/guide': 'guide.html' };
 const ROLES = ['Homeowner', 'Contractor', 'Remodeler', 'Realtor', 'Landscaper', 'Paint store', 'Designer or architect', 'Other'];
 
 function secHeaders(res) {
@@ -377,7 +377,7 @@ function handleRequest(req, res) {
   let htmlCleanFile = '';
   try { htmlCleanFile = path.join(PUBLIC, htmlClean + '.html'); } catch (e) { return send(res, 400, 'Bad request'); }
   if (p.endsWith('.html') && p !== '/404.html' && fs.existsSync(htmlCleanFile) && path.normalize(path.join(PUBLIC, htmlClean)).startsWith(PUBLIC + path.sep)) { return redirect(res, 301, htmlClean === '/index' ? '/' : htmlClean); }
-  if (/^\/(gallery|pricing|about)\.html$/.test(p) || p === '/index.html') { return redirect(res, 301, p === '/index.html' ? '/' : p.replace('.html', '')); }
+  if (/^\/(gallery|pricing|about|guide)\.html$/.test(p) || p === '/index.html') { return redirect(res, 301, p === '/index.html' ? '/' : p.replace('.html', '')); }
   let file;
   try { file = path.normalize(path.join(PUBLIC, p)); } catch (e) { return send(res, 400, 'Bad request'); }
   if (!file.startsWith(PUBLIC + path.sep)) return serve404(res);
