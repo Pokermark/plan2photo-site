@@ -24,9 +24,10 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/img/plan2photo-app-icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/styles.css?v=20261226dots">
+<link rel="stylesheet" href="/css/prostores.css?v=20261223p5">
 <link rel="stylesheet" href="/css/journeys.css">
-<link rel="preload" as="image" href="/img/int-kitchen-wood-raised-panel.webp?v=20261219" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/int-kitchen-wood-raised-panel.webp?v=20261223" type="image/webp" fetchpriority="high">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -37,6 +38,25 @@
    "name": "Plan2Photo™",
    "url": "https://plan2photo.com/",
    "logo": "https://plan2photo.com/apple-touch-icon.png",
+   "email": "support@plan2photo.com",
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "contactType": "customer support",
+     "email": "support@plan2photo.com",
+     "availableLanguage": ["English", "Spanish"]
+    },
+    {
+     "@type": "ContactPoint",
+     "contactType": "partnerships",
+     "email": "partners@plan2photo.com"
+    },
+    {
+     "@type": "ContactPoint",
+     "contactType": "sales",
+     "email": "sales@plan2photo.com"
+    }
+   ],
    "description": "Plan2Photo™ turns floor plans and photos into photorealistic renderings. The sample room uses architectural labels only. Verified partner products launch as partner feeds go live."
   },
   {
@@ -71,7 +91,7 @@
      "name": "Free Everyday Preview",
      "price": "0",
      "priceCurrency": "USD",
-     "description": "Regular customers can use Plan2Photo™ for free with no credit card required. Free Everyday Preview includes a limited number of clean, unwatermarked standard-resolution renders you can save. Pay only to upgrade to full high-resolution renders, more renders, or Pro/Trade plans."
+     "description": "Regular customers can use Plan2Photo™ for free with no credit card required. Free Everyday Preview includes a limited number of clean, unwatermarked standard-resolution renders you can save. Pay only to upgrade to the $19 Whole-Home Pass (unlimited clean HD downloads for 30 days) or a Pro plan."
     }
    ]
   },
@@ -83,7 +103,7 @@
      "name": "Is Plan2Photo™ free for regular customers?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Regular customers can use Plan2Photo™ for free with no credit card required. Free Everyday Preview includes a limited number of clean, unwatermarked standard-resolution renders you can save. Pay only if you want full high-resolution renders, more renders, or Pro/Trade plans."
+      "text": "Yes. Regular customers can use Plan2Photo™ for free with no credit card required. Free Everyday Preview includes a limited number of clean, unwatermarked standard-resolution renders you can save. Pay only if you want the $19 Whole-Home Pass (unlimited clean HD downloads for 30 days) or a Pro plan."
      }
     },
     {
@@ -116,32 +136,33 @@
 }
 </script>
 <noscript><style>.journey-panel[hidden]{display:block}.journey-more{display:none}</style></noscript>
-</head>
+<link rel="stylesheet" href="/css/nav-room-bag.css?v=20261222">
+<link rel="stylesheet" href="/css/assistant.css?v=20261224b124"><link rel="stylesheet" href="/css/i18n.css?v=20261221c"><script src="/js/i18n.js?v=20261224b124"></script><link rel="manifest" href="/manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Plan2Photo™"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="/css/install.css?v=20261221p3"></head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site"><nav class="nav wrap" aria-label="Main">
-<a class="logo" href="/" aria-label="Plan2Photo™ home"><img class="logo-img" src="/img/header-dark.png" alt="Plan2Photo™" width="194" height="48" decoding="async"></a>
-<button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button>
-<ul id="menu">
-<li><a class="lnk" href="/" aria-current="page">Home</a></li>
-<li><a class="lnk" href="/homeowners-designers">Homeowners &amp; Designers</a></li>
-<li><a class="lnk" href="/showrooms-dealers">Showrooms &amp; Dealers</a></li>
-<li><a class="lnk" href="/designer-luxury-collection">Designer &amp; Luxury Collection</a></li>
-<li><a class="lnk" href="/gallery">Gallery</a></li>
-<li><a class="lnk" href="/pricing">Pricing</a></li>
-<li><a class="lnk" href="/about">About &amp; FAQ</a></li>
-<li><a class="lnk" href="/guide">Guide</a></li><li><a class="btn accent sm" data-try href="https://plan2photo-app-production.up.railway.app/try">Try it free</a></li>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="lang-bar" translate="no" data-no-i18n><div class="wrap"><div class="langtog" role="group" aria-label="Language / Idioma" translate="no" data-no-i18n><button type="button" data-lang="en" lang="en" aria-pressed="true" title="English">English</button><span class="langsep" aria-hidden="true">|</span><button type="button" data-lang="es" lang="es" aria-pressed="false" title="Español">Español</button></div></div></div><header class="site"><nav class="nav wrap" aria-label="Main">
+<a class="logo" href="https://plan2photo.com" aria-label="Plan2Photo™ home"><img class="logo-img" src="/img/header-dark.png" alt="Plan2Photo™" width="194" height="48" decoding="async"></a>
+<div class="nav-legacy" hidden><a class="nq nq-home" href="https://plan2photo.com" aria-current="page">Home</a><a class="nq nq-main" data-try href="https://plan2photo-app-production.up.railway.app/try">Render Studio</a><a class="nq nq-main" href="https://plan2photo-plan-room-production.up.railway.app">The Plan Room</a></div>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu">&#9776;</button>
+<ul id="menu" class="nav-lux-list">
+<li class="nav-dd"><button type="button" class="nav-top nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-interior">Interior<span class="nav-caret" aria-hidden="true">&#9662;</span></button><div class="nav-dd-panel" id="nav-dd-interior"><div class="nav-dd-cols"><div class="nav-dd-col"><p class="nav-dd-title">Main Rooms</p><ul><li><a href="/gallery#interiors">Kitchens &amp; Cabinets</a></li><li><a href="/gallery#interiors">Bathrooms</a></li><li><a href="/gallery#interiors">Living Rooms</a></li><li><a href="/gallery#interiors">Bedrooms</a></li><li><a href="/designer-luxury-collection#categories">Dining Rooms</a></li></ul></div><div class="nav-dd-col"><p class="nav-dd-title">Luxury &amp; Specialty</p><ul><li><a href="/walk-in-closets">Closets (Walk-In &amp; Reach-In)</a></li><li><a href="/walk-in-closets">Dressing Rooms &amp; Jewelry</a></li><li><a href="/home-bars-wine-cellars">Home Bars &amp; Spirits</a></li><li><a href="/home-bars-wine-cellars">Wine Cellars &amp; Wine</a></li><li><a href="/walk-in-pantries">Walk-In &amp; Butler&#x27;s Pantries</a></li><li><a href="/kid-safe-creations">Kid-Safe Creations</a></li></ul></div><div class="nav-dd-col"><p class="nav-dd-title">Finishes &amp; Decor</p><ul><li><a href="/designer-luxury-collection#categories">Flooring</a></li><li><a href="/designer-luxury-collection#categories">Lighting</a></li><li><a href="/#shoppable">Fine Art &amp; Wall Decor</a></li></ul></div></div></div></li>
+<li class="nav-dd"><button type="button" class="nav-top nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-exterior">Exterior<span class="nav-caret" aria-hidden="true">&#9662;</span></button><div class="nav-dd-panel" id="nav-dd-exterior"><div class="nav-dd-cols nav-dd-cols-2"><div class="nav-dd-col"><p class="nav-dd-title">Exterior</p><ul><li><a href="/#luxury-exteriors">Front Elevations &amp; Curb Appeal</a></li><li><a href="/designer-luxury-collection#categories">Outdoor Kitchens &amp; Bars</a></li><li><a href="/journeys#journey-pool-backyard">Pools &amp; Patios</a></li><li><a href="/gallery#exteriors">Covered Porches &amp; Decks</a></li><li><a href="/landscaping">Dog-Safe Yards</a></li><li><a href="https://plan2photo-plan-room-production.up.railway.app">Site Plans</a></li></ul></div></div></div></li>
+<li><a class="nav-top lnk" data-try href="https://plan2photo-app-production.up.railway.app/try">Render Studio</a></li>
+<li class="nav-dd"><button type="button" class="nav-top nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-showcases">Showcases<span class="nav-caret" aria-hidden="true">&#9662;</span></button><div class="nav-dd-panel" id="nav-dd-showcases"><div class="nav-dd-cols nav-dd-cols-1"><div class="nav-dd-col"><p class="nav-dd-title">Showcases</p><ul><li><a href="/partner-showcase">Winery &amp; Distillery Showcase</a></li><li><a href="/walk-in-closets">Luxury Fashion &amp; Closets</a></li><li><a href="/designer-luxury-collection">Designer &amp; Luxury Collection</a></li><li><a href="/gallery">Rendering Gallery</a></li><li><a href="/kid-safe-creations">Kid-Safe Creations</a></li></ul></div></div></div></li>
+<li class="nav-dd"><button type="button" class="nav-top nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-pros">For Pros<span class="nav-caret" aria-hidden="true">&#9662;</span></button><div class="nav-dd-panel" id="nav-dd-pros"><div class="nav-dd-cols nav-dd-cols-1"><div class="nav-dd-col"><p class="nav-dd-title">For Pros</p><ul><li><a href="/homeowners-designers#for-interior-designers">Interior Designers</a></li><li><a href="/pro#who">Contractors &amp; Builders</a></li><li><a href="/showrooms-dealers">Showrooms</a></li><li><a href="/pro">Pro Suite</a></li><li><a href="/certified-pro">Plan2Photo™ Certified Pro</a></li><li><a href="/pro-selections">Pro Selection Board</a></li><li><a class="lnk" href="/guide">Guide</a></li></ul></div></div></div></li>
+<li><button type="button" class="nav-top nav-bag" data-room-bag-open aria-haspopup="dialog" aria-controls="room-bag">Room Bag <span class="nav-bag-count" data-room-bag-count hidden>0</span></button></li>
 </ul>
 </nav></header>
 <main id="main">
 <section class="hero"><div class="wrap">
 <span class="eyebrow">A sketch or a set of plans → a photorealistic room</span>
 <h1>See your room before you build.</h1>
-<p class="lead">Plan2Photo™ turns a rough sketch or a full set of architectural plans into a photorealistic rendering. When verified partner feeds go live, each placed piece will carry its manufacturer photograph, exact SKU, and live price. Until then, the sample room uses architectural labels only — no placeholder products and no guessed prices.</p>
+<p class="lead">Plan2Photo™ turns a rough sketch or a full set of architectural plans into a photorealistic rendering. When verified partner feeds go live, each placed piece will carry its manufacturer photograph, exact product number, and live price. Until then, the sample room uses architectural labels only — no placeholder products and no guessed prices.</p>
+<div class="hero-cta"><a class="btn accent hero-studio" data-try href="https://plan2photo-app-production.up.railway.app/try">Render Studio</a><a class="btn ghost hero-studio" href="https://plan2photo-plan-room-production.up.railway.app">The Plan Room</a></div>
 <div class="story" aria-label="Three stages: sketch or plans, photorealistic rendering, labeled finished room">
 <figure class="story-panel">
 <div class="story-frame">
-<img src="/img/hero-kitchen-plan.svg" alt="Architectural kitchen floor plan and hand sketch, with a window, an island and sink, a range, and a refrigerator" width="960" height="540">
+<img src="/img/hero-kitchen-plan.svg" alt="Architectural kitchen floor plan and hand sketch, with a window, an island and sink, a range, and a refrigerator" width="960" height="540" decoding="async">
 </div>
 <figcaption><span>1</span> Measured Plan &amp; Sketch</figcaption>
 </figure>
@@ -149,8 +170,8 @@
 <figure class="story-panel">
 <div class="story-frame">
 <picture>
-<source type="image/webp" srcset="/img/int-kitchen-wood-raised-panel-800.webp?v=20261219 800w, /img/int-kitchen-wood-raised-panel.webp?v=20261219 1280w" sizes="(max-width: 900px) 86vw, 400px">
-<img src="/img/int-kitchen-wood-raised-panel.jpg?v=20261219" alt="Photorealistic Plan2Photo™ rendering of a kitchen with stained wood raised-panel cabinets, a marble island, and daylight" width="1280" height="720" fetchpriority="high">
+<source type="image/webp" srcset="/img/int-kitchen-wood-raised-panel-800.webp?v=20261223 800w, /img/int-kitchen-wood-raised-panel.webp?v=20261223 1280w" sizes="(max-width: 900px) 86vw, 400px">
+<img src="/img/int-kitchen-wood-raised-panel.jpg?v=20261223" alt="Real photograph of a kitchen with cream raised-panel cabinets, a breakfast bar, and stainless appliances" width="1280" height="720" fetchpriority="high" decoding="async">
 </picture>
 </div>
 <figcaption><span>2</span> Photorealistic Rendering</figcaption>
@@ -159,22 +180,24 @@
 <figure class="story-panel">
 <div class="story-frame story-room shop-room">
 <picture>
-<source type="image/webp" srcset="/img/int-kitchen-wood-raised-panel-800.webp?v=20261219 800w, /img/int-kitchen-wood-raised-panel.webp?v=20261219 1280w" sizes="(max-width: 900px) 86vw, 400px">
-<img src="/img/int-kitchen-wood-raised-panel.jpg?v=20261219" alt="The same stained wood kitchen rendering, with circles on the pendant light, bar stool, faucet, and range hood" width="1280" height="720">
+<source type="image/webp" srcset="/img/int-kitchen-wood-raised-panel-800.webp?v=20261223 800w, /img/int-kitchen-wood-raised-panel.webp?v=20261223 1280w" sizes="(max-width: 900px) 86vw, 400px">
+<img src="/img/int-kitchen-wood-raised-panel.jpg?v=20261223" alt="The same real kitchen photograph, with the pendant light, bar stool, faucet, and range hood available to point at" width="1280" height="720" decoding="async" loading="lazy">
 </picture>
 <div class="shop-pins">
-<button type="button" class="pin" data-item="pendants" data-name="Glass Dome Pendant Light" style="left:39.6%;top:28.2%" aria-pressed="true" aria-label="Glass Dome Pendant Light. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span></button>
-<button type="button" class="pin" data-item="hood" data-name="Stained Wood Range Hood" style="left:62%;top:31.6%" aria-pressed="false" aria-label="Stained Wood Range Hood. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span></button>
-<button type="button" class="pin" data-item="faucet" data-name="Chrome Kitchen Faucet" style="left:16.8%;top:50.1%" aria-pressed="true" aria-label="Chrome Kitchen Faucet. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span></button>
-<button type="button" class="pin" data-item="stools" data-name="Wood Bar Stool" style="left:37.4%;top:86.4%" aria-pressed="true" aria-label="Wood Bar Stool. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span></button>
+<button type="button" class="pin" data-item="pendants" data-name="Glass Pendant Light" style="left:17%;top:19%" aria-pressed="true" aria-label="Glass Pendant Light. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span></button>
+<button type="button" class="pin" data-item="hood" data-name="Stainless Steel Range Hood" style="left:68%;top:38%" aria-pressed="false" aria-label="Stainless Steel Range Hood. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span></button>
+<button type="button" class="pin" data-item="faucet" data-name="Chrome Kitchen Faucet" style="left:92%;top:58%" aria-pressed="true" aria-label="Chrome Kitchen Faucet. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span></button>
+<button type="button" class="pin" data-item="stools" data-name="Upholstered Bar Stool" style="left:9%;top:88%" aria-pressed="true" aria-label="Upholstered Bar Stool. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span></button>
 </div>
 </div>
 <figcaption><span>3</span> Labeled finished room</figcaption>
 </figure>
 </div>
-<p class="caption">A rough sketch or a full set of plans becomes the rendering. Hover a circle on the finished room for the piece. Verified Partner Pricing — Coming Soon.</p>
-<div class="hero-actions"><a class="btn accent" data-try href="https://plan2photo-app-production.up.railway.app/try">Try it free</a><a class="btn primary" href="#journeys">What are you working on?</a><a class="btn ghost" href="#paths">Choose your path</a><a class="btn ghost" href="/designer-luxury-collection">Designer &amp; Luxury Collection</a></div>
-<p class="try-note free-terms"><strong>Free for regular customers:</strong> Plan2Photo™ is free for everyday rendering, with no credit card required. Free Everyday Preview includes a limited number of clean, unwatermarked standard-resolution renders you can save. Pay only if you want full high-resolution renders, more renders, or Pro/Trade plans. <a href="/pricing">See pricing</a> or <a href="/pricing#waitlist">join the waiting list</a> for optional upgrades.</p>
+<p class="caption">A rough sketch or a full set of plans becomes the rendering. Point at a piece on the finished room to see its name. Verified Partner Pricing — Coming Soon.</p>
+<div class="hero-actions"><a class="btn primary" href="#journeys">What are you working on?</a><a class="btn ghost" href="#paths">Choose your path</a><a class="btn ghost" href="/designer-luxury-collection">Designer &amp; Luxury Collection</a><a class="btn primary for-designers" href="https://plan2photo-app-production.up.railway.app/designers">For Designers</a></div>
+<p class="shop-line">Render Studio is in a private beta right now. <a href="/pricing#waitlist">Join the waiting list</a> and we will write to you when it opens. You can also <a href="/designer-luxury-collection">shop straight from the catalog</a> with no plan or rendering, as verified partners go live.</p>
+<p class="home-designers">Building, designing or selling for a living? <a href="/pro">Pro Testers</a> <a href="/stores">Retail &amp; Showroom Stores</a></p>
+<p class="try-note free-terms"><strong>Free for regular customers:</strong> Plan2Photo™ is free for everyday rendering, with no credit card required. Free Everyday Preview includes a limited number of clean, unwatermarked standard-resolution renders you can save. Pay only if you want the $19 Whole-Home Pass (unlimited clean HD downloads for 30 days) or a Pro plan. <a href="/pricing">See pricing</a> or <a href="/pricing#waitlist">join the waiting list</a> for optional upgrades.</p>
 <ul class="trust"><li>Two paths: homeowners &amp; designers, or showrooms &amp; dealers</li><li>Shoppable rooms with a My Room Shopping List</li><li>Designer &amp; Luxury Collection, open to everyone</li></ul>
 </div></section>
 
@@ -186,7 +209,7 @@
 <div class="journey-grid" role="list">
 <article class="journey-card is-flagship" role="listitem" data-track="new-house" id="journey-new-house">
 <button type="button" class="journey-toggle" id="journey-btn-new-house" aria-expanded="false" aria-controls="journey-panel-new-house">
-<span class="journey-media"><img src="/img/ext-limestone-timber-800.webp?v=20261219" alt="Plan2Photo&trade; rendering of a warm transitional limestone and timber home" width="800" height="450" loading="lazy" decoding="async"></span>
+<span class="journey-media"><img src="/img/ext-limestone-timber-800.webp?v=20261223" alt="Real photograph of a two-story home with a covered front porch" width="800" height="450" loading="lazy" decoding="async"></span>
 <span class="journey-body">
 <span class="journey-meta"><span class="journey-num" aria-hidden="true">1</span><span class="journey-flag">Flagship</span></span>
 <span class="journey-name">Building a New House</span>
@@ -200,8 +223,8 @@
 <h3 class="journey-panel-title">Building a New House</h3>
 <ol class="journey-steps">
 <li><span class="journey-step-n" aria-hidden="true">1</span><div><h4>Explore floor plans in The Plan Room</h4><p>Browse numbered Plan2Photo&trade; plan renderings and find a home that fits the way you live.</p><a class="journey-link" href="https://plan2photo-plan-room-production.up.railway.app/">Open The Plan Room</a></div></li>
-<li><span class="journey-step-n" aria-hidden="true">2</span><div><h4>See photorealistic exterior and interior renders</h4><p>See the house rendered before it is built, then step inside to the rooms. Every image is a rendering, not a photograph.</p><a class="journey-link" href="/gallery">Browse the Gallery</a></div></li>
-<li><span class="journey-step-n" aria-hidden="true">3</span><div><h4>Choose finishes, then review Financing Options</h4><p>Pick finishes from the Verified Partner Catalog as partner feeds go live. If you would like to understand financing, our Financing Options page explains how it will work.</p><div class="journey-links"><a class="journey-link" href="/designer-luxury-collection">Verified Partner Catalog preview</a><a class="journey-link" href="/financing-options">Financing Options (preview)</a></div></div></li>
+<li><span class="journey-step-n" aria-hidden="true">2</span><div><h4>See photorealistic exterior and interior renders</h4><p>See the house rendered before it is built, then step inside to the rooms. Every picture is finished from real photographic imagery locked to verified plan dimensions.</p><a class="journey-link" href="/gallery">Browse the Gallery</a></div></li>
+<li><span class="journey-step-n" aria-hidden="true">3</span><div><h4>Choose finishes, then review Financing Options</h4><p>Pick finishes from the Verified Partner Catalog as partner feeds go live. If you would like to understand financing, our Financing Options page explains how it will work.</p><p class="shop-line">No plan or rendering needed: every verified partner item will be for sale straight from the catalog, or drop it into Render Studio to see it in your room first.</p><div class="journey-links"><a class="journey-link" href="/designer-luxury-collection">Verified Partner Catalog preview</a><a class="journey-link" href="/financing-options">Financing Options (preview)</a></div></div></li>
 </ol>
 <p class="journey-note"><strong>Preview only:</strong> Financing Options is an information page. No lender is connected yet, and no rates, payments, or offers are shown.</p>
 <div class="journey-actions"><a class="btn primary" data-try href="https://plan2photo-app-production.up.railway.app/try">Try it free</a><a class="btn ghost" href="/financing-options">Financing Options (preview)</a></div>
@@ -210,7 +233,7 @@
 </article>
 <article class="journey-card" role="listitem" data-track="pool-backyard" id="journey-pool-backyard">
 <button type="button" class="journey-toggle" id="journey-btn-pool-backyard" aria-expanded="false" aria-controls="journey-panel-pool-backyard">
-<span class="journey-media"><img src="/img/ext-pool-staged-800.webp?v=20261216" alt="Plan2Photo&trade; rendering of a backyard pool with waterfall and spa, staged with furniture and plants" width="800" height="450" loading="lazy" decoding="async"></span>
+<span class="journey-media"><img src="/img/ext-pool-staged-800.webp?v=20261223" alt="Real photograph of a backyard pool with tropical planting and lounge chairs" width="800" height="450" loading="lazy" decoding="async"></span>
 <span class="journey-body">
 <span class="journey-meta"><span class="journey-num" aria-hidden="true">2</span></span>
 <span class="journey-name">Design a Pool or Backyard</span>
@@ -225,7 +248,7 @@
 <ol class="journey-steps">
 <li><span class="journey-step-n" aria-hidden="true">1</span><div><h4>Choose your pool shape</h4><p>Start with the pool shape and layout that suits your yard, then see it rendered in place.</p><a class="journey-link" href="/gallery">See pool renderings</a></div></li>
 <li><span class="journey-step-n" aria-hidden="true">2</span><div><h4>Add boulders, waterfalls, landscaping and hardscape</h4><p>Layer in boulder and waterfall features, planting, patios, and paving, and compare before and after.</p><a class="journey-link" href="/gallery#before-after">Compare before and after</a></div></li>
-<li><span class="journey-step-n" aria-hidden="true">3</span><div><h4>Match every piece in the Verified Partner Catalog</h4><p>When partner feeds go live, the catalog will connect your design to real supplier inventory.</p><a class="journey-link" href="/designer-luxury-collection">Verified Partner Catalog preview</a></div></li>
+<li><span class="journey-step-n" aria-hidden="true">3</span><div><h4>Match every piece in the Verified Partner Catalog</h4><p>When partner feeds go live, the catalog will connect your design to real supplier inventory.</p><p class="shop-line">No plan or rendering needed: every verified partner item will be for sale straight from the catalog, or drop it into Render Studio to see it in your room first.</p><a class="journey-link" href="/designer-luxury-collection">Verified Partner Catalog preview</a></div></li>
 </ol>
 <blockquote class="journey-quote"><p>&ldquo;Every stone, coping piece, paver, plant, pool finish, and piece of equipment in our Verified Partner Catalog ties straight back to real, purchasable inventory from verified suppliers &mdash; no &lsquo;sorry, we can&rsquo;t find that&rsquo; surprises.&rdquo;</p></blockquote>
 <p class="journey-note">The Verified Partner Catalog launches as partner feeds go live. Until then, no placeholder products or guessed prices are shown.</p>
@@ -235,7 +258,7 @@
 </article>
 <article class="journey-card" role="listitem" data-track="remodel" id="journey-remodel">
 <button type="button" class="journey-toggle" id="journey-btn-remodel" aria-expanded="false" aria-controls="journey-panel-remodel">
-<span class="journey-media"><img src="/img/int-kitchen-remodel-800.webp?v=20261216" alt="Plan2Photo&trade; rendering of a remodeled kitchen" width="800" height="450" loading="lazy" decoding="async"></span>
+<span class="journey-media"><img src="/img/int-kitchen-remodel-800.webp?v=20261223" alt="Real photograph of a kitchen with cream cabinets and a breakfast bar" width="800" height="450" loading="lazy" decoding="async"></span>
 <span class="journey-body">
 <span class="journey-meta"><span class="journey-num" aria-hidden="true">3</span></span>
 <span class="journey-name">Remodel a Room or Kitchen</span>
@@ -258,7 +281,7 @@
 </article>
 <article class="journey-card" role="listitem" data-track="pros" id="journey-pros">
 <button type="button" class="journey-toggle" id="journey-btn-pros" aria-expanded="false" aria-controls="journey-panel-pros">
-<span class="journey-media"><img src="/img/int-living-staged-800.webp?v=20261216" alt="Plan2Photo&trade; rendering of a living room staged with a sofa, armchairs, lamps and a rug" width="800" height="450" loading="lazy" decoding="async"></span>
+<span class="journey-media"><img src="/img/int-living-staged-800.webp?v=20261223" alt="Real photograph of a living room with wood-frame sofas and garden windows" width="800" height="450" loading="lazy" decoding="async"></span>
 <span class="journey-body">
 <span class="journey-meta"><span class="journey-num" aria-hidden="true">4</span></span>
 <span class="journey-name">Render My Plans</span>
@@ -276,7 +299,7 @@
 <li><span class="journey-step-n" aria-hidden="true">2</span><div><h4>Get fast, photorealistic presentations</h4><p>Turn plans into polished exterior and interior renderings your clients can picture immediately.</p><a class="journey-link" href="/gallery">See presentation-ready renderings</a></div></li>
 <li><span class="journey-step-n" aria-hidden="true">3</span><div><h4>Share plan sets with clients and buyers</h4><p>Present the finished look alongside the plans, so clients and buyers can decide with confidence.</p><a class="journey-link" href="/pricing#waitlist">Join the waiting list</a></div></li>
 </ol>
-<p class="journey-note"><strong>Preview only:</strong> Trade and Team options are preview-only until final pricing is approved. No Trade or Team price is offered here.</p>
+<p class="journey-note"><strong>Preview only:</strong> Founding Pro is $249 a month for the first 25 pros, and Pro Solo is $349 a month. Billing opens at launch, so nothing is charged today.</p>
 <div class="journey-actions"><a class="btn primary" data-try href="https://plan2photo-app-production.up.railway.app/try">Try it free</a><a class="btn ghost" href="/pricing#waitlist">Join the waiting list</a></div>
 </div>
 </div>
@@ -290,35 +313,35 @@
 <section class="section" id="luxury-exteriors"><div class="wrap">
 <span class="eyebrow">Luxury exteriors</span>
 <h2>Houses rendered before they are built</h2>
-<p class="lead not-a-photo"><strong>Not a photograph.</strong> Every home here was rendered from floor plans by Plan2Photo™.</p>
+<p class="lead not-a-photo"><strong>Real photographs.</strong> Homes, rooms, pools, and commercial spaces, shown as design examples. Plan2Photo™ finishes every picture from real photographic imagery locked to verified plan dimensions.</p>
 <div class="grid luxury-exteriors luxury-showcase">
 <figure>
 <picture>
-<source type="image/webp" srcset="/img/ext-coastal-home-800.webp?v=20261219 800w, /img/ext-coastal-home.webp?v=20261219 1280w" sizes="(max-width: 720px) calc(100vw - 3rem), (max-width: 1280px) calc((100vw - 4rem) / 2), 632px">
-<img src="/img/ext-coastal-home.jpg?v=20261219" alt="Modern coastal custom estate, front view" width="1280" height="720" loading="lazy" decoding="async">
+<source type="image/webp" srcset="/img/ext-coastal-home-800.webp?v=20261223 800w, /img/ext-coastal-home.webp?v=20261223 1280w" sizes="(max-width: 720px) calc(100vw - 3rem), (max-width: 1280px) calc((100vw - 4rem) / 2), 632px">
+<img src="/img/ext-coastal-home.jpg?v=20261223" alt="Southern live oak estate lawn and veranda" width="1280" height="720" loading="lazy" decoding="async">
 </picture>
-<figcaption>Modern coastal custom estate, front view</figcaption>
+<figcaption>Southern live oak estate lawn and veranda</figcaption>
 </figure>
 <figure>
 <picture>
-<source type="image/webp" srcset="/img/ext-limestone-timber-800.webp?v=20261219 800w, /img/ext-limestone-timber.webp?v=20261219 1280w" sizes="(max-width: 720px) calc(100vw - 3rem), (max-width: 1280px) calc((100vw - 4rem) / 2), 632px">
-<img src="/img/ext-limestone-timber.jpg?v=20261219" alt="Warm Transitional Limestone &amp; Timber Home" width="1280" height="720" loading="lazy" decoding="async">
+<source type="image/webp" srcset="/img/ext-limestone-timber-800.webp?v=20261223 800w, /img/ext-limestone-timber.webp?v=20261223 1280w" sizes="(max-width: 720px) calc(100vw - 3rem), (max-width: 1280px) calc((100vw - 4rem) / 2), 632px">
+<img src="/img/ext-limestone-timber.jpg?v=20261223" alt="Two-story home with a covered front porch" width="1280" height="720" loading="lazy" decoding="async">
 </picture>
-<figcaption>Warm Transitional Limestone &amp; Timber Home</figcaption>
+<figcaption>Two-story home with a covered front porch</figcaption>
 </figure>
 <figure>
 <picture>
-<source type="image/webp" srcset="/img/ext-lowcountry-estate-800.webp?v=20261219 800w, /img/ext-lowcountry-estate.webp?v=20261219 1280w" sizes="(max-width: 720px) calc(100vw - 3rem), (max-width: 1280px) calc((100vw - 4rem) / 2), 632px">
-<img src="/img/ext-lowcountry-estate.jpg?v=20261219" alt="Classic Southern Lowcountry Estate" width="1280" height="720" loading="lazy" decoding="async">
+<source type="image/webp" srcset="/img/ext-lowcountry-estate-800.webp?v=20261223 800w, /img/ext-lowcountry-estate.webp?v=20261223 1280w" sizes="(max-width: 720px) calc(100vw - 3rem), (max-width: 1280px) calc((100vw - 4rem) / 2), 632px">
+<img src="/img/ext-lowcountry-estate.jpg?v=20261223" alt="White two-story house with clipped hedges" width="1280" height="720" loading="lazy" decoding="async">
 </picture>
-<figcaption>Classic Southern Lowcountry Estate</figcaption>
+<figcaption>White two-story house with clipped hedges</figcaption>
 </figure>
 <figure>
 <picture>
-<source type="image/webp" srcset="/img/ext-contemporary-stucco-800.webp?v=20261219 800w, /img/ext-contemporary-stucco.webp?v=20261219 1280w" sizes="(max-width: 720px) calc(100vw - 3rem), (max-width: 1280px) calc((100vw - 4rem) / 2), 632px">
-<img src="/img/ext-contemporary-stucco.jpg?v=20261219" alt="Contemporary Glass &amp; Stucco Residence" width="1280" height="720" loading="lazy" decoding="async">
+<source type="image/webp" srcset="/img/ext-contemporary-stucco-800.webp?v=20261223 800w, /img/ext-contemporary-stucco.webp?v=20261223 1280w" sizes="(max-width: 720px) calc(100vw - 3rem), (max-width: 1280px) calc((100vw - 4rem) / 2), 632px">
+<img src="/img/ext-contemporary-stucco.jpg?v=20261223" alt="Contemporary residence with a pool terrace" width="1280" height="720" loading="lazy" decoding="async">
 </picture>
-<figcaption>Contemporary Glass &amp; Stucco Residence</figcaption>
+<figcaption>Contemporary residence with a pool terrace</figcaption>
 </figure>
 </div>
 <p class="luxury-showcase-link"><a class="btn ghost" href="/gallery">Explore the full Gallery</a></p>
@@ -329,15 +352,15 @@
 <h2>Two ways to use Plan2Photo™</h2>
 <div class="path-grid">
 <article class="card path-card">
-<div class="frame"><img src="/img/int-living-staged.jpg?v=20261216" alt="Photorealistic living room rendering staged with a sofa, armchairs, lamps and a rug" width="1280" height="720" loading="lazy" decoding="async"></div>
+<div class="frame"><img src="/img/int-living-staged.jpg?v=20261223" alt="Real photograph of a living room with wood-frame sofas and garden windows" width="1280" height="720" loading="lazy" decoding="async"></div>
 <p class="path-kicker">Path 1</p>
 <h3>Homeowners &amp; Designers</h3>
-<p>See your room rendered and furnished before you build or remodel. When verified partner feeds are live, each placed piece will carry its manufacturer photograph, exact SKU, and live price.</p>
+<p>See your room rendered and furnished before you build or remodel. When verified partner feeds are live, each placed piece will carry its manufacturer photograph, exact product number, and live price.</p>
 <ul class="chips"><li>Floor plan or photo</li><li>Shoppable rooms</li><li>Verified partners</li><li>For interior designers</li></ul>
 <a class="btn primary" href="/homeowners-designers">I&rsquo;m a homeowner or designer</a>
 </article>
 <article class="card path-card">
-<div class="frame"><img src="/img/com-office-lobby.jpg?v=20261216" alt="Photorealistic rendering of a commercial office lobby with seating and lighting" width="1280" height="720" loading="lazy" decoding="async"></div>
+<div class="frame"><img src="/img/com-office-lobby.jpg?v=20261223" alt="Real photograph of a hotel lobby with seating and lighting" width="1280" height="720" loading="lazy" decoding="async"></div>
 <p class="path-kicker">Path 2</p>
 <h3>Showrooms &amp; Dealers</h3>
 <p>For lumber yards, kitchen and bath shops, furniture dealers, lighting showrooms and retailers. Let your customers see your own products rendered in their own room, then buy from you.</p>
@@ -351,8 +374,8 @@
 <div class="wrap">
 <span class="eyebrow">Shoppable rooms</span>
 <h2>Click the room. Build My Room Shopping List.</h2>
-<p class="lead">Small circles sit on the rendering. Hover one and the piece lights up, with a close-up and its name beside the circle. Click the circle to add it to the Shopping List, or enlarge it to see just that item. Nothing on the photograph is numbered.</p>
-<p>The kitchen below is a Plan2Photo™ rendering with the shopping gesture on top of it. The names are architectural labels for what is in the picture. Verified Partner Pricing — Coming Soon.</p>
+<p class="lead">The photograph stays clean. Point at a piece and a small marker appears, with a close-up and its name beside it. Click the piece to add it to the Shopping List, or enlarge it to see just that item. Nothing on the photograph is numbered.</p>
+<p>The kitchen below is a real photograph with the shopping gesture on top of it. The names are architectural labels for what is in the picture. Verified Partner Pricing — Coming Soon.</p>
 <p><span class="note" id="shop-sample-label">Interactive room — architectural labels, no prices yet</span></p>
 <div class="shop-filters">
 <div class="shop-filter-group">
@@ -372,41 +395,35 @@
 <div class="shop-room">
 <picture>
 <source type="image/webp" srcset="/img/int-kitchen-800.webp?v=20261216 800w, /img/int-kitchen.webp?v=20261216 1280w" sizes="(max-width: 900px) 100vw, 720px">
-<img src="/img/int-kitchen.jpg?v=20261216" alt="Photorealistic Plan2Photo™ kitchen rendering used as a sample shoppable room" width="1280" height="720">
+<img src="/img/int-kitchen.jpg?v=20261223" alt="Real photograph of a kitchen island with pendant lights and bar stools, used as a sample shoppable room" width="1280" height="720" loading="lazy" decoding="async">
 </picture>
-<button type="button" class="pin-toggle" id="pin-toggle" aria-pressed="false" aria-controls="shop-pins">Hide hotspots</button>
 <div class="shop-pins" id="shop-pins">
-<button type="button" class="pin" data-item="art" data-store="furniture" data-name="Framed Gallery Wall Art" style="left:85.5%;top:38%" aria-pressed="false" aria-describedby="pin-tip-art" aria-label="Framed Gallery Wall Art. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-art" role="tooltip"><span class="pin-tip-name">Framed Gallery Wall Art</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
-<button type="button" class="pin" data-item="stools" data-store="furniture" data-name="Solid Oak Bar Stools, Set of 3" style="left:51%;top:69.5%" aria-pressed="true" aria-describedby="pin-tip-stools" aria-label="Solid Oak Bar Stools, Set of 3. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-stools" role="tooltip"><span class="pin-tip-name">Solid Oak Bar Stools, Set of 3</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
-<button type="button" class="pin" data-item="planter" data-store="furniture" data-name="Terracotta Floor Planter" style="left:93.5%;top:90%" aria-pressed="false" aria-describedby="pin-tip-planter" aria-label="Terracotta Floor Planter. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-planter" role="tooltip"><span class="pin-tip-name">Terracotta Floor Planter</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
-<button type="button" class="pin" data-item="faucet" data-store="kitchen" data-name="Copper Kitchen Faucet" style="left:41%;top:53.6%" aria-pressed="true" aria-describedby="pin-tip-faucet" aria-label="Copper Kitchen Faucet. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-faucet" role="tooltip"><span class="pin-tip-name">Copper Kitchen Faucet</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
-<button type="button" class="pin" data-item="hood" data-store="kitchen" data-name="Wood Kitchen Range Hood" style="left:50%;top:38%" aria-pressed="false" aria-describedby="pin-tip-hood" aria-label="Wood Kitchen Range Hood. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-hood" role="tooltip"><span class="pin-tip-name">Wood Kitchen Range Hood</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
-<button type="button" class="pin" data-item="cooktop" data-store="kitchen" data-name="Built-In Gas Cooktop" style="left:51.5%;top:56.7%" aria-pressed="false" aria-describedby="pin-tip-cooktop" aria-label="Built-In Gas Cooktop. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-cooktop" role="tooltip"><span class="pin-tip-name">Built-In Gas Cooktop</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
-<button type="button" class="pin" data-item="fridge" data-store="kitchen" data-name="Built-In Panel Refrigerator" style="left:68%;top:50%" aria-pressed="false" aria-describedby="pin-tip-fridge" aria-label="Built-In Panel Refrigerator. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-fridge" role="tooltip"><span class="pin-tip-name">Built-In Panel Refrigerator</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
-<button type="button" class="pin" data-item="pendants" data-store="lighting" data-name="Glass Globe Pendant Lights, Set of 3" style="left:49.8%;top:28%" aria-pressed="true" aria-describedby="pin-tip-pendants" aria-label="Glass Globe Pendant Lights, Set of 3. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-pendants" role="tooltip"><span class="pin-tip-name">Glass Globe Pendant Lights, Set of 3</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
-<button type="button" class="pin" data-item="recessed" data-store="lighting" data-name="Recessed Ceiling Lights" style="left:56.25%;top:15%" aria-pressed="false" aria-describedby="pin-tip-recessed" aria-label="Recessed Ceiling Lights. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-recessed" role="tooltip"><span class="pin-tip-name">Recessed Ceiling Lights</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
-<button type="button" class="pin" data-item="tile" data-store="finishes" data-name="Subway Tile Kitchen Backsplash" style="left:30%;top:52.5%" aria-pressed="true" aria-describedby="pin-tip-tile" aria-label="Subway Tile Kitchen Backsplash. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-tile" role="tooltip"><span class="pin-tip-name">Subway Tile Kitchen Backsplash</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
-<button type="button" class="pin" data-item="floor" data-store="finishes" data-name="Wood-Look Plank Flooring" style="left:24%;top:88%" aria-pressed="false" aria-describedby="pin-tip-floor" aria-label="Wood-Look Plank Flooring. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-floor" role="tooltip"><span class="pin-tip-name">Wood-Look Plank Flooring</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
-<button type="button" class="pin" data-item="counter" data-store="finishes" data-name="Marble-Look Kitchen Countertop" style="left:42%;top:61.5%" aria-pressed="false" aria-describedby="pin-tip-counter" aria-label="Marble-Look Kitchen Countertop. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-counter" role="tooltip"><span class="pin-tip-name">Marble-Look Kitchen Countertop</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
+<button type="button" class="pin" data-item="stools" data-store="furniture" data-name="Upholstered Counter-Height Bar Stools" style="left:50%;top:88%" aria-pressed="true" aria-describedby="pin-tip-stools" aria-label="Upholstered Counter-Height Bar Stools. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-stools" role="tooltip"><span class="pin-tip-name">Upholstered Counter-Height Bar Stools</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
+<button type="button" class="pin" data-item="faucet" data-store="kitchen" data-name="Tall Kitchen Faucet" style="left:50%;top:49%" aria-pressed="true" aria-describedby="pin-tip-faucet" aria-label="Tall Kitchen Faucet. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-faucet" role="tooltip"><span class="pin-tip-name">Tall Kitchen Faucet</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
+<button type="button" class="pin" data-item="hood" data-store="kitchen" data-name="Stainless Steel Chimney Range Hood" style="left:50%;top:22%" aria-pressed="false" aria-describedby="pin-tip-hood" aria-label="Stainless Steel Chimney Range Hood. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-hood" role="tooltip"><span class="pin-tip-name">Stainless Steel Chimney Range Hood</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
+<button type="button" class="pin" data-item="pendants" data-store="lighting" data-name="Brass and Glass Pendant Lights, Set of 2" style="left:37%;top:16%" aria-pressed="true" aria-describedby="pin-tip-pendants" aria-label="Brass and Glass Pendant Lights, Set of 2. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-pendants" role="tooltip"><span class="pin-tip-name">Brass and Glass Pendant Lights, Set of 2</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
+<button type="button" class="pin" data-item="tile" data-store="finishes" data-name="Mosaic Stone Kitchen Backsplash" style="left:57%;top:33%" aria-pressed="true" aria-describedby="pin-tip-tile" aria-label="Mosaic Stone Kitchen Backsplash. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-tile" role="tooltip"><span class="pin-tip-name">Mosaic Stone Kitchen Backsplash</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
+<button type="button" class="pin" data-item="counter" data-store="finishes" data-name="Light Stone Kitchen Countertop" style="left:30%;top:68%" aria-pressed="false" aria-describedby="pin-tip-counter" aria-label="Light Stone Kitchen Countertop. Verified Partner Pricing — Coming Soon"><span class="pin-dot" aria-hidden="true"></span><span class="pin-tip" id="pin-tip-counter" role="tooltip"><span class="pin-tip-name">Light Stone Kitchen Countertop</span><span class="pin-tip-price">Verified Partner Pricing — Coming Soon</span></span></button>
 </div>
 </div>
-<p class="caption">Sample kitchen rendering. Hover a circle for a close-up and the piece name. Verified Partner Pricing — Coming Soon. Click the circle to add or remove it, or hide the hotspots to see the rendering alone.</p>
+<div class="photo-bar shop-photo-bar" role="group" aria-label="Photo controls"><button type="button" class="pin-toggle" id="pin-toggle" aria-pressed="false" aria-controls="shop-pins">Show / Hide Tags</button><button type="button" class="pin-toggle shop-bar-btn" data-shop-full-room aria-controls="shop-grid">Shop the Full Room</button><button type="button" class="pin-toggle shop-bar-btn" data-room-bag-open aria-haspopup="dialog" aria-controls="room-bag">Room Bag</button><a class="pin-toggle shop-bar-btn" href="/img/int-kitchen.jpg?v=20261223" download>Save Photo</a></div>
+<p class="caption">Sample kitchen photograph. Point at a piece for a close-up and the name. Verified Partner Pricing — Coming Soon. Click the piece to add or remove it. The photograph stays clean until you point at an item.</p>
 <p class="shop-none" id="shop-none" hidden>No labeled pieces in this category. <button type="button" class="shop-reset">Show every category</button></p>
 </div>
 <div class="shop-grid-wrap">
 <div class="shop-grid" id="shop-grid" aria-describedby="shop-sample-label">
 <button type="button" class="shop-card" data-item="art" data-store="furniture" data-partner="Furniture" data-kind="Furniture" data-blurb="A framed picture hanging on the kitchen wall." data-name="Framed Gallery Wall Art" aria-pressed="false"><span class="shop-kind">Furniture</span><span class="shop-name">Framed Gallery Wall Art</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Add</span></button>
-<button type="button" class="shop-card" data-item="stools" data-store="furniture" data-partner="Furniture" data-kind="Furniture" data-blurb="Three solid oak seats pulled up to the kitchen island." data-name="Solid Oak Bar Stools, Set of 3" aria-pressed="true"><span class="shop-kind">Furniture</span><span class="shop-name">Solid Oak Bar Stools, Set of 3</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Remove</span></button>
+<button type="button" class="shop-card" data-item="stools" data-store="furniture" data-partner="Furniture" data-kind="Furniture" data-blurb="Upholstered seats pulled up to the kitchen island." data-name="Upholstered Counter-Height Bar Stools" aria-pressed="true"><span class="shop-kind">Furniture</span><span class="shop-name">Upholstered Counter-Height Bar Stools</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Remove</span></button>
 <button type="button" class="shop-card" data-item="planter" data-store="furniture" data-partner="Furniture" data-kind="Furniture" data-blurb="A tall clay planter standing on the floor." data-name="Terracotta Floor Planter" aria-pressed="false"><span class="shop-kind">Furniture</span><span class="shop-name">Terracotta Floor Planter</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Add</span></button>
-<button type="button" class="shop-card" data-item="faucet" data-store="kitchen" data-partner="Kitchen &amp; Bath" data-kind="Plumbing" data-blurb="The copper faucet at the kitchen sink." data-name="Copper Kitchen Faucet" aria-pressed="true"><span class="shop-kind">Plumbing</span><span class="shop-name">Copper Kitchen Faucet</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Remove</span></button>
-<button type="button" class="shop-card" data-item="hood" data-store="kitchen" data-partner="Kitchen &amp; Bath" data-kind="Appliance" data-blurb="The wood range hood above the cooktop." data-name="Wood Kitchen Range Hood" aria-pressed="false"><span class="shop-kind">Appliance</span><span class="shop-name">Wood Kitchen Range Hood</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Add</span></button>
+<button type="button" class="shop-card" data-item="faucet" data-store="kitchen" data-partner="Kitchen &amp; Bath" data-kind="Plumbing" data-blurb="The tall faucet at the kitchen sink." data-name="Tall Kitchen Faucet" aria-pressed="true"><span class="shop-kind">Plumbing</span><span class="shop-name">Tall Kitchen Faucet</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Remove</span></button>
+<button type="button" class="shop-card" data-item="hood" data-store="kitchen" data-partner="Kitchen &amp; Bath" data-kind="Appliance" data-blurb="The stainless steel chimney hood above the cooktop." data-name="Stainless Steel Chimney Range Hood" aria-pressed="false"><span class="shop-kind">Appliance</span><span class="shop-name">Stainless Steel Chimney Range Hood</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Add</span></button>
 <button type="button" class="shop-card" data-item="cooktop" data-store="kitchen" data-partner="Kitchen &amp; Bath" data-kind="Appliance" data-blurb="The gas cooktop set into the kitchen counter." data-name="Built-In Gas Cooktop" aria-pressed="false"><span class="shop-kind">Appliance</span><span class="shop-name">Built-In Gas Cooktop</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Add</span></button>
 <button type="button" class="shop-card" data-item="fridge" data-store="kitchen" data-partner="Kitchen &amp; Bath" data-kind="Appliance" data-blurb="The built-in refrigerator with cabinet-matching panels." data-name="Built-In Panel Refrigerator" aria-pressed="false"><span class="shop-kind">Appliance</span><span class="shop-name">Built-In Panel Refrigerator</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Add</span></button>
-<button type="button" class="shop-card" data-item="pendants" data-store="lighting" data-partner="Lighting" data-kind="Lighting" data-blurb="Three glass globe lights hanging over the island." data-name="Glass Globe Pendant Lights, Set of 3" aria-pressed="true"><span class="shop-kind">Lighting</span><span class="shop-name">Glass Globe Pendant Lights, Set of 3</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Remove</span></button>
+<button type="button" class="shop-card" data-item="pendants" data-store="lighting" data-partner="Lighting" data-kind="Lighting" data-blurb="Two brass and glass pendant lights hanging over the island." data-name="Brass and Glass Pendant Lights, Set of 2" aria-pressed="true"><span class="shop-kind">Lighting</span><span class="shop-name">Brass and Glass Pendant Lights, Set of 2</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Remove</span></button>
 <button type="button" class="shop-card" data-item="recessed" data-store="lighting" data-partner="Lighting" data-kind="Lighting" data-blurb="Small lights set into the kitchen ceiling." data-name="Recessed Ceiling Lights" aria-pressed="false"><span class="shop-kind">Lighting</span><span class="shop-name">Recessed Ceiling Lights</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Add</span></button>
-<button type="button" class="shop-card" data-item="tile" data-store="finishes" data-partner="Finishes" data-kind="Finishes" data-blurb="The tile backsplash on the wall behind the counter." data-name="Subway Tile Kitchen Backsplash" aria-pressed="true"><span class="shop-kind">Finishes</span><span class="shop-name">Subway Tile Kitchen Backsplash</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Remove</span></button>
-<button type="button" class="shop-card" data-item="floor" data-store="finishes" data-partner="Finishes" data-kind="Finishes" data-blurb="The wood-look planks covering the kitchen floor." data-name="Wood-Look Plank Flooring" aria-pressed="false"><span class="shop-kind">Finishes</span><span class="shop-name">Wood-Look Plank Flooring</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Add</span></button>
-<button type="button" class="shop-card" data-item="counter" data-store="finishes" data-partner="Finishes" data-kind="Finishes" data-blurb="The marble-look stone countertop." data-name="Marble-Look Kitchen Countertop" aria-pressed="false"><span class="shop-kind">Finishes</span><span class="shop-name">Marble-Look Kitchen Countertop</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Add</span></button>
+<button type="button" class="shop-card" data-item="tile" data-store="finishes" data-partner="Finishes" data-kind="Finishes" data-blurb="The mosaic stone backsplash on the wall behind the cooktop." data-name="Mosaic Stone Kitchen Backsplash" aria-pressed="true"><span class="shop-kind">Finishes</span><span class="shop-name">Mosaic Stone Kitchen Backsplash</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Remove</span></button>
+<button type="button" class="shop-card" data-item="floor" data-store="finishes" data-partner="Finishes" data-kind="Finishes" data-blurb="The large stone tiles covering the kitchen floor." data-name="Stone Tile Flooring" aria-pressed="false"><span class="shop-kind">Finishes</span><span class="shop-name">Stone Tile Flooring</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Add</span></button>
+<button type="button" class="shop-card" data-item="counter" data-store="finishes" data-partner="Finishes" data-kind="Finishes" data-blurb="The light stone countertop on the kitchen island." data-name="Light Stone Kitchen Countertop" aria-pressed="false"><span class="shop-kind">Finishes</span><span class="shop-name">Light Stone Kitchen Countertop</span><span class="shop-price">Verified Partner Pricing — Coming Soon</span><span class="shop-toggle">Add</span></button>
 </div>
 </div>
 <aside class="card shop-list" aria-labelledby="shop-list-title">
@@ -428,8 +445,9 @@
 <section class="section alt" id="pieces"><div class="wrap">
 <span class="eyebrow">Verified Partner Catalog</span>
 <h2>Verified Partner Catalog — Opening Soon</h2>
+<aside class="shop-direct" aria-label="How catalog shopping works"><h2>Shop straight from the catalog</h2><p>Every verified partner item is for sale straight through the catalog. You do not need to upload a plan or build a rendering just to browse and shop.</p><p>Look through furniture, finishes, lighting, fixtures, and decor and buy right from the page, like a good old-fashioned mail-order catalog. Or drop any piece into Render Studio to see it in your own room first.</p><p class="shop-direct-note">Pieces are listed as each verified partner goes live. None are listed yet, and we never show stand-in products or guessed prices.</p></aside>
 <article class="card catalog-teaser">
-<p class="lead">Plan2Photo™ is onboarding verified upscale furniture, lighting, plumbing, and appliance partners. When those feeds go live, every piece in a rendering will carry its real manufacturer photograph, exact SKU, live retail price, and direct purchase link.</p>
+<p class="lead">Plan2Photo™ is onboarding verified upscale furniture, lighting, plumbing, and appliance partners. When those feeds go live, every piece in a rendering will carry its real manufacturer photograph, exact product number, live retail price, and direct purchase link.</p>
 <p>Until then, this site shows no placeholder products and no guessed prices.</p>
 <div class="catalog-actions"><a class="btn primary" href="/designer-luxury-collection">See the catalog preview</a></div>
 </article>
@@ -448,7 +466,7 @@
 <section class="section" id="home-faq"><div class="wrap">
 <span class="eyebrow">Questions</span>
 <h2>Straight answers before you start</h2>
-<div class="faq"><details><summary>Is Plan2Photo™ free for regular customers?</summary><p>Yes. Regular customers can use Plan2Photo™ for free with no credit card required. Free Everyday Preview includes a limited number of clean, unwatermarked standard-resolution renders you can save. Pay only if you want full high-resolution renders, more renders, or Pro/Trade plans. See <a href="/pricing">Pricing</a>.</p></details><details><summary>Can I choose the furniture shown in my rendering?</summary><p>The Verified Partner Catalog is opening as partner feeds go live. Until then, Plan2Photo™ does not show placeholder products or guessed prices. You can still try renderings in the app.</p></details><details><summary>Who is Plan2Photo™ for?</summary><p>Plan2Photo™ has two paths. Homeowners and interior designers use it to see a room before they build. Shopping each piece opens when verified partner prices are live. Showrooms and dealers, including lumber yards, kitchen and bath shops, and furniture dealers, use it to show customers their own products in a real room.</p></details><details><summary>Is the Designer &amp; Luxury Collection only for trade members?</summary><p>No. The Verified Partner Catalog will be open to every visitor, with no trade account and no login. It is opening soon, as verified furniture, lighting, plumbing, and appliance partners come online.</p></details></div>
+<div class="faq"><details><summary>Is Plan2Photo™ free for regular customers?</summary><p>Yes. Regular customers can use Plan2Photo™ for free with no credit card required. Free Everyday Preview includes a limited number of clean, unwatermarked standard-resolution renders you can save. Pay only if you want the $19 Whole-Home Pass (unlimited clean HD downloads for 30 days) or a Pro plan. See <a href="/pricing">Pricing</a>.</p></details><details><summary>Can I choose the furniture shown in my rendering?</summary><p>The Verified Partner Catalog is opening as partner feeds go live. Until then, Plan2Photo™ does not show placeholder products or guessed prices. You can still try renderings in the app.</p></details><details><summary>Who is Plan2Photo™ for?</summary><p>Plan2Photo™ has two paths. Homeowners and interior designers use it to see a room before they build. Shopping each piece opens when verified partner prices are live. Showrooms and dealers, including lumber yards, kitchen and bath shops, and furniture dealers, use it to show customers their own products in a real room.</p></details><details><summary>Is the Designer &amp; Luxury Collection only for trade members?</summary><p>No. The Verified Partner Catalog will be open to every visitor, with no trade account and no login. It is opening soon, as verified furniture, lighting, plumbing, and appliance partners come online.</p></details></div>
 </div></section>
 
 <section class="section alt" id="features"><div class="wrap split">
@@ -460,7 +478,7 @@
 <p>The catalog has 252 visual thumbnails across these 5 categories, and we&rsquo;re adding more.</p>
 </div>
 <div>
-<div class="frame"><picture><source type="image/webp" srcset="/img/catalog-picker-800.webp?v=20261218 800w, /img/catalog-picker.webp?v=20261218 1360w" sizes="(max-width: 900px) 100vw, 560px"><img src="/img/catalog-picker.jpg?v=20261218" alt="Visual Asset Catalog on the Plan2Photo™ Rendering screen, Furniture tab, with sofa and armchair thumbnails and three items selected" width="1360" height="816" decoding="async"></picture></div>
+<div class="frame"><picture><source type="image/webp" srcset="/img/catalog-picker-800.webp?v=20261218 800w, /img/catalog-picker.webp?v=20261218 1360w" sizes="(max-width: 900px) 100vw, 560px"><img src="/img/catalog-picker.jpg?v=20261218" alt="Visual Asset Catalog on the Plan2Photo™ Rendering screen, Furniture tab, with sofa and armchair thumbnails and three items selected" width="1360" height="816" loading="lazy" decoding="async"></picture></div>
 <p class="caption">The Visual Asset Catalog on the Rendering screen. Shown in Free Everyday Preview.</p>
 </div>
 </div></section>
@@ -519,16 +537,25 @@
 <a class="btn primary" href="/adopt-a-dog">Meet the adoptable dogs</a>
 </div>
 </div></section>
+<section class="section alt" id="kid-safe-link" aria-labelledby="ks-link-title"><div class="wrap"><span class="eyebrow">For families</span><h2 id="ks-link-title">Kid-Safe Creations</h2><p class="lead">See a child&#x27;s drawing, the family dog, a favorite toy, or an empty playroom in a real photograph, then make a card for someone you love.</p><p><a class="btn primary" href="/kid-safe-creations">Open Kid-Safe Creations</a></p></div></section>
 </main>
-<footer class="site"><div class="wrap">
+<aside class="p2p-install-bar" id="p2p-install-bar" aria-label="Install Plan2Photo™ App" hidden><div class="wrap p2p-install-inner"><img src="/img/plan2photo-app-icon-192.png" alt="" width="36" height="36" decoding="async"><span class="p2p-install-text">Get Plan2Photo™ on your home screen or taskbar.</span><a class="p2p-install-link" href="/install">Install App</a><button type="button" class="p2p-install-x" data-p2p-install-dismiss aria-label="Dismiss install suggestion">&times;</button></div></aside><footer class="site"><div class="wrap"><div class="lang-foot" translate="no" data-no-i18n><div class="langtog" role="group" aria-label="Language / Idioma" translate="no" data-no-i18n><button type="button" data-lang="en" lang="en" aria-pressed="true" title="English">English</button><span class="langsep" aria-hidden="true">|</span><button type="button" data-lang="es" lang="es" aria-pressed="false" title="Español">Español</button></div></div>
 <div class="cols">
 <div><a class="logo" href="/" aria-label="Plan2Photo™ home"><img class="logo-img" src="/img/header-dark.png" alt="Plan2Photo™" width="227" height="56" decoding="async"></a><p style="margin:.6rem 0 0;max-width:36ch">See your room before you build it. Shop it when verified partner prices are live.</p></div>
 <ul><li><a href="/homeowners-designers">Homeowners &amp; Designers</a></li><li><a href="/showrooms-dealers">Showrooms &amp; Dealers</a></li><li><a href="/designer-luxury-collection">Designer &amp; Luxury Collection</a></li><li><a href="/designer-luxury-collection/regions">Showrooms by region</a></li><li><a href="/shelters">For Shelters &amp; Rescues</a></li><li><a href="/adopt-a-dog">Adopt-a-Dog</a></li><li><a href="/financing-options">Financing Options</a></li><li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li><li><a href="/#shoppable">Shoppable rooms</a></li><li><a href="/gallery">Gallery</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/guide">Want to make your renderings even better? Read this.</a></li><li><a href="/about">About &amp; FAQ</a></li><li><a href="/pricing#waitlist">Waiting list</a></li><li><a data-signin href="https://plan2photo-app-production.up.railway.app/signin">Sign in</a></li></ul>
 </div>
 <p class="fine">© 2026 Plan2Photo™. Regular customers get a limited number of free, clean, unwatermarked standard-resolution renders they can save, with no credit card required. Full high-resolution renders, more renders, and Pro/Trade plans are optional upgrades. Early pricing, subject to change. Plan2Photo™ holds no inventory. The Verified Partner Catalog launches as partner feeds go live. Until then, no placeholder products or guessed prices are shown. Paint colors on screen are close but not exact, so always check a real paint chip. Plan2Photo™ is not affiliated with paint manufacturers.</p>
+<nav class="foot-legal" aria-label="Legal and contact"><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/affiliate-disclosure">FTC Affiliate Disclosure</a></li><li><a href="mailto:support@plan2photo.com">support@plan2photo.com</a></li></ul></nav>
 </div></footer>
 <script src="/js/config.js"></script>
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js?v=20261226dots" defer></script>
 <script src="/js/journeys.js" defer></script>
+<script src="/js/nav-room-bag.js?v=20261224b132" defer></script>
+
+<script src="/js/install.js?v=20261221p3" defer></script>
+<link rel="stylesheet" href="/css/shoppable-studio.css?v=20261226dots">
+<link rel="stylesheet" href="/css/specialists.css?v=20261224b45">
+<script src="/js/shoppable-studio.js?v=20261226dots" defer></script>
+<script src="/js/specialists.js?v=20261224b45" defer></script>
 </body>
 </html>
