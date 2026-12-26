@@ -174,7 +174,8 @@ async function handleAssistant(req, res) {
   const clean = s => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim();
   const question = clean(data.question).slice(0, 500);
   if (!question) return json(res, 400, { error: 'Please enter a question.' });
-  return json(res, 200, answerQuestion(question));
+  const history = Array.isArray(data.history) ? data.history.slice(-12) : [];
+  return json(res, 200, answerQuestion(question, data.lang, history));
 }
 
 function readBody(req, max) {

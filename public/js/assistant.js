@@ -13,6 +13,7 @@
   var statusEl = document.getElementById('p2p-assistant-status');
   var clearBtn = document.getElementById('p2p-assistant-clear');
   if (!launch || !panel || !form || !input || !log) return;
+  if (window.P2PVoicePick) window.P2PVoicePick.bind(document.getElementById('p2p-assistant-voice'), document.getElementById('p2p-assistant-voice-preview'));
 
   // Keep the same conversation going as the visitor moves from page to page.
   // sessionStorage lasts for this browser tab only and is cleared when the tab closes.
@@ -129,7 +130,7 @@
     fetch('/api/assistant', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: q }),
+      body: JSON.stringify({ question: q, history: thread.slice(-12) }),
     })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
