@@ -1,0 +1,11 @@
+/* Plan2Photo™ Free Shoppable Studio bar (PPD-110, B40). Always placed BELOW the photograph and its photo controls. */
+.fs-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:10px 0 4px;padding:10px 14px;border:1px solid #e3d6bf;border-radius:10px;background:#fbf7ef;color:#2a211a;font-size:.95rem;line-height:1.4;max-width:100%;box-sizing:border-box}
+.fs-bar p{margin:0}
+.fs-mode{font-weight:600;color:#3d5a3a;display:flex;align-items:center;gap:8px}
+.fs-mode-dot{width:10px;height:10px;border-radius:50%;background:#4f7a4a;display:inline-block;flex:0 0 auto}
+.fs-quota{font-weight:600;color:#6b4f1d}
+.fs-bar.fs-limit .fs-quota{color:#7a3b1e}
+.fs-upgrade{display:inline-flex;align-items:center;min-height:44px;color:#6b4f1d;font-weight:600;text-decoration:underline}.fs-upgrade[hidden]{display:none}
+.fs-note{flex-basis:100%;font-size:.85rem;color:#6b5b48}
+.fs-save-limit{opacity:.6;cursor:not-allowed}
+@media (max-width:600px){.fs-bar{flex-direction:column;align-items:flex-start;padding:10px 12px}}

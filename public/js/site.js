@@ -34,8 +34,18 @@
   }
   // waitlist form
   var f=document.getElementById('waitlist-form');
+  // plan buttons on the pricing page: carry the chosen plan into the message box (never replaces what someone typed)
+  if(f){var filled='';document.querySelectorAll('[data-plan]').forEach(function(a){a.addEventListener('click',function(){
+    var tr=window.P2PI18N?window.P2PI18N.tr:function(s){return s;};
+    if(f.message.value&&f.message.value!==filled)return;
+    filled=tr('I am interested in:')+' '+a.getAttribute('data-plan');f.message.value=filled;});});}
   if(f){f.addEventListener('submit',function(e){e.preventDefault();var msg=document.getElementById('form-msg'),btn=f.querySelector('button[type=submit]');
     var data={name:f.name.value.trim(),email:f.email.value.trim(),role:f.role.value,message:f.message.value.trim(),website:f.website.value};
+    // PPD-127: plain-English checks before anything is sent (the page's own Spanish dictionary translates these messages).
+    [f.name,f.email,f.role].forEach(function(el){el.removeAttribute('aria-invalid');});
+    var bad=!data.name?[f.name,'Please enter your name.']:!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)?[f.email,'Please enter a valid email address.']:!data.role?[f.role,'Please choose your role.']:null;
+    if(bad){msg.hidden=false;msg.className='form-msg err';msg.textContent=bad[1];bad[0].setAttribute('aria-invalid','true');if(!bad[0].getAttribute('aria-describedby'))bad[0].setAttribute('aria-describedby','form-msg');try{bad[0].focus();}catch(x){}return;}
+    if(/[?&]dry-run=1/.test(location.search))data.dryRun=true; // practice check: the server validates and saves nothing
     msg.hidden=true;btn.disabled=true;btn.textContent='Sending…';
     fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
@@ -62,7 +72,7 @@
       if (!text) return;
       function done(ok){
         btn.textContent = ok ? 'Copied' : 'Select and copy';
-        if (status) status.textContent = ok ? 'Wording copied. You can paste it to the Plan2Photo Assistant.' : 'Could not copy. Please select the wording and copy it yourself.';
+        if (status) status.textContent = ok ? 'Wording copied. You can paste it to the Plan2Photo™ Assistant.' : 'Could not copy. Please select the wording and copy it yourself.';
         window.setTimeout(function(){ btn.textContent = 'Copy this wording'; }, 1800);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -178,7 +188,8 @@
     root.querySelectorAll('.pin').forEach(function(pin){ pin.hidden = hotspotsHidden || !matches(pin); });
     if (pinToggle) {
       pinToggle.setAttribute('aria-pressed', hotspotsHidden ? 'true' : 'false');
-      pinToggle.textContent = hotspotsHidden ? 'Show hotspots' : 'Hide hotspots';
+      pinToggle.textContent = 'Show / Hide Tags';
+      pinToggle.setAttribute('aria-label', hotspotsHidden ? 'Show / Hide Tags: tags are hidden' : 'Show / Hide Tags: tags are shown');
     }
     if (noneEl) noneEl.hidden = shown !== 0;
     var selected = all.filter(function(card){ return card.getAttribute('aria-pressed') === 'true'; });
@@ -204,10 +215,10 @@
     if (!any) {
       html = selected.length
         ? '<p class="shop-empty">No selected pieces match this category. Your other picks stay saved. <button type="button" class="shop-reset">Show every category</button></p>'
-        : '<p class="shop-empty">Your Shopping List is empty. Hover a circle to see the piece, then click the circle to add it.</p>';
+        : '<p class="shop-empty">Your Shopping List is empty. Point at a piece to see it, then click to add it.</p>';
     } else {
       var hiddenCount = selected.length - visible.length;
-      html += '<p class="shop-disclaimer">Architectural labels on this rendering. ' + COMING + '. Not a live catalog, and not an offer of sale.</p>';
+      html += '<p class="shop-disclaimer">Architectural labels on this photograph. ' + COMING + '. Not a live catalog, and not an offer of sale.</p>';
       if (hiddenCount) html += '<p class="shop-disclaimer">' + hiddenCount + (hiddenCount === 1 ? ' other selected piece is' : ' other selected pieces are') + ' hidden by this category and ' + (hiddenCount === 1 ? 'stays' : 'stay') + ' on your list. <button type="button" class="shop-reset">Show every category</button></p>';
     }
     listEl.innerHTML = html;
@@ -246,7 +257,7 @@
     '<div class="piece-copy"><p class="eyebrow piece-cat"></p><h2 class="piece-name"></h2><p class="piece-price"></p>' +
     '<p class="piece-atelier"></p><p class="piece-notes"></p>' +
     '<button type="button" class="piece-add"></button>' +
-    '<p class="caption">This close-up is the piece on the rendering. Verified Partner Pricing — Coming Soon. Plan2Photo™ holds no inventory.</p></div></div>';
+    '<p class="caption">This close-up is the piece in the photograph. Verified Partner Pricing — Coming Soon. Plan2Photo™ holds no inventory.</p></div></div>';
   document.body.appendChild(roomDlg);
   function syncRoomAdd() {
     var id = roomDlg.dataset.item;
@@ -270,7 +281,7 @@
     crop.style.backgroundSize = '320%';
     crop.style.backgroundPosition = (pin.style.left || '50%') + ' ' + (pin.style.top || '50%');
     var name = card.getAttribute('data-name') || 'Piece';
-    crop.setAttribute('aria-label', 'Close-up of the ' + name + ' in this rendering');
+    crop.setAttribute('aria-label', 'Close-up of the ' + name + ' in this photograph');
     if (window.p2pHideTip) window.p2pHideTip();
     roomDlg.dataset.item = id;
     roomDlg.querySelector('.piece-cat').textContent = card.getAttribute('data-kind') || 'Piece';
@@ -318,7 +329,7 @@
     }
     if (e.target.closest('#pin-toggle')) {
       hotspotsHidden = !hotspotsHidden;
-      if (statusEl) statusEl.textContent = hotspotsHidden ? 'Hotspots hidden on the rendering. The item list is unchanged.' : 'Hotspots shown on the rendering for the current category.';
+      if (statusEl) statusEl.textContent = hotspotsHidden ? 'Hotspots hidden on the photograph. The item list is unchanged.' : 'Hotspots shown on the photograph for the current category.';
       render();
       return;
     }
@@ -502,6 +513,14 @@
       for (i = 0; i < spots.length; i++) if (fits(spots[i], view)) { chosen = spots[i]; break; }
     }
     if (!chosen) chosen = spots[0];
+    // PPD-106 (staged): Clean Photo UX. On phones and touch screens the hotspot name card never sits on the photograph; it docks just below the photo (below the control bar when there is one).
+    if (roomBox && (coarse() || window.innerWidth <= 720)) {
+      var rb = roomBox.getBoundingClientRect();
+      var wrap = roomBox.parentElement;
+      var bar = wrap ? wrap.querySelector('.photo-bar') : null;
+      var below = bar ? Math.max(rb.bottom, bar.getBoundingClientRect().bottom) : rb.bottom;
+      chosen = { l: Math.min(Math.max(rb.left + (rb.width - w) / 2, 8), window.innerWidth - 8 - w), t: below + 8 };
+    }
     chosen.l = Math.min(Math.max(chosen.l, 8), window.innerWidth - 8 - w);
     chosen.t = Math.min(Math.max(chosen.t, 8), window.innerHeight - 8 - h);
     tip.style.left = Math.round(chosen.l) + 'px';
@@ -558,4 +577,35 @@
   });
   window.addEventListener('scroll', function () { if (current) place(current); }, true);
   window.addEventListener('resize', function () { if (current) place(current); });
+})();
+
+/* PPD-106 (staged): when hotspot tap areas overlap on small screens, a tap or click acts on the hotspot whose center is closest to the touch point, so every tap opens the item under the finger. Keyboard activation (no coordinates) is unchanged. */
+(function () {
+  'use strict';
+  var SEL = '.wic-pin, .shop-pins .pin';
+  document.addEventListener('click', function (e) {
+    if (e.p2pNearest) return;
+    if (!e.detail || (e.clientX === 0 && e.clientY === 0)) return;
+    var t = e.target;
+    var hit = t && t.closest ? t.closest(SEL) : null;
+    if (!hit || hit.hidden) return;
+    var layer = hit.parentElement;
+    if (!layer) return;
+    var pins = [].slice.call(layer.querySelectorAll(SEL)).filter(function (p) { return !p.hidden && p.getClientRects().length; });
+    var best = hit, bestD = Infinity;
+    pins.forEach(function (p) {
+      var r = p.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      var d = dx * dx + dy * dy;
+      if (d < bestD - 0.5) { bestD = d; best = p; }
+    });
+    if (best !== hit) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      var ev = new MouseEvent('click', { bubbles: true, cancelable: true, view: window, detail: 1, clientX: e.clientX, clientY: e.clientY });
+      ev.p2pNearest = true;
+      best.dispatchEvent(ev);
+    }
+  }, true);
 })();

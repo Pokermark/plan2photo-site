@@ -1,0 +1,65 @@
+{
+  "id": "/",
+  "name": "Plan2Photo™",
+  "short_name": "Plan2Photo™",
+  "description": "Plan2Photo™ turns architectural plans and ordinary photos into photorealistic renderings. Regular customers get a limited number of free, clean, unwatermarked standard-resolution renders they can save.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#16110E",
+  "theme_color": "#16110E",
+  "categories": [
+    "design",
+    "lifestyle",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/img/plan2photo-app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/plan2photo-app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/plan2photo-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Pricing",
+      "url": "/pricing",
+      "icons": [
+        {
+          "src": "/img/plan2photo-app-icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Install guide",
+      "url": "/install",
+      "icons": [
+        {
+          "src": "/img/plan2photo-app-icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

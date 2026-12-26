@@ -1,0 +1,26 @@
+/* Plan2Photo™ PWA install link + /install guide */
+.p2p-install-bar{background:#1B140F;border-top:1px solid rgba(212,180,131,.28);color:#F6F0E6}
+.p2p-install-bar[hidden]{display:none}
+.p2p-install-inner{display:flex;align-items:center;gap:.8rem;padding:.6rem 0;flex-wrap:wrap}
+.p2p-install-inner img{border-radius:8px;flex:none}
+.p2p-install-text{flex:1 1 220px;min-width:0;font-size:.92rem;overflow-wrap:anywhere}
+.p2p-install-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem 1.1rem;border:1px solid #D7B57A;color:#F0D7A8;text-decoration:none;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+.p2p-install-link:hover{background:#D7B57A;color:#1A140F}
+.p2p-install-x{min-width:44px;min-height:44px;background:transparent;border:0;color:#D2C2AE;font-size:1.5rem;line-height:1;cursor:pointer}
+.install-cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin:1.2rem 0 .6rem}
+.install-cta .btn{min-height:44px}
+.install-cta .btn[hidden]{display:none}
+.install-status{color:var(--muted,#D2C2AE);margin:.4rem auto;max-width:60ch}
+.install-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin-top:1.2rem}
+.install-card{padding:1.4rem;min-width:0}
+.install-card h3{margin-top:0}
+.install-card ol{padding-left:1.3rem;margin:.6rem 0}
+.install-card li{margin:.45rem 0;overflow-wrap:anywhere}
+.install-num{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.8rem;color:#D7B57A;margin:0 0 .2rem}
+.install-card.install-picked,.install-picked{outline:2px solid #D7B57A;outline-offset:3px}
+.sandbox-note{margin-top:1.6rem;padding:1.2rem 1.3rem;border:1px solid rgba(212,180,131,.4)}
+.sandbox-note .sbadge{display:inline-block;background:#B3261E;color:#fff;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.66rem;padding:.28rem .55rem;margin-bottom:.6rem}
+.sandbox-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.sandbox-links a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .9rem;border:1px solid rgba(212,180,131,.55);text-decoration:none}
+@media (max-width:900px){.install-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.p2p-install-inner{gap:.55rem}.p2p-install-text{flex-basis:calc(100% - 90px);font-size:.86rem}.install-card{padding:1.1rem}}

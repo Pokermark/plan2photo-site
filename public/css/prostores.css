@@ -1,0 +1,57 @@
+/* Plan2Photo™ /pro and /stores pages. Phone-first: no sideways scroll, 44px+ tap targets. */
+.ps-hero{padding-bottom:clamp(2.4rem,6vw,4rem)}
+.ps-hero h1{font-size:clamp(2.1rem,5.4vw,3.9rem);max-width:20ch;overflow-wrap:break-word}
+.ps-hero .lead{max-width:64ch}
+.ps-actions{align-items:stretch}
+.ps-btn{min-height:44px;text-align:center;line-height:1.25;white-space:normal;max-width:100%}
+.ps-free{max-width:70ch;margin-top:1.3rem}
+.ps-video{position:relative;border:1px solid var(--line);background:var(--photo);box-shadow:var(--shadow);aspect-ratio:16/9;max-width:1040px;margin-top:1.2rem}
+.ps-video video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.ps-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .3rem}
+.ps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin-top:1.4rem}
+.ps-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ps-card{min-width:0}
+.ps-card h3,.ps-points h3,.ps-honest h3{font-size:1.5rem;margin-top:0}
+.ps-card p{margin:.3rem 0 0;color:var(--muted);overflow-wrap:anywhere}
+.ps-split{align-items:center}
+.ps-split.ps-top{align-items:start}
+.ps-split>*{min-width:0}
+.ps-list{margin:.4rem 0 0;padding-left:1.2rem}
+.ps-list li{margin:.5rem 0;color:var(--muted);overflow-wrap:anywhere}
+.ps-points p{color:var(--muted)}
+.ps-honest{margin-top:1.2rem}
+.ps-honest p{color:var(--muted);max-width:70ch}
+.ps-quote{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.25rem,2.4vw,1.7rem);line-height:1.35;color:var(--ink);border-left:2px solid var(--brass);padding-left:1.1rem}
+.ps-steps{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.ps-steps li{min-width:0}
+.ps-steps h3{font-size:1.45rem;margin-top:0}
+.ps-steps p{color:var(--muted);margin:.3rem 0 0}
+.ps-n{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.1rem;color:var(--brass);line-height:1;margin-bottom:.4rem}
+.ps-pdf{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;margin-top:1.6rem}
+.ps-pdf h3{font-size:1.4rem;margin:.1rem 0 .3rem}
+.ps-pdf p{margin:0;color:var(--muted)}
+.ps-form-card{min-width:0}
+.ps-form h3{font-size:1.6rem;margin:0}
+.ps-form input,.ps-form select,.ps-form textarea{min-height:44px;font-size:1rem}
+.ps-form textarea{min-height:92px}
+.ps-form .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ps-form .row>div,.ps-form>div{min-width:0}
+.ps-opt{font-weight:400;color:var(--muted);text-transform:none;letter-spacing:0}
+.ps-form .btn{width:100%}
+.home-designers{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.1rem;margin:.9rem 0 0;color:var(--muted)}
+.home-designers a{display:inline-flex;align-items:center;min-height:44px;padding:0 .2rem}
+@media (max-width:900px){
+  .ps-grid,.ps-grid-2,.ps-steps{grid-template-columns:1fr}
+  .ps-split{grid-template-columns:1fr}
+  .ps-actions .btn{flex:1 1 100%}
+}
+@media (min-width:601px) and (max-width:900px){.ps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-grid-3{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .ps-form .row{grid-template-columns:1fr}
+  .ps-hero h1{max-width:none}
+  .ps-pdf .btn{width:100%}
+}
+@media (max-width:720px){
+  .ps-actions{flex-direction:column;align-items:stretch;padding-bottom:0;margin-top:1.1rem}
+  .ps-actions .btn,.ps-split .btn,.ps-honest .btn,.ps-points .btn{width:100%;max-width:100%}
+}

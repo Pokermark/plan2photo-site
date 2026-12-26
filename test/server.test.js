@@ -359,12 +359,12 @@ describe('gallery kitchen cabinet comparison', () => {
     assert.match(hero, /int-kitchen-wood-raised-panel\.jpg/);
     assert.match(hero, /int-kitchen-wood-raised-panel\.webp/);
     assert.match(hero, /int-kitchen-wood-raised-panel-800\.webp/);
-    assert.match(hero, /Photorealistic Plan2Photo™ rendering of a kitchen with stained wood raised-panel cabinets/);
-    assert.match(hero, /circles on the pendant light, bar stool, faucet, and range hood/);
-    assert.match(hero, /data-name="Glass Dome Pendant Light"[^>]*left:39\.6%;top:28\.2%/);
-    assert.match(hero, /data-name="Stained Wood Range Hood"[^>]*left:62%;top:31\.6%/);
-    assert.match(hero, /data-name="Chrome Kitchen Faucet"[^>]*left:16\.8%;top:50\.1%/);
-    assert.match(hero, /data-name="Wood Bar Stool"[^>]*left:37\.4%;top:86\.4%/);
+    assert.match(hero, /Real photograph of a kitchen with cream raised-panel cabinets/);
+    assert.match(hero, /pendant light, bar stool, faucet, and range hood available to point at/);
+    assert.match(hero, /data-name="Glass Pendant Light"[^>]*left:17%;top:19%/);
+    assert.match(hero, /data-name="Stainless Steel Range Hood"[^>]*left:68%;top:38%/);
+    assert.match(hero, /data-name="Chrome Kitchen Faucet"[^>]*left:92%;top:58%/);
+    assert.match(hero, /data-name="Upholstered Bar Stool"[^>]*left:9%;top:88%/);
     assert.doesNotMatch(hero, /\/img\/int-kitchen\.jpg/);
     assert.match(html, /Houses rendered before they are built/);
     assert.match(html, /ext-coastal-home\.jpg/);
@@ -372,7 +372,7 @@ describe('gallery kitchen cabinet comparison', () => {
     assert.match(html, /ext-lowcountry-estate\.jpg/);
     assert.match(html, /ext-contemporary-stucco\.jpg/);
     assert.match(html, /id="shoppable"/);
-    assert.match(html, /Photorealistic Plan2Photo™ kitchen rendering used as a sample shoppable room/);
+    assert.match(html, /Real photograph of a kitchen island with pendant lights and bar stools, used as a sample shoppable room/);
     assert.doesNotMatch(html, /Plan2Photo®/);
   });
 

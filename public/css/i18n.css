@@ -1,0 +1,39 @@
+/* English | Español switch (site). Language bar above the header, plus a copy in the footer. */
+.lang-bar{background:#16110E;border-bottom:1px solid var(--line,rgba(214,176,122,.34));position:relative;z-index:51}
+.lang-bar .wrap{display:flex;justify-content:flex-end;align-items:center;min-height:36px}
+.langtog{display:inline-flex;align-items:stretch;gap:0;border:1px solid rgba(214,176,122,.55);border-radius:999px;overflow:hidden;flex:none;max-width:100%}
+.langtog button{margin:0;border:0;border-radius:0;background:transparent;color:var(--ink,#F6F0E6);font:600 .8rem/1 "DM Sans",system-ui,sans-serif;letter-spacing:.02em;padding:0 .95rem;min-height:36px;min-width:44px;cursor:pointer;white-space:nowrap}
+.langtog button:hover{color:var(--brass2,#F0D7A8)}
+.langtog button.on,.langtog button[aria-pressed=true]{background:var(--brass,#D7B57A);color:#2a1c10}
+.langtog button:focus-visible{outline:2px solid var(--brass2,#F0D7A8);outline-offset:-3px}
+.langsep{align-self:center;padding:0 .1rem;position:relative;z-index:1;font-size:.85rem;opacity:.6;pointer-events:none;user-select:none;color:var(--ink,#F6F0E6);}
+.lang-foot{margin:0 0 1.1rem;display:flex}
+@media (max-width:900px){
+  /* phones and tablets: dedicated 44px-tall language block, 44px+ tap targets, never wider than the screen */
+  .lang-bar .wrap{min-height:52px;padding-top:4px;padding-bottom:4px;justify-content:flex-end}
+  .langtog button{min-height:44px;min-width:44px;padding:0 1.1rem;font-size:.9rem}
+  .lang-foot .langtog button{min-height:44px}
+}
+@media (max-width:420px){
+  .langtog{display:flex;width:100%;max-width:100%}
+  .langtog button{flex:1 1 0;padding:0 .5rem}
+  .lang-bar .wrap{justify-content:stretch}
+}
+
+/* Phone polish shipped with the bilingual switch: 44px tap targets and no sideways scroll. */
+.logo-img{flex:none}
+@media (max-width:1180px){.menu-btn{min-width:44px;min-height:44px}}
+@media (max-width:900px){
+  .shop-room-wrap{overflow-x:clip}
+  .p2p-assistant-launch{min-height:44px}
+}
+@media (max-width:720px){
+  .nav ul.open a.lnk{display:flex;align-items:center;min-height:44px}
+  footer.site ul a{display:inline-flex;align-items:center;min-height:44px}
+}
+
+/* the same switch inside the AI Assistant panel (the panel is modal, so the page switch is covered while it is open) */
+.p2p-assistant-lang{display:flex;justify-content:flex-start;margin:.15rem 0 .6rem}
+.p2p-assistant-lang .langtog button{min-height:40px}
+@media (max-width:900px){.p2p-assistant-lang .langtog button{min-height:44px}}
+@media (max-width:420px){.p2p-assistant-lang .langtog{width:100%}}
